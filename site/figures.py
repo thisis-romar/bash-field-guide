@@ -154,15 +154,16 @@ def update_source_links(public):
         path.write_text(pattern.sub(r"\1?seekTo=\2", path.read_text()))
 
 
-def update_edition(public, edition, groups):
+def update_edition(public, edition, groups, videos):
     existing = {r["file"]: r for r in edition["files"]}
     images = [r["image"] for group in groups.values() for r in group]
     changed = ["bash-guide.html", "bash-mentions.json", "bash-course-inventory.json", "index.html",
                "chapters.html", "transcript.html", "reader.css", "figures.css", "chapter-figures.js",
-               "figures.json", "figure-player.js", "figure-review.csv", *images]
+               "figures.json", "figure-player.js", "figure-review.csv", *images, *videos]
     for name in changed:
         path = public / name
         existing[name] = {"file": name, "bytes": path.stat().st_size, "sha256": checksum(path)}
     edition["files"] = list(existing.values())
+    edition["chapter_videos"] = {"count": 22, "index": "videos.html", "captions": "English"}
     edition["chapter_figures"] = {"count": len(images), "index": "figures.json"}
     (public / "bash-edition.json").write_text(json.dumps(edition, ensure_ascii=False, indent=2) + "\n")

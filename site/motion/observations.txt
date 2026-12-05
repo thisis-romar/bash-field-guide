@@ -1,0 +1,80 @@
+1  Try the same command at a prompt and from a file. Compare its arguments and output.
+4  Each source timestamp opens the beginning of a matching caption block.
+7  Example version output from Bash 5 begins with 5.
+12  The space in "May notes" stays inside the second argument to printf.
+17  ( cd / ); pwd prints the parent directory after the subshell exits.
+23  Save $? before running another command.
+32  A terminal window can look identical while two different interpreters run inside it.
+36  Printing <%s> around each name makes the argument boundaries visible.
+47  A star in a single path component does not span a slash.
+51  Run the empty-directory experiment with ( shopt -s nullglob; ... ) to limit its scope.
+55  ./-draft is a pathname. Its first character is a dot, even though the name starts with a dash.
+63  Expanding a matching name and opening its contents are separate operations.
+68  Compare <May *> as one item with the words an unquoted expansion could produce.
+85  Do not store a byte-for-byte copy of file contents in command substitution.
+93  Try printf '<%s>\n' {May,June} to see both generated words.
+98  The reader of a plain pipe gets fd 1 from the preceding process.
+110  Opening a redirection happens before the command runs.
+113  Save statuses with statuses=("${PIPESTATUS[@]}") immediately after the pipeline.
+118  Test both the bytes and the producer's exit status.
+121  A redirection after the closing brace applies to every command in the group.
+125  Decide whether receiving zero input arguments is valid for this script.
+130  Test direct execution and bash greet.sh as distinct entry points.
+134  MODE=test env shows the temporary value in that child process.
+138  command -v name reports the command found in the current environment.
+142  Compare an interactive terminal with the environment supplied to the scheduled job.
+147  Use printenv MODE in a child to check whether MODE was exported.
+151  if grep -q ... can branch on the search command's status directly.
+156  Starting at zero, ((i++)) increments i even though its exit status is 1.
+160  [[ $name == '*.log' ]] looks for the literal characters *.log.
+165  Validate with [[ $s =~ ^[0-9]+$ ]] before evaluating the base-ten conversion.
+168  An absent argument has no slot. An empty string occupies one slot.
+174  Code calling a function can test its status independently of what it printed.
+183  A partial final record still needs processing when read reaches EOF.
+187  Print the elements with printf '<%s>\n' "${items[@]}".
+191  For arbitrary filenames, match the producer and reader on the NUL delimiter.
+201  A glob is expanded before the loop starts. A read loop can consume a stream as it arrives.
+206  Function arguments replace positional parameters only for the duration of the call.
+210  local mode narrows the binding to the running function and its callees.
+215  A caller can capture stdout without also capturing an error message.
+220  Use a fixed printf format and pass a value containing % as a separate argument.
+231  The same script can be exercised directly and from a workflow.
+235  Sort the selected names before counting equal neighbors.
+244  A comma inside a quoted CSV field belongs to that field.
+250  LC_ALL=C sort fixes the ordering used for a reproducible machine report.
+253  A no-match result and an unreadable file need different handling.
+260  A scheduler does not change what counts as a correct report.
+264  Inject a failure before publication and compare the previous output bytes.
+273  When head exits early, a writer may receive SIGPIPE.
+280  Keep expanded traces from a real credential-bearing environment out of logs.
+291  wait "$pid" returns the status of that specific background process.
+300  jobs, fg, and bg act on jobs known to the interactive shell.
+304  The launch status and the eventually observed worker status can differ.
+308  A container entry point can use exec so the program receives signals directly.
+316  Record which input belongs to which worker before waiting.
+320  A relative path starts in the working directory of the process that opens it.
+325  Record cwd, interpreter and input environment where the job actually runs.
+330  The child's $0 supplies its name. The following argument is available as $1.
+333  Preserve the value May * independently of every parser along its route.
+338  Check the actual container image for the required binary.
+344  A Python script can be launched by Bash without being parsed as shell code.
+349  Text matching and searching for pathnames can use similar-looking patterns.
+362  Test a variable once unset, then again after assigning an empty string.
+369  Restore the caller's behavior automatically by exiting the subshell.
+372  Braces generate alternatives even when no matching files exist.
+376  Read from fd 3 in the loop so a helper can continue to use fd 0.
+383  A reader sees EOF only after all the corresponding writers have closed.
+386  A comparison result alone cannot certify the success of both producers.
+390  Define a record delimiter and who closes the channel at the end.
+397  Include unequal run times and a failed worker in the test fixture.
+403  Record the minimum supported Bash and test the features you use.
+409  An implementation named sh does not advertise support for Bash-only arrays.
+413  In Bash, help read documents the installed interpreter's builtin.
+420  Include a nonzero child exit and an unterminated final line in the fixture.
+425  Run a behavioral test on each promised interpreter version.
+435  A failed update should leave exactly the same bytes at the published path.
+439  Rejecting an unknown record before rename keeps the old file visible.
+443  An ordinary rename crosses directory names atomically only on the same filesystem.
+446  Store the status immediately if another command must run before it is reported.
+451  Atomic publication, writer coordination and crash durability are separate guarantees.
+456  Save a copy of the good result and compare it after the deliberately failed run.

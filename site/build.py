@@ -6,13 +6,14 @@ import shutil
 import sys
 from html import escape
 from pathlib import Path
+from motion.pages import publish as publish_videos
 from figures import (figure, figure_templates, guide_markup, load_figures, narration_timing,
                      playback_panel, update_edition, update_source_links)
 
 
 def page(title, body, *, transcript=False):
     nav = []
-    for label, url in (("Chapter audio", "chapters.html"), ("Transcript", "transcript.html")):
+    for label, url in (("Chapter videos", "videos.html"), ("Chapter audio", "chapters.html"), ("Transcript", "transcript.html")):
         current = ' aria-current="page"' if label == title else ""
         nav.append(f'<a href="{url}"{current}>{label}</a>')
     layout = "wrap transcript" if transcript else "wrap"
@@ -51,7 +52,7 @@ def chapter_cards(chapters, lesson_count, figures):
 <div class="meta">Chapter {n:02d} · {duration}</div><h3 id="title-{n}">{title}</h3>
 <audio id="audio-{n}" controls preload="none" aria-labelledby="title-{n}" src="{src}"></audio>
 {playback_panel(f"audio-{n}", n, chapter["start_seconds"])}
-<div class="links"><a href="{guide}">{link_text}</a>
+<div class="links"><a href="video-{n:02}.html">Watch chapter video</a><a href="{guide}">{link_text}</a>
 <a href="transcript.html#chapter-{n}">Transcript</a><a href="transcript.html#figure-{visual['id']}">View chapter figures</a><a href="{src}">Audio file</a></div></li>''')
     return '<ul class="cards">' + "\n".join(cards) + '</ul>'
 
@@ -100,7 +101,7 @@ def transcript_page(chapters, lesson_count, original, figures, timings):
         guide = guide_link(chapter, lesson_count)
         passages.append(f'''<section class="passage" id="chapter-{n}">
 <h2>{n:02d} · {title}</h2><div class="links"><span class="meta">{start}</span>
-<a href="chapters.html#chapter-{n}">Chapter audio</a><a href="{guide}">Open in the guide</a></div>
+<a href="video-{n:02}.html">Chapter video</a><a href="chapters.html#chapter-{n}">Chapter audio</a><a href="{guide}">Open in the guide</a></div>
 {''.join(paragraphs)}</section>''')
     intro = '''<p class="intro">Select a timestamp to listen from that passage.
 <a href="bash-transcript.txt">Plain text transcript</a></p>'''
@@ -139,6 +140,13 @@ def build(public):
             raise ValueError(f"Expected one guide link matching {original}")
         guide = guide.replace(original, published)
 
+    video_nav = '<a href="videos.html">Chapter videos</a>'
+    if video_nav not in guide:
+        anchor = '<a href="chapters.html">Chapter audio</a>'
+        if guide.count(anchor) != 1:
+            raise ValueError("Cannot locate the chapter navigation")
+        guide = guide.replace(anchor, video_nav + anchor)
+
     if '<link rel="stylesheet" href="figures.css">' not in guide:
         guide = guide.replace("</head>", '<link rel="stylesheet" href="figures.css"></head>')
     if 'data-audio="audio"' not in guide:
@@ -156,7 +164,8 @@ def build(public):
         transcript_page(chapters, lesson_count, transcript, figures, timings))
     shutil.copyfile(Path(__file__).with_name("reader.css"), public / "reader.css")
     update_source_links(public)
-    update_edition(public, edition, figures)
+    videos = publish_videos(public)
+    update_edition(public, edition, figures, videos)
 
 
 if __name__ == "__main__":

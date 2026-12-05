@@ -1,0 +1,2312 @@
+{
+ "lesson_references": [
+  [
+   "B326",
+   "B033"
+  ],
+  [
+   "B453",
+   "B347"
+  ],
+  [
+   "B504",
+   "B420"
+  ],
+  [
+   "B350",
+   "B503"
+  ],
+  [
+   "B351",
+   "B101"
+  ],
+  [
+   "B512",
+   "B517"
+  ],
+  [
+   "B514",
+   "B274"
+  ],
+  [
+   "B462",
+   "B291"
+  ],
+  [
+   "B006",
+   "B049"
+  ],
+  [
+   "B517",
+   "B521"
+  ],
+  [
+   "B013",
+   "B205"
+  ],
+  [
+   "B020",
+   "B629"
+  ],
+  [
+   "B420",
+   "B453"
+  ],
+  [
+   "B503",
+   "B179"
+  ],
+  [
+   "B688",
+   "B098"
+  ],
+  [
+   "B521",
+   "B220"
+  ]
+ ],
+ "index": {
+  "17": [
+   {
+    "course": "advanced-bitbucket-pipelines-automating-deployments-and-managing-third-party-integrations",
+    "cue": 461,
+    "lessons": [
+     [
+      "when-to-use-custom-pipes",
+      469,
+      470
+     ]
+    ]
+   },
+   {
+    "course": "advanced-php-debugging-techniques-14917698",
+    "cue": 471,
+    "lessons": [
+     [
+      "wordpress-cli-shell",
+      473,
+      474
+     ]
+    ]
+   },
+   {
+    "course": "advanced-python-projects-build-ai-applications",
+    "cue": 475,
+    "lessons": [
+     [
+      "how-to-run-the-front-end-of-the-chatbot",
+      477,
+      478
+     ]
+    ]
+   },
+   {
+    "course": "advanced-sql-for-application-development",
+    "cue": 479,
+    "lessons": [
+     [
+      "using-environment-variables-for-connection-parameters",
+      481,
+      482
+     ]
+    ]
+   },
+   {
+    "course": "agile-software-development-dealing-with-legacy-code-and-technical-debt",
+    "cue": 483,
+    "lessons": [
+     [
+      "set-up-a-dev-environment",
+      485,
+      486
+     ]
+    ]
+   },
+   {
+    "course": "ai-in-cybersecurity-the-future-of-red-teaming-and-blue-teaming",
+    "cue": 487,
+    "lessons": [
+     [
+      "soc-of-the-future-log-analysis-and-detection-engineering",
+      489,
+      490
+     ]
+    ]
+   },
+   {
+    "course": "angular-creating-and-hosting-a-full-stack-site",
+    "cue": 491,
+    "lessons": [
+     [
+      "installing-the-google-cloud-cli",
+      493,
+      494
+     ]
+    ]
+   },
+   {
+    "course": "apache-kafka-essential-training-getting-started-22398044",
+    "cue": 495,
+    "lessons": [
+     [
+      "kafka-client-scripts",
+      497,
+      498
+     ]
+    ]
+   },
+   {
+    "course": "aws-essential-training-for-developers-2023",
+    "cue": 499,
+    "lessons": [
+     [
+      "managing-long-running-jobs",
+      501,
+      502
+     ]
+    ]
+   },
+   {
+    "course": "aws-networking-14125632",
+    "cue": 503,
+    "lessons": [
+     [
+      "configure-vpc-subnets",
+      505,
+      506
+     ]
+    ]
+   },
+   {
+    "course": "azure-administration-essential-training-17225360",
+    "cue": 507,
+    "lessons": [
+     [
+      "azure-management-tools",
+      509,
+      510
+     ],
+     [
+      "managing-azure-with-azure-powershell-and-azure-cli",
+      511,
+      512
+     ]
+    ]
+   },
+   {
+    "course": "azure-devops-for-beginners-23145679",
+    "cue": 513,
+    "lessons": [
+     [
+      "the-pipeline-components",
+      515,
+      516
+     ]
+    ]
+   },
+   {
+    "course": "azure-essential-training-for-developers",
+    "cue": 517,
+    "lessons": [
+     [
+      "provision-a-virtual-machine",
+      519,
+      520
+     ]
+    ]
+   },
+   {
+    "course": "azure-spark-databricks-essential-training",
+    "cue": 521,
+    "lessons": [
+     [
+      "use-a-python-notebook-with-dashboards",
+      523,
+      524
+     ],
+     [
+      "use-a-spark-streaming-notebook",
+      525,
+      526
+     ]
+    ]
+   },
+   {
+    "course": "azure-understanding-the-big-picture-24392017",
+    "cue": 527,
+    "lessons": [
+     [
+      "build-out-your-system-with-virtual-machines",
+      529,
+      530
+     ]
+    ]
+   },
+   {
+    "course": "big-data-in-the-age-of-ai-24512408",
+    "cue": 531,
+    "lessons": [
+     [
+      "an-evolving-data-landscape",
+      533,
+      534
+     ]
+    ]
+   },
+   {
+    "course": "blockchain-for-developers-hyperledger-fabric-on-azure-14022311",
+    "cue": 535,
+    "lessons": [
+     [
+      "connect-to-network",
+      537,
+      538
+     ]
+    ]
+   },
+   {
+    "course": "build-with-ai-beyond-pair-programming-with-ai",
+    "cue": 539,
+    "lessons": [
+     [
+      "start-with-a-prompt",
+      541,
+      542
+     ]
+    ]
+   },
+   {
+    "course": "building-a-graphql-project-with-react-js",
+    "cue": 543,
+    "lessons": [
+     [
+      "installing-requirements",
+      545,
+      546
+     ]
+    ]
+   },
+   {
+    "course": "building-a-website-with-node-js-and-express-js-3",
+    "cue": 547,
+    "lessons": [
+     [
+      "using-the-exercise-files-and-github-24696875",
+      549,
+      550
+     ]
+    ]
+   },
+   {
+    "course": "burp-suite-essential-training",
+    "cue": 551,
+    "lessons": [
+     [
+      "exploiting-headers",
+      553,
+      554
+     ]
+    ]
+   },
+   {
+    "course": "complete-guide-to-aws-software-deployment",
+    "cue": 555,
+    "lessons": [
+     [
+      "create-an-aws-ec2-instance",
+      557,
+      558
+     ],
+     [
+      "writing-an-aws-cloudformation-template",
+      559,
+      560
+     ],
+     [
+      "initialize-an-aws-elastic-beanstalk-application",
+      561,
+      562
+     ]
+    ]
+   },
+   {
+    "course": "complete-guide-to-data-lakes-and-lakehouses",
+    "cue": 563,
+    "lessons": [
+     [
+      "installation-and-code-walkthrough",
+      565,
+      566
+     ]
+    ]
+   },
+   {
+    "course": "complete-guide-to-r-wrangling-visualizing-and-modeling-data",
+    "cue": 567,
+    "lessons": [
+     [
+      "navigating-the-rstudio-environment",
+      569,
+      570
+     ]
+    ]
+   },
+   {
+    "course": "computer-science-principles-programming",
+    "cue": 571,
+    "lessons": [
+     [
+      "forms-of-programming",
+      573,
+      574
+     ]
+    ]
+   },
+   {
+    "course": "continuous-delivery-for-cloud-native-java-apps",
+    "cue": 575,
+    "lessons": [
+     [
+      "lab-setup",
+      577,
+      578
+     ],
+     [
+      "continuous-delivery-overview",
+      579,
+      580
+     ]
+    ]
+   }
+  ],
+  "18": [
+   {
+    "course": "data-engineering-foundations",
+    "cue": 581,
+    "lessons": [
+     [
+      "airflow",
+      585,
+      586
+     ],
+     [
+      "scheduling-etl-pipeline-using-airflow",
+      587,
+      588
+     ]
+    ]
+   },
+   {
+    "course": "data-engineering-project-build-streaming-ingestion-pipelines-for-snowflake-with-aws",
+    "cue": 589,
+    "lessons": [
+     [
+      "setting-up-your-keys",
+      591,
+      592
+     ],
+     [
+      "installing-snowpipe-kafka-connector",
+      593,
+      594
+     ]
+    ]
+   },
+   {
+    "course": "data-engineering-dbt-for-sql",
+    "cue": 595,
+    "lessons": [
+     [
+      "what-you-should-know",
+      597,
+      598
+     ]
+    ]
+   },
+   {
+    "course": "data-pipeline-automation-with-github-actions-using-r-and-python",
+    "cue": 599,
+    "lessons": [
+     [
+      "introduction-to-github-actions",
+      601,
+      602
+     ],
+     [
+      "setting-github-actions-workflow",
+      603,
+      604
+     ],
+     [
+      "data-pipeline-deployment",
+      605,
+      606
+     ],
+     [
+      "deploying-dashboard-to-github-pages",
+      607,
+      608
+     ]
+    ]
+   },
+   {
+    "course": "database-foundations-intro-to-databases",
+    "cue": 609,
+    "lessons": [
+     [
+      "rdbms-command-line-interfaces",
+      611,
+      612
+     ]
+    ]
+   },
+   {
+    "course": "database-foundations-administration-8375189",
+    "cue": 613,
+    "lessons": [
+     [
+      "use-pg-dump-in-the-postgres-container",
+      615,
+      616
+     ],
+     [
+      "restore-a-postgres-database",
+      617,
+      618
+     ]
+    ]
+   },
+   {
+    "course": "database-foundations-application-development",
+    "cue": 619,
+    "lessons": [
+     [
+      "create-a-php-web-server",
+      621,
+      622
+     ],
+     [
+      "add-a-database-to-sql-server",
+      623,
+      624
+     ]
+    ]
+   },
+   {
+    "course": "databricks-certified-data-engineer-associate-cert-prep",
+    "cue": 625,
+    "lessons": [
+     [
+      "multilanguage-support",
+      627,
+      628
+     ]
+    ]
+   },
+   {
+    "course": "deep-learning-fundamentals-for-healthcare",
+    "cue": 629,
+    "lessons": [
+     [
+      "preparing-x-ray-image-datasets-for-computer-vision-tasks",
+      631,
+      632
+     ],
+     [
+      "classifying-normal-vs-pneumonia-x-rays-using-convolutional-neural-networks-cnns",
+      633,
+      635
+     ]
+    ]
+   },
+   {
+    "course": "developing-ci-cd-solutions-with-azure-devops-22123562",
+    "cue": 636,
+    "lessons": [
+     [
+      "key-concepts-of-azure-pipelines",
+      638,
+      639
+     ],
+     [
+      "configure-a-build-pipeline",
+      640,
+      641
+     ]
+    ]
+   },
+   {
+    "course": "devops-foundations-23454205",
+    "cue": 642,
+    "lessons": [
+     [
+      "aiops-using-ai-in-your-devops-work",
+      644,
+      645
+     ]
+    ]
+   },
+   {
+    "course": "devops-foundations-lean-and-agile-25685358",
+    "cue": 646,
+    "lessons": [
+     [
+      "devops-getting-started-building",
+      648,
+      649
+     ]
+    ]
+   },
+   {
+    "course": "devops-foundations-continuous-delivery-continuous-integration-14449917",
+    "cue": 650,
+    "lessons": [
+     [
+      "version-control-in-action-with-git",
+      652,
+      653
+     ],
+     [
+      "continuous-integration-in-action",
+      654,
+      655
+     ]
+    ]
+   },
+   {
+    "course": "devops-foundations-infrastructure-as-code-18965758",
+    "cue": 656,
+    "lessons": [
+     [
+      "continuous-integration-for-infrastructure",
+      658,
+      659
+     ],
+     [
+      "automate-all-the-things",
+      660,
+      661
+     ]
+    ]
+   },
+   {
+    "course": "devops-foundations-your-first-project-24355651",
+    "cue": 662,
+    "lessons": [
+     [
+      "what-you-should-know-24079507",
+      664,
+      665
+     ],
+     [
+      "installing-git-24078551",
+      666,
+      667
+     ],
+     [
+      "writing-your-integration-test-24079508",
+      668,
+      669
+     ]
+    ]
+   },
+   {
+    "course": "devops-tips",
+    "cue": 670,
+    "lessons": [
+     [
+      "a-deep-dive-into-the-devops-roadmap",
+      672,
+      673
+     ]
+    ]
+   },
+   {
+    "course": "devsecops-automated-security-testing",
+    "cue": 674,
+    "lessons": [
+     [
+      "setting-up-the-demo-environment",
+      676,
+      677
+     ]
+    ]
+   },
+   {
+    "course": "docker-essential-training",
+    "cue": 678,
+    "lessons": [
+     [
+      "configuring-lima",
+      680,
+      681
+     ],
+     [
+      "installing-docker-within-wsl",
+      682,
+      683
+     ],
+     [
+      "configure-docker-to-enable-debug-logging",
+      684,
+      685
+     ],
+     [
+      "the-anatomy-of-a-dockerfile",
+      686,
+      687
+     ],
+     [
+      "updating-the-image",
+      688,
+      689
+     ],
+     [
+      "starting-your-app-with-entrypoint",
+      690,
+      691
+     ],
+     [
+      "starting-your-app-with-cmd",
+      692,
+      693
+     ],
+     [
+      "multi-stage-builds",
+      694,
+      695
+     ],
+     [
+      "multi-app-images",
+      696,
+      697
+     ],
+     [
+      "configuring-the-docker-daemon",
+      698,
+      699
+     ],
+     [
+      "creating-the-container-to-run-containers",
+      700,
+      701
+     ],
+     [
+      "installing-docker-in-the-container-of-containers",
+      702,
+      703
+     ],
+     [
+      "sharing-a-host-s-network-with-host-mode-networking",
+      704,
+      705
+     ],
+     [
+      "creating-and-logging-into-authenticated-registries",
+      706,
+      707
+     ]
+    ]
+   },
+   {
+    "course": "docker-your-first-project",
+    "cue": 708,
+    "lessons": [
+     [
+      "what-you-should-know",
+      710,
+      711
+     ],
+     [
+      "reviewing-a-project-on-github",
+      712,
+      713
+     ],
+     [
+      "building-a-docker-image-from-dockerfile",
+      714,
+      715
+     ]
+    ]
+   },
+   {
+    "course": "elasticsearch-essential-training-2023",
+    "cue": 716,
+    "lessons": [
+     [
+      "bulk-loading-data",
+      718,
+      719
+     ]
+    ]
+   },
+   {
+    "course": "ethical-hacking-introduction-to-ethical-hacking-22666825",
+    "cue": 720,
+    "lessons": [
+     [
+      "recognizing-the-skills-of-an-ethical-hacker",
+      722,
+      723
+     ]
+    ]
+   },
+   {
+    "course": "ethical-hacking-enumeration-13945377",
+    "cue": 724,
+    "lessons": [
+     [
+      "profiling-a-unix-host",
+      726,
+      727
+     ]
+    ]
+   },
+   {
+    "course": "ethical-hacking-hacking-web-servers-and-web-applications",
+    "cue": 728,
+    "lessons": [
+     [
+      "moving-on-to-websockets",
+      730,
+      731
+     ],
+     [
+      "using-the-modsecurity-waf",
+      732,
+      733
+     ]
+    ]
+   },
+   {
+    "course": "ethical-hacking-mobile-devices-and-platforms",
+    "cue": 734,
+    "lessons": [
+     [
+      "extracting-and-reading-javascript-code-2",
+      736,
+      737
+     ],
+     [
+      "getting-command-line-access-with-adb",
+      738,
+      739
+     ]
+    ]
+   },
+   {
+    "course": "ethical-hacking-session-hijacking",
+    "cue": 740,
+    "lessons": [
+     [
+      "understanding-websockets",
+      742,
+      743
+     ]
+    ]
+   },
+   {
+    "course": "ethical-hacking-sql-injection",
+    "cue": 744,
+    "lessons": [
+     [
+      "using-sql",
+      746,
+      747
+     ],
+     [
+      "deep-diving-the-target-with-sqli",
+      748,
+      749
+     ],
+     [
+      "defeating-the-waf",
+      750,
+      751
+     ]
+    ]
+   },
+   {
+    "course": "excel-advanced-formulas-and-functions-2023",
+    "cue": 752,
+    "lessons": [
+     [
+      "index-match",
+      754,
+      755
+     ]
+    ]
+   },
+   {
+    "course": "functional-programming-with-php",
+    "cue": 756,
+    "lessons": [
+     [
+      "installing-and-running-php",
+      758,
+      759
+     ]
+    ]
+   }
+  ],
+  "19": [
+   {
+    "course": "google-cloud-professional-machine-learning-engineer-cert-prep",
+    "cue": 760,
+    "lessons": [
+     [
+      "cloud-developer-workspace-advantage",
+      764,
+      765
+     ],
+     [
+      "containerized-ml-microservices",
+      766,
+      767
+     ],
+     [
+      "tensorflow-serving-with-gpu-enabled-docker",
+      768,
+      769
+     ],
+     [
+      "building-rust-huggingface-translator",
+      770,
+      771
+     ]
+    ]
+   },
+   {
+    "course": "hands-on-introduction-data-engineering",
+    "cue": 772,
+    "lessons": [
+     [
+      "background-knowledge",
+      774,
+      775
+     ],
+     [
+      "build-a-1-task-dag",
+      776,
+      777
+     ],
+     [
+      "build-a-2-task-dag",
+      778,
+      779
+     ],
+     [
+      "extracting-data-with-airflow",
+      780,
+      781
+     ],
+     [
+      "loading-data-with-airflow",
+      782,
+      783
+     ]
+    ]
+   },
+   {
+    "course": "introduction-to-career-skills-in-software-development",
+    "cue": 784,
+    "lessons": [
+     [
+      "tech-careers-and-their-associated-programming-languages",
+      786,
+      787
+     ]
+    ]
+   },
+   {
+    "course": "introduction-to-it-automation",
+    "cue": 788,
+    "lessons": [
+     [
+      "what-you-should-know",
+      790,
+      791
+     ],
+     [
+      "automating-software-and-system-deployment",
+      792,
+      793
+     ],
+     [
+      "automation-tools-for-linux",
+      794,
+      795
+     ],
+     [
+      "automating-linux",
+      796,
+      797
+     ],
+     [
+      "using-scripts-to-automate-linux",
+      798,
+      799
+     ],
+     [
+      "using-powershell-scripts-to-automate-linux",
+      800,
+      801
+     ],
+     [
+      "using-scripts-to-automate-the-azure-cloud",
+      802,
+      803
+     ],
+     [
+      "using-azure-cli-scripts-to-automate-the-azure-cloud",
+      804,
+      805
+     ]
+    ]
+   },
+   {
+    "course": "introduction-to-linux-2021",
+    "cue": 806,
+    "lessons": [
+     [
+      "terminal-and-desktops",
+      808,
+      809
+     ],
+     [
+      "building-your-skills",
+      810,
+      811
+     ]
+    ]
+   },
+   {
+    "course": "introduction-to-spark-sql-and-dataframes",
+    "cue": 812,
+    "lessons": [
+     [
+      "install-spark-21043117",
+      814,
+      815
+     ]
+    ]
+   },
+   {
+    "course": "javascript-closures",
+    "cue": 816,
+    "lessons": [
+     [
+      "environment-setup-and-exercise-files-14367407",
+      818,
+      819
+     ]
+    ]
+   },
+   {
+    "course": "kali-linux-for-advanced-pen-testing-and-ethical-hacking",
+    "cue": 820,
+    "lessons": [
+     [
+      "introduction-to-shells",
+      822,
+      823
+     ],
+     [
+      "generating-shellcode-with-msfvenom",
+      824,
+      825
+     ],
+     [
+      "injecting-images-with-jhead",
+      826,
+      827
+     ],
+     [
+      "using-shellcode-in-exploits",
+      828,
+      829
+     ],
+     [
+      "exploiting-with-python",
+      830,
+      831
+     ],
+     [
+      "escalating-to-root",
+      832,
+      833
+     ]
+    ]
+   },
+   {
+    "course": "kotlin-multiplatform-development",
+    "cue": 834,
+    "lessons": [
+     [
+      "just-what-the-kdoctor-ordered",
+      836,
+      837
+     ]
+    ]
+   },
+   {
+    "course": "kubernetes-microservices-23787657",
+    "cue": 838,
+    "lessons": [
+     [
+      "history-of-application-deployments",
+      840,
+      841
+     ]
+    ]
+   },
+   {
+    "course": "kubernetes-your-first-project-2021",
+    "cue": 842,
+    "lessons": [
+     [
+      "what-you-should-know",
+      844,
+      845
+     ],
+     [
+      "configuring-aws-access",
+      846,
+      847
+     ],
+     [
+      "creating-the-local-docker-registry-with-make",
+      848,
+      849
+     ],
+     [
+      "templatizing-a-deployment",
+      850,
+      851
+     ]
+    ]
+   }
+  ],
+  "20": [
+   {
+    "course": "learning-apache-airflow",
+    "cue": 852,
+    "lessons": [
+     [
+      "an-overview-of-apache-airflow",
+      856,
+      857
+     ],
+     [
+      "apache-airflow-concepts-and-architecture",
+      858,
+      859
+     ],
+     [
+      "creating-your-first-dag",
+      860,
+      861
+     ],
+     [
+      "running-your-first-dag",
+      862,
+      863
+     ],
+     [
+      "creating-a-dag-using-the-with-keyword",
+      864,
+      865
+     ],
+     [
+      "using-the-bitshift-operators-for-dependency-specification",
+      866,
+      867
+     ],
+     [
+      "using-bash-scripts-in-the-dag",
+      868,
+      869
+     ],
+     [
+      "introducing-xcom",
+      870,
+      871
+     ],
+     [
+      "catch-up-with-all-previously-scheduled-runs",
+      872,
+      873
+     ]
+    ]
+   },
+   {
+    "course": "learning-docker-17236240",
+    "cue": 874,
+    "lessons": [
+     [
+      "create-a-docker-container-from-dockerfiles-part-1",
+      876,
+      877
+     ],
+     [
+      "interact-with-your-container",
+      878,
+      879
+     ]
+    ]
+   },
+   {
+    "course": "learning-docker-compose",
+    "cue": 880,
+    "lessons": [
+     [
+      "writing-a-docker-compose-configuration",
+      882,
+      883
+     ],
+     [
+      "mounting-volumes",
+      884,
+      885
+     ],
+     [
+      "environment-variables",
+      886,
+      887
+     ]
+    ]
+   },
+   {
+    "course": "learning-git-and-github-23011330",
+    "cue": 888,
+    "lessons": [
+     [
+      "installing-git-and-requirements",
+      890,
+      891
+     ]
+    ]
+   },
+   {
+    "course": "learning-jenkins-automating-software-development-and-system-administration",
+    "cue": 892,
+    "lessons": [
+     [
+      "prerequisites-and-key-terms",
+      894,
+      895
+     ],
+     [
+      "run-and-monitor-jobs",
+      896,
+      897
+     ]
+    ]
+   },
+   {
+    "course": "learning-kubernetes-16086900",
+    "cue": 898,
+    "lessons": [
+     [
+      "check-that-your-application-is-working-with-busybox",
+      900,
+      901
+     ]
+    ]
+   },
+   {
+    "course": "learning-linux-command-line-2023",
+    "cue": 902,
+    "lessons": [
+     [
+      "learning-linux-command-line",
+      904,
+      905
+     ],
+     [
+      "a-very-quick-intro-to-linux",
+      906,
+      907
+     ],
+     [
+      "following-along-on-other-platforms",
+      908,
+      909
+     ],
+     [
+      "using-github-codespaces-with-this-course",
+      910,
+      911
+     ],
+     [
+      "what-is-the-command-line",
+      912,
+      913
+     ],
+     [
+      "write-commands-in-a-shell-at-the-prompt",
+      914,
+      915
+     ],
+     [
+      "finding-help-for-commands",
+      916,
+      917
+     ],
+     [
+      "helpful-keyboard-shortcuts-in-the-terminal",
+      918,
+      919
+     ],
+     [
+      "understanding-file-paths",
+      920,
+      921
+     ],
+     [
+      "navigating-the-file-system",
+      922,
+      923
+     ],
+     [
+      "modify-file-permissions",
+      924,
+      925
+     ],
+     [
+      "output-redirection",
+      926,
+      927
+     ],
+     [
+      "exploring-environment-variables-and-path",
+      928,
+      929
+     ],
+     [
+      "next-steps",
+      930,
+      931
+     ]
+    ]
+   },
+   {
+    "course": "learning-linux-command-line-26594217",
+    "cue": 932,
+    "lessons": [
+     [
+      "learning-linux-command-line",
+      934,
+      935
+     ],
+     [
+      "a-very-quick-intro-to-linux",
+      936,
+      937
+     ],
+     [
+      "using-github-codespaces-with-this-course",
+      938,
+      939
+     ],
+     [
+      "following-along-on-other-platforms",
+      940,
+      941
+     ],
+     [
+      "what-is-the-command-line",
+      942,
+      943
+     ],
+     [
+      "write-commands-in-a-shell-at-the-prompt",
+      944,
+      945
+     ],
+     [
+      "finding-help-for-commands",
+      946,
+      947
+     ],
+     [
+      "helpful-keyboard-shortcuts-in-the-terminal",
+      948,
+      949
+     ],
+     [
+      "understanding-file-paths",
+      950,
+      951
+     ],
+     [
+      "modify-file-permissions",
+      952,
+      953
+     ],
+     [
+      "output-redirection",
+      954,
+      955
+     ],
+     [
+      "exploring-environment-variables-and-path",
+      956,
+      957
+     ],
+     [
+      "next-steps",
+      958,
+      959
+     ]
+    ]
+   },
+   {
+    "course": "learning-powershell",
+    "cue": 960,
+    "lessons": [
+     [
+      "azure-powershell",
+      962,
+      963
+     ]
+    ]
+   },
+   {
+    "course": "learning-spring-6-with-spring-boot-3",
+    "cue": 964,
+    "lessons": [
+     [
+      "run-postgresql",
+      966,
+      967
+     ]
+    ]
+   },
+   {
+    "course": "learning-xai-explainable-artificial-intelligence-25369961",
+    "cue": 968,
+    "lessons": [
+     [
+      "prompt-engineering-crash-course",
+      970,
+      971
+     ]
+    ]
+   },
+   {
+    "course": "linux-files-and-permissions-14025387",
+    "cue": 972,
+    "lessons": [
+     [
+      "reconfigure-or-migrate-centos",
+      974,
+      975
+     ],
+     [
+      "using-character-classes",
+      976,
+      977
+     ],
+     [
+      "matching-with-brace-expansion",
+      978,
+      979
+     ],
+     [
+      "the-magic-of-extended-globs",
+      980,
+      981
+     ],
+     [
+      "initial-permissions-using-umask",
+      982,
+      983
+     ]
+    ]
+   },
+   {
+    "course": "linux-overview-and-installation-13912059",
+    "cue": 984,
+    "lessons": [
+     [
+      "reconfigure-or-migrate-centos-8",
+      986,
+      987
+     ]
+    ]
+   },
+   {
+    "course": "lpic-1-exam-101-version-5-0-cert-prep",
+    "cue": 988,
+    "lessons": [
+     [
+      "query-packages-with-rpm",
+      990,
+      991
+     ],
+     [
+      "simple-and-compound-commands",
+      992,
+      993
+     ],
+     [
+      "modify-the-shell-environment",
+      994,
+      995
+     ],
+     [
+      "the-path-and-command-execution",
+      996,
+      997
+     ],
+     [
+      "finding-text-in-files-with-grep",
+      998,
+      999
+     ],
+     [
+      "search-text-using-regular-expressions",
+      1000,
+      1001
+     ],
+     [
+      "file-globbing-and-parameter-expansion",
+      1002,
+      1003
+     ],
+     [
+      "modify-local-user-accounts",
+      1004,
+      1005
+     ],
+     [
+      "default-permissions-using-umask",
+      1006,
+      1007
+     ]
+    ]
+   },
+   {
+    "course": "lpic-1-exam-102-version-5-0-cert-prep",
+    "cue": 1008,
+    "lessons": [
+     [
+      "set-environment-variables",
+      1010,
+      1011
+     ],
+     [
+      "bash-functions-for-frequent-tasks",
+      1012,
+      1013
+     ],
+     [
+      "bash-aliases-as-shortcuts",
+      1014,
+      1015
+     ],
+     [
+      "set-command-search-path",
+      1016,
+      1017
+     ],
+     [
+      "introduction-to-bash",
+      1018,
+      1019
+     ],
+     [
+      "what-is-a-shell-script",
+      1020,
+      1021
+     ],
+     [
+      "execute-compound-commands",
+      1022,
+      1023
+     ],
+     [
+      "use-command-and-variable-substitution",
+      1024,
+      1025
+     ],
+     [
+      "conditional-flow-with-if-then-if",
+      1026,
+      1027
+     ],
+     [
+      "conditional-flow-with-case",
+      1028,
+      1029
+     ],
+     [
+      "iterate-with-for-loops",
+      1030,
+      1031
+     ],
+     [
+      "using-return-codes",
+      1032,
+      1033
+     ],
+     [
+      "create-a-monitor-script",
+      1034,
+      1035
+     ],
+     [
+      "modify-users",
+      1036,
+      1037
+     ],
+     [
+      "manage-special-purpose-and-limited-accounts",
+      1038,
+      1039
+     ],
+     [
+      "configure-local-and-remote-printers-with-cups",
+      1040,
+      1041
+     ]
+    ]
+   }
+  ],
+  "21": [
+   {
+    "course": "manage-storage-in-azure",
+    "cue": 1042,
+    "lessons": [
+     [
+      "what-you-should-know",
+      1046,
+      1047
+     ],
+     [
+      "migrating-and-transferring-data-into-azure-storage-using-azcopy",
+      1048,
+      1049
+     ],
+     [
+      "create-and-manage-a-storage-account-with-azure-powershell",
+      1050,
+      1051
+     ],
+     [
+      "create-and-manage-a-storage-account-with-the-azure-cli",
+      1052,
+      1053
+     ],
+     [
+      "the-control-plane-and-the-data-plane",
+      1054,
+      1055
+     ],
+     [
+      "authorize-operations-with-entra-id-and-azure-rbac",
+      1056,
+      1057
+     ],
+     [
+      "mounting-a-file-share-to-linux",
+      1058,
+      1059
+     ]
+    ]
+   },
+   {
+    "course": "microsoft-365-administration",
+    "cue": 1060,
+    "lessons": [
+     [
+      "manage-microsoft-365-by-using-powershell",
+      1062,
+      1063
+     ]
+    ]
+   },
+   {
+    "course": "microsoft-azure-networking-concepts-24557931",
+    "cue": 1064,
+    "lessons": [
+     [
+      "introduction-to-the-azure-management-portal",
+      1066,
+      1067
+     ]
+    ]
+   },
+   {
+    "course": "nail-your-devops-interview",
+    "cue": 1068,
+    "lessons": [
+     [
+      "scripting-and-programming-18737064",
+      1070,
+      1071
+     ]
+    ]
+   },
+   {
+    "course": "netops-devops-for-network-engineers-automating-networks",
+    "cue": 1072,
+    "lessons": [
+     [
+      "what-you-should-know",
+      1074,
+      1075
+     ]
+    ]
+   },
+   {
+    "course": "offensive-penetration-testing",
+    "cue": 1076,
+    "lessons": [
+     [
+      "offensive-penetration-testing-course-overview",
+      1078,
+      1079
+     ],
+     [
+      "understanding-the-command-line",
+      1080,
+      1081
+     ],
+     [
+      "who-what-when-where-and-how-of-the-linux-command-line",
+      1082,
+      1083
+     ],
+     [
+      "scanning-with-netcat",
+      1084,
+      1085
+     ],
+     [
+      "ssh-enumeration",
+      1086,
+      1087
+     ],
+     [
+      "web-application-enumeration",
+      1088,
+      1089
+     ],
+     [
+      "understanding-the-code",
+      1090,
+      1091
+     ],
+     [
+      "the-different-types-of-shells",
+      1092,
+      1093
+     ],
+     [
+      "how-to-upgrade-a-shell",
+      1094,
+      1095
+     ],
+     [
+      "transferring-files-demo",
+      1096,
+      1097
+     ],
+     [
+      "privilege-escalation-walkthrough-linux",
+      1098,
+      1099
+     ]
+    ]
+   },
+   {
+    "course": "owasp-top-10-7-identification-and-authentication-failures-and-8-software-and-data-integrity-failures",
+    "cue": 1100,
+    "lessons": [
+     [
+      "example-2-2021-codecov-bash-uploader-compromise",
+      1102,
+      1103
+     ]
+    ]
+   },
+   {
+    "course": "penetration-testing-essential-training-2021",
+    "cue": 1104,
+    "lessons": [
+     [
+      "build-a-foundation-in-penetration-testing",
+      1106,
+      1107
+     ],
+     [
+      "what-you-need-to-know",
+      1108,
+      1109
+     ],
+     [
+      "script-with-powershell",
+      1110,
+      1111
+     ],
+     [
+      "refresh-your-bash-skills",
+      1112,
+      1113
+     ],
+     [
+      "control-the-flow-in-a-script",
+      1114,
+      1115
+     ],
+     [
+      "use-functions-in-bash",
+      1116,
+      1117
+     ]
+    ]
+   },
+   {
+    "course": "penetration-testing-essential-training-24352676",
+    "cue": 1118,
+    "lessons": [
+     [
+      "what-you-should-know",
+      1120,
+      1121
+     ],
+     [
+      "scripting-with-powershell",
+      1122,
+      1123
+     ],
+     [
+      "refreshing-your-bash-skills",
+      1124,
+      1125
+     ],
+     [
+      "controlling-the-flow-in-a-script",
+      1126,
+      1127
+     ],
+     [
+      "using-functions-in-bash",
+      1128,
+      1129
+     ]
+    ]
+   },
+   {
+    "course": "penetration-testing-web-apps-with-kali-and-burp-suite",
+    "cue": 1130,
+    "lessons": [
+     [
+      "exploiting-through-an-aspx-shell-with-cadaver",
+      1132,
+      1133
+     ]
+    ]
+   },
+   {
+    "course": "php-testing-legacy-applications",
+    "cue": 1134,
+    "lessons": [
+     [
+      "what-you-need-you-to-know",
+      1136,
+      1137
+     ]
+    ]
+   },
+   {
+    "course": "php-creating-secure-websites-8399320",
+    "cue": 1138,
+    "lessons": [
+     [
+      "remote-system-execution",
+      1140,
+      1141
+     ]
+    ]
+   },
+   {
+    "course": "powershell-7-essential-training",
+    "cue": 1142,
+    "lessons": [
+     [
+      "navigate-the-file-system",
+      1144,
+      1145
+     ]
+    ]
+   },
+   {
+    "course": "practical-cybersecurity-for-it-professionals",
+    "cue": 1146,
+    "lessons": [
+     [
+      "remote-control-with-sliver",
+      1148,
+      1149
+     ],
+     [
+      "setting-up-a-netcat-honeypot",
+      1150,
+      1151
+     ]
+    ]
+   },
+   {
+    "course": "practical-github-actions",
+    "cue": 1152,
+    "lessons": [
+     [
+      "how-actions-work",
+      1154,
+      1155
+     ],
+     [
+      "creating-an-entry-point",
+      1156,
+      1157
+     ]
+    ]
+   },
+   {
+    "course": "programming-foundations-software-testing-qa",
+    "cue": 1158,
+    "lessons": [
+     [
+      "have-bug-bashes",
+      1160,
+      1161
+     ],
+     [
+      "next-steps",
+      1162,
+      1163
+     ]
+    ]
+   },
+   {
+    "course": "react-native-essential-training",
+    "cue": 1164,
+    "lessons": [
+     [
+      "requirements-and-setup",
+      1166,
+      1167
+     ]
+    ]
+   },
+   {
+    "course": "react-js-building-an-interface-8551484",
+    "cue": 1168,
+    "lessons": [
+     [
+      "installing-requirements",
+      1170,
+      1171
+     ]
+    ]
+   },
+   {
+    "course": "red-hat-certified-engineer-ex294-cert-prep-2-using-ansible-playbooks",
+    "cue": 1172,
+    "lessons": [
+     [
+      "reconfigure-migrate-centos",
+      1174,
+      1175
+     ],
+     [
+      "create-structured-configuration",
+      1176,
+      1177
+     ],
+     [
+      "registering-variables",
+      1178,
+      1179
+     ],
+     [
+      "the-when-statement",
+      1180,
+      1181
+     ]
+    ]
+   },
+   {
+    "course": "red-hat-certified-engineer-ex294-cert-prep-3-managing-systems-with-ansible",
+    "cue": 1182,
+    "lessons": [
+     [
+      "reconfigure-migrate-centos",
+      1184,
+      1185
+     ],
+     [
+      "create-the-directory-structure",
+      1186,
+      1187
+     ],
+     [
+      "using-control-structures-in-jinja2",
+      1188,
+      1189
+     ],
+     [
+      "using-playbooks-to-create-users",
+      1190,
+      1191
+     ],
+     [
+      "troubleshooting-ansible-playbooks",
+      1192,
+      1193
+     ]
+    ]
+   },
+   {
+    "course": "red-hat-certified-engineer-ex294-cert-prep-1-foundations-of-ansible",
+    "cue": 1194,
+    "lessons": [
+     [
+      "reconfigure-or-migrate-centos",
+      1196,
+      1197
+     ],
+     [
+      "ansible-concepts",
+      1198,
+      1199
+     ],
+     [
+      "install-ansible-on-the-control-node",
+      1200,
+      1201
+     ],
+     [
+      "introduction-to-ad-hoc-commands",
+      1202,
+      1203
+     ],
+     [
+      "manage-users",
+      1204,
+      1205
+     ],
+     [
+      "manage-connection-methods",
+      1206,
+      1207
+     ]
+    ]
+   },
+   {
+    "course": "red-hat-certified-system-administrator-ex200-cert-prep-2-file-access-storage-and-security",
+    "cue": 1208,
+    "lessons": [
+     [
+      "modify-local-user-accounts",
+      1210,
+      1211
+     ],
+     [
+      "about-containers-on-enterprise-linux",
+      1212,
+      1213
+     ],
+     [
+      "inspect-container-images",
+      1214,
+      1215
+     ],
+     [
+      "managing-containers",
+      1216,
+      1217
+     ],
+     [
+      "working-with-container-images",
+      1218,
+      1219
+     ],
+     [
+      "attach-persistent-storage-to-a-container",
+      1220,
+      1221
+     ]
+    ]
+   },
+   {
+    "course": "red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745",
+    "cue": 1222,
+    "lessons": [
+     [
+      "use-character-classes",
+      1224,
+      1225
+     ],
+     [
+      "4523570",
+      1226,
+      1227
+     ],
+     [
+      "create-files-and-directories",
+      1228,
+      1229
+     ],
+     [
+      "get-package-information-with-rpm",
+      1230,
+      1231
+     ],
+     [
+      "rpm-query-formatting",
+      1232,
+      1233
+     ],
+     [
+      "what-makes-a-shell-script-a-shell-script",
+      1234,
+      1235
+     ],
+     [
+      "bash-variable-scope",
+      1236,
+      1237
+     ],
+     [
+      "positional-arguments",
+      1238,
+      1239
+     ],
+     [
+      "pipe-data-into-a-script",
+      1240,
+      1241
+     ],
+     [
+      "output-to-stdout-and-stderr",
+      1242,
+      1243
+     ],
+     [
+      "conditional-flow-with-if-then-if",
+      1244,
+      1245
+     ],
+     [
+      "conditional-flow-with-case",
+      1246,
+      1247
+     ],
+     [
+      "numeric-conditions",
+      1248,
+      1249
+     ],
+     [
+      "string-conditions",
+      1250,
+      1251
+     ],
+     [
+      "use-looping-constructs-the-for-loop",
+      1252,
+      1253
+     ]
+    ]
+   },
+   {
+    "course": "rust-for-data-engineering",
+    "cue": 1254,
+    "lessons": [
+     [
+      "hashmap-language-comparison",
+      1256,
+      1257
+     ],
+     [
+      "cloud-developer-workspace-advantage",
+      1258,
+      1259
+     ],
+     [
+      "learn-aws-cloudshell",
+      1260,
+      1261
+     ],
+     [
+      "prototyping-ai-apis-with-aws-cloudshell",
+      1262,
+      1263
+     ],
+     [
+      "rust-gpu-hugging-face-translator",
+      1264,
+      1265
+     ]
+    ]
+   }
+  ],
+  "22": [
+   {
+    "course": "securing-containers-and-kubernetes-ecosystem",
+    "cue": 1266,
+    "lessons": [
+     [
+      "secure-container-images-part-1",
+      1270,
+      1271
+     ]
+    ]
+   },
+   {
+    "course": "sql-server-containerization-modern-deployment-strategies-for-data-driven-organizations",
+    "cue": 1272,
+    "lessons": [
+     [
+      "installing-kubernetes",
+      1274,
+      1275
+     ]
+    ]
+   },
+   {
+    "course": "stealth-penetration-testing-with-advanced-enumeration",
+    "cue": 1276,
+    "lessons": [
+     [
+      "using-powerhub",
+      1278,
+      1279
+     ]
+    ]
+   },
+   {
+    "course": "structured-vibe-coding-with-ai-coding-agents",
+    "cue": 1280,
+    "lessons": [
+     [
+      "model-selection-for-optimal-vibe-coding",
+      1282,
+      1283
+     ],
+     [
+      "warm-up-a-landing-page-for-your-ai-consulting-business",
+      1284,
+      1285
+     ]
+    ]
+   },
+   {
+    "course": "threat-modeling-denial-of-service-and-expansion-of-authority",
+    "cue": 1286,
+    "lessons": [
+     [
+      "main-forms-of-corrupt-input",
+      1288,
+      1289
+     ],
+     [
+      "sandboxes-and-isolation-protect-your-environment",
+      1290,
+      1291
+     ]
+    ]
+   },
+   {
+    "course": "troubleshooting-and-debugging-kafka",
+    "cue": 1292,
+    "lessons": [
+     [
+      "running-the-confluent-platform-locally",
+      1294,
+      1295
+     ]
+    ]
+   },
+   {
+    "course": "tuning-kafka",
+    "cue": 1296,
+    "lessons": [
+     [
+      "install-and-set-up-apache-kafka",
+      1298,
+      1299
+     ]
+    ]
+   },
+   {
+    "course": "ubuntu-linux-operating-system-basics",
+    "cue": 1300,
+    "lessons": [
+     [
+      "working-with-processes",
+      1302,
+      1303
+     ],
+     [
+      "system-usage-reporting",
+      1304,
+      1305
+     ]
+    ]
+   },
+   {
+    "course": "ubuntu-linux-user-and-group-management",
+    "cue": 1306,
+    "lessons": [
+     [
+      "users-and-groups",
+      1308,
+      1309
+     ],
+     [
+      "modify-and-delete-user-accounts",
+      1310,
+      1311
+     ],
+     [
+      "home-folder-templating-and-global-environment-configuration",
+      1312,
+      1313
+     ]
+    ]
+   },
+   {
+    "course": "web-servers-and-apis-using-c-plus-plus",
+    "cue": 1314,
+    "lessons": [
+     [
+      "adding-a-volume",
+      1316,
+      1317
+     ],
+     [
+      "solution-modify-the-example-page",
+      1318,
+      1319
+     ]
+    ]
+   },
+   {
+    "course": "windows-server-2019-essential-training",
+    "cue": 1320,
+    "lessons": [
+     [
+      "windows-subsystem-for-linux",
+      1322,
+      1323
+     ]
+    ]
+   }
+  ]
+ }
+}

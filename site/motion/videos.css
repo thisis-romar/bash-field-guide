@@ -1,0 +1,17 @@
+.films { padding-bottom: 4rem }
+.films h1 { margin-bottom: .5em }
+.films > .meta { margin: 1.8rem 0 -.5rem }
+#film { display:block; width:100%; aspect-ratio:16/9; height:auto; background:#142e29 }
+.video-links, .adjacent { margin-block:1.15rem }
+.film-index, .film-chapters { list-style:none; margin:0; padding:0 }
+.film-index li, .film-chapters li { border-bottom:1px solid var(--line) }
+.film-index li a { display:grid; grid-template-columns:2.5rem 1fr auto; align-items:baseline; gap:.75rem; padding:.7rem 0; text-decoration:none }
+.film-index li a:hover strong, .film-index li a:focus strong { text-decoration:underline }
+.runtime { font-variant-numeric:tabular-nums; color:var(--muted) }
+.film-chapters a { display:inline-block; padding:.4rem 0 }
+.films details { margin:1rem 0 }
+#source-now, #figure-now { background:var(--paper); padding:.9rem 1rem; border-left:4px solid var(--teal); margin:.8rem 0 }
+#figure-now:not([hidden]) { display:flex; gap:1rem; align-items:center }
+#figure-now img { display:block; width:clamp(6rem,24vw,14rem); height:auto }
+#figure-now p, #source-now p { margin:.18rem 0 }
+.films video:focus-visible { outline:3px solid #b87607; outline-offset:3px }
