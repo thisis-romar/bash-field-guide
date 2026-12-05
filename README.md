@@ -8,7 +8,9 @@ An original course from the first shell command to a tested reporting script. Th
 - [Play the complete recording](https://thisis-romar.github.io/bash-field-guide/bash-course.m4a)
 - [Browse the timestamped course references](https://thisis-romar.github.io/bash-field-guide/#sources)
 
-The guide and transcript show 28 selected course frames alongside the passages they illustrate. Each figure opens at full resolution and links to the source lesson at the displayed second. [Figure sources and frame timestamps](https://thisis-romar.github.io/bash-field-guide/figures.json)
+The guide and transcript show 47 selected frames from 31 courses alongside the passages they illustrate. Each figure opens at full resolution and links to the source lesson at the displayed second. [Figure sources and frame timestamps](https://thisis-romar.github.io/bash-field-guide/figures.json)
+
+The second review covered the 100 courses that had no figures in the first edition. Footage was available for 92 of them. The review added 19 figures from 16 courses, including examples of shell permissions, environment inheritance, stream handling, and testing. [Course-by-course review (CSV)](https://thisis-romar.github.io/bash-field-guide/figure-review.csv)
 
 The narration was produced with [SpeechKit](https://github.com/EMBLEM-NLP/speechkit-voice-tts-offline-pipeline/tree/22fd8b99e4e3e5d787e9cdfe31b680684a98d9b2). References point to the [pinned transcript vault](https://github.com/thisis-romar/linkedin-learning-vault/tree/a5cc0c7ac9d740049aa6f4552b299e38132abfda).
 

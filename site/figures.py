@@ -50,7 +50,7 @@ def load_figures(public, chapters):
     if set(result) != {c["number"] for c in chapters}:
         raise ValueError("Every published chapter must have an illustration")
     shutil.copytree(HERE / "figures", public / "figures", dirs_exist_ok=True)
-    for name in ("figures.json", "figures.css", "chapter-figures.js"):
+    for name in ("figures.json", "figures.css", "chapter-figures.js", "figure-review.csv"):
         shutil.copyfile(HERE / name, public / name)
     return result
 
@@ -100,7 +100,7 @@ def update_edition(public, edition, groups):
     images = [r["image"] for group in groups.values() for r in group]
     changed = ["bash-guide.html", "bash-mentions.json", "bash-course-inventory.json", "index.html",
                "chapters.html", "transcript.html", "reader.css", "figures.css", "chapter-figures.js",
-               "figures.json", *images]
+               "figures.json", "figure-review.csv", *images]
     for name in changed:
         path = public / name
         existing[name] = {"file": name, "bytes": path.stat().st_size, "sha256": checksum(path)}

@@ -25,6 +25,68 @@
     "source_url": "https://www.linkedin.com/learning/learning-linux-command-line-26594217/what-is-the-command-line?seekTo=213"
   },
   {
+    "id": "01-which-prompt-is-reading",
+    "chapter": 1,
+    "passage": "ch01-p01",
+    "recording_second": 50,
+    "title": "Who is reading the next line?",
+    "alt": "The terminal shows exit at a wp> prompt, a new wp shell invocation, and a PHP call at the next wp> prompt.",
+    "caption": "Follow the prompt down the screen. The command wp shell starts the WordPress PHP interpreter. At wp> the input is PHP. Typing exit returns control to the calling shell in the same terminal.",
+    "image": "figures/01-which-prompt-is-reading.png",
+    "width": 1152,
+    "height": 720,
+    "course": "Advanced PHP: Debugging Techniques",
+    "lesson": "WordPress CLI shell",
+    "course_slug": "advanced-php-debugging-techniques-14917698",
+    "lesson_slug": "wordpress-cli-shell",
+    "source_second": 149,
+    "frame_pts": 2288640,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 2289152,
+    "sha256": "4e0dbc92a7a25b164097786e19a78116daf28b740dfc888f3af5cbc7610fa0a5",
+    "source_url": "https://www.linkedin.com/learning/advanced-php-debugging-techniques-14917698/wordpress-cli-shell?seekTo=149",
+    "crop": [
+      0,
+      81,
+      48,
+      17
+    ]
+  },
+  {
+    "id": "01-what-an-alias-changes",
+    "chapter": 1,
+    "passage": "ch01-p02",
+    "recording_second": 92,
+    "title": "What does ls mean in this session?",
+    "alt": "A startup file defines an alias that makes ls run with the options -lart.",
+    "caption": "The instructor’s Zsh profile gives ls four options automatically. Bash supports the same alias syntax. Run type ls in your own Bash session to see which definition applies there.",
+    "image": "figures/01-what-an-alias-changes.png",
+    "width": 1152,
+    "height": 720,
+    "course": "Complete Guide to AWS Software Deployment",
+    "lesson": "Initialize an AWS Elastic Beanstalk application",
+    "course_slug": "complete-guide-to-aws-software-deployment",
+    "lesson_slug": "initialize-an-aws-elastic-beanstalk-application",
+    "source_second": 129,
+    "frame_pts": 1981440,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 1981952,
+    "sha256": "d0a4dd4ff4725fe5eae796ae73a16d88fe6f1128d42f99ccb71ee86e0838bf22",
+    "source_url": "https://www.linkedin.com/learning/complete-guide-to-aws-software-deployment/initialize-an-aws-elastic-beanstalk-application?seekTo=129",
+    "crop": [
+      0,
+      0,
+      38,
+      6
+    ]
+  },
+  {
     "id": "02-relative-paths",
     "chapter": 2,
     "passage": "ch02-p01",
@@ -79,6 +141,37 @@
       78
     ],
     "source_url": "https://www.linkedin.com/learning/lpic-1-exam-101-version-5-0-cert-prep/file-globbing-and-parameter-expansion?seekTo=33"
+  },
+  {
+    "id": "02-read-versus-execute",
+    "chapter": 2,
+    "passage": "note02",
+    "recording_second": 314,
+    "title": "The same file can be readable and fail to execute",
+    "alt": "A terminal shows chmod -x test.sh, a permission error from ./test.sh, and successful output from bash test.sh.",
+    "caption": "After chmod -x, direct execution fails. The next command starts Bash explicitly and passes it a readable file. The two invocations exercise different permissions.",
+    "image": "figures/02-read-versus-execute.png",
+    "width": 1280,
+    "height": 720,
+    "course": "Learning Linux Command Line (2023)",
+    "lesson": "Modify file permissions",
+    "course_slug": "learning-linux-command-line-2023",
+    "lesson_slug": "modify-file-permissions",
+    "source_second": 154,
+    "frame_pts": 2365440,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 2365952,
+    "sha256": "fa35fa60f2346137cafc9bcfe95693285a3f81d5977e7ba517c6427f0777008f",
+    "source_url": "https://www.linkedin.com/learning/learning-linux-command-line-2023/modify-file-permissions?seekTo=154",
+    "crop": [
+      0,
+      52,
+      71,
+      27
+    ]
   },
   {
     "id": "03-brace-expansion",
@@ -212,6 +305,68 @@
     "source_url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/what-is-a-shell-script?seekTo=84"
   },
   {
+    "id": "05-export-to-children",
+    "chapter": 5,
+    "passage": "ch05-p02",
+    "recording_second": 700,
+    "title": "Which variable reaches a child?",
+    "alt": "A slide assigns VAR=10 on one line and runs export VAR on the next.",
+    "caption": "The assignment sets VAR in the current shell. Export marks its value for the environment of subsequently launched commands. A child that changes its copy leaves the parent’s value alone.",
+    "image": "figures/05-export-to-children.png",
+    "width": 1280,
+    "height": 720,
+    "course": "Red Hat Certified System Administrator (EX200) Cert Prep: 1 Deploy, Configure, and Manage",
+    "lesson": "Bash variable scope",
+    "course_slug": "red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745",
+    "lesson_slug": "bash-variable-scope",
+    "source_second": 82,
+    "frame_pts": 1259520,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 1260032,
+    "sha256": "bc42442a20b9caa638f8e47ae729c2a7cd0a477c0ac592b547f0637ecf31bf35",
+    "source_url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/bash-variable-scope?seekTo=82",
+    "crop": [
+      8,
+      8,
+      43,
+      29
+    ]
+  },
+  {
+    "id": "05-path-search-order",
+    "chapter": 5,
+    "passage": "ch05-p03",
+    "recording_second": 737,
+    "title": "Which bin directory wins?",
+    "alt": "A Bash profile prepends the Kafka bin directory to PATH and then prepends the Confluent bin directory.",
+    "caption": "Read the assignments in order. Each keeps the old PATH on the right. If both directories contain an executable with the same name, a fresh search checks Confluent first and Kafka second.",
+    "image": "figures/05-path-search-order.png",
+    "width": 1280,
+    "height": 720,
+    "course": "Troubleshooting and Debugging Kafka",
+    "lesson": "Running the Confluent platform locally",
+    "course_slug": "troubleshooting-and-debugging-kafka",
+    "lesson_slug": "running-the-confluent-platform-locally",
+    "source_second": 82,
+    "frame_pts": 1259520,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 1260032,
+    "sha256": "0a51dba43cc4576130eee1f78fc2b8138baaf4302043a0ffd4c7d2dd0dd848a7",
+    "source_url": "https://www.linkedin.com/learning/troubleshooting-and-debugging-kafka/running-the-confluent-platform-locally?seekTo=82",
+    "crop": [
+      0,
+      4,
+      51,
+      21
+    ]
+  },
+  {
     "id": "06-test-the-command",
     "chapter": 6,
     "passage": "ch06-p01",
@@ -237,6 +392,37 @@
     "source_url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/conditional-flow-with-if-then-if?seekTo=28"
   },
   {
+    "id": "06-text-or-number",
+    "chapter": 6,
+    "passage": "ch06-p02",
+    "recording_second": 861,
+    "title": "Do these digits sort as text or as numbers?",
+    "alt": "A table labels the less-than and greater-than signs inside double brackets as text comparisons.",
+    "caption": "Try 10 and 2 in the C locale. The text test [[ 10 < 2 ]] succeeds because the first characters are 1 and 2. The numeric test [[ 10 -lt 2 ]] fails.",
+    "image": "figures/06-text-or-number.png",
+    "width": 1280,
+    "height": 720,
+    "course": "Red Hat Certified System Administrator (EX200) Cert Prep: 1 Deploy, Configure, and Manage",
+    "lesson": "Numeric conditions",
+    "course_slug": "red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745",
+    "lesson_slug": "numeric-conditions",
+    "source_second": 34,
+    "frame_pts": 522240,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 522752,
+    "sha256": "263c74b0f7e9e8e6db92904ab7a25f90392309fa8e1e96a99c3f1310e6914acb",
+    "source_url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/numeric-conditions?seekTo=34",
+    "crop": [
+      10,
+      10,
+      80,
+      71
+    ]
+  },
+  {
     "id": "07-loop-values",
     "chapter": 7,
     "passage": "ch07-p01",
@@ -260,6 +446,68 @@
     "next_frame_pts": 369152,
     "sha256": "2500265f5e84315ad1210746286ec21901893e90108dc74ad9c78fd63894bcb2",
     "source_url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/iterate-with-for-loops?seekTo=24"
+  },
+  {
+    "id": "07-read-a-line-literally",
+    "chapter": 7,
+    "passage": "ch07-p01",
+    "recording_second": 960,
+    "title": "Keep spaces and backslashes when reading a line",
+    "alt": "A Bash loop uses IFS= read -r LINE and passes the line in double quotes to echo.",
+    "caption": "IFS= preserves leading and trailing whitespace for this read. The -r option keeps backslashes literal. The guide’s lab also handles a final record with no terminating newline.",
+    "image": "figures/07-read-a-line-literally.png",
+    "width": 1152,
+    "height": 720,
+    "course": "Red Hat Certified System Administrator (EX200) Cert Prep: 1 Deploy, Configure, and Manage",
+    "lesson": "Pipe data into a script",
+    "course_slug": "red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745",
+    "lesson_slug": "pipe-data-into-a-script",
+    "source_second": 82,
+    "frame_pts": 1259520,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 1260032,
+    "sha256": "feaed7a95f7982dd93402b5bc4e92ecb739e997adca18d084fc8abeb220ca7b1",
+    "source_url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/pipe-data-into-a-script?seekTo=82",
+    "crop": [
+      0,
+      15,
+      33,
+      21
+    ]
+  },
+  {
+    "id": "07-expand-template-filenames",
+    "chapter": 7,
+    "passage": "note07",
+    "recording_second": 1082,
+    "title": "Three filenames from one brace expression",
+    "alt": "The terminal moves deployment.yaml, service.yaml, and ingress.yaml into chart/templates using one brace expression.",
+    "caption": "The shell attaches .yaml to each of the three names before mv runs. The final argument, chart/templates, supplies a single destination directory. Brace expansion constructs the names even if a source file is missing.",
+    "image": "figures/07-expand-template-filenames.png",
+    "width": 1280,
+    "height": 720,
+    "course": "Kubernetes: Your First Project (2021)",
+    "lesson": "Templatizing a Deployment",
+    "course_slug": "kubernetes-your-first-project-2021",
+    "lesson_slug": "templatizing-a-deployment",
+    "source_second": 211,
+    "frame_pts": 3240960,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 3241472,
+    "sha256": "641844af106198dcbf26b958661b9d7d345af0c26f8e3257dce4d5dfafff6707",
+    "source_url": "https://www.linkedin.com/learning/kubernetes-your-first-project-2021/templatizing-a-deployment?seekTo=211",
+    "crop": [
+      0,
+      0,
+      97,
+      16
+    ]
   },
   {
     "id": "08-function-arguments",
@@ -293,6 +541,68 @@
     "source_url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/bash-functions-for-frequent-tasks?seekTo=369"
   },
   {
+    "id": "08-output-error-status",
+    "chapter": 8,
+    "passage": "ch08-p02",
+    "recording_second": 1155,
+    "title": "What can a caller collect?",
+    "alt": "Ansible’s terminal reference lists stdout, stderr, and the integer return code rc as separate fields.",
+    "caption": "A caller can retain a result, show its diagnostic, and branch on its status independently. The screen documents each field with a sample value.",
+    "image": "figures/08-output-error-status.png",
+    "width": 1280,
+    "height": 720,
+    "course": "Red Hat Certified Engineer (EX294) Cert Prep: 2 Using Ansible Playbooks",
+    "lesson": "Registering variables",
+    "course_slug": "red-hat-certified-engineer-ex294-cert-prep-2-using-ansible-playbooks",
+    "lesson_slug": "registering-variables",
+    "source_second": 84,
+    "frame_pts": 1290240,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 1290752,
+    "sha256": "448f15dd769ae3d477351bbc5264d7017c62c0e64b71151084df61bece14b2e6",
+    "source_url": "https://www.linkedin.com/learning/red-hat-certified-engineer-ex294-cert-prep-2-using-ansible-playbooks/registering-variables?seekTo=84",
+    "crop": [
+      0,
+      29,
+      50,
+      51
+    ]
+  },
+  {
+    "id": "09-query-before-formatting",
+    "chapter": 9,
+    "passage": "ch09-p02",
+    "recording_second": 1308,
+    "title": "Select fields before choosing an output format",
+    "alt": "Azure CLI help in Bash lists the --query JMESPath option and --output formats including JSON, table, and TSV.",
+    "caption": "The CLI understands the structure of its result. Use --query to select the fields and --output to choose their representation. A later shell command can then consume a format you chose deliberately.",
+    "image": "figures/09-query-before-formatting.png",
+    "width": 1276,
+    "height": 720,
+    "course": "Manage Storage in Azure",
+    "lesson": "Create and manage a storage account with the Azure CLI",
+    "course_slug": "manage-storage-in-azure",
+    "lesson_slug": "create-and-manage-a-storage-account-with-the-azure-cli",
+    "source_second": 145,
+    "frame_pts": 2227200,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 2227712,
+    "sha256": "db166bf7cfe125295d02ede3744ce668f0c6339180b415d47b13c8a41d770f82",
+    "source_url": "https://www.linkedin.com/learning/manage-storage-in-azure/create-and-manage-a-storage-account-with-the-azure-cli?seekTo=145",
+    "crop": [
+      1,
+      66,
+      60,
+      11
+    ]
+  },
+  {
     "id": "09-audit-the-pipeline",
     "chapter": 9,
     "passage": "note09",
@@ -322,6 +632,37 @@
       58
     ],
     "source_url": "https://www.linkedin.com/learning/ai-in-cybersecurity-the-future-of-red-teaming-and-blue-teaming/soc-of-the-future-log-analysis-and-detection-engineering?seekTo=105"
+  },
+  {
+    "id": "10-a-backup-is-opened-first",
+    "chapter": 10,
+    "passage": "ch10-p01",
+    "recording_second": 1419,
+    "title": "When does the backup file get opened?",
+    "alt": "A container terminal runs pg_dump with output redirected to a SQL file and then lists that file in the backup directory.",
+    "caption": "The shell opens the destination before pg_dump writes its first byte. A listing confirms the file exists. The guide checks the producer’s exit status before replacing the previous report with the temporary file.",
+    "image": "figures/10-a-backup-is-opened-first.png",
+    "width": 1280,
+    "height": 720,
+    "course": "Database Foundations: Administration",
+    "lesson": "Use pg_dump in the Postgres container",
+    "course_slug": "database-foundations-administration-8375189",
+    "lesson_slug": "use-pg-dump-in-the-postgres-container",
+    "source_second": 267,
+    "frame_pts": 4101120,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 4101632,
+    "sha256": "a18cd7d681eefd291106c75dcf4632832d06f6562dc981d3c38e382932570f2d",
+    "source_url": "https://www.linkedin.com/learning/database-foundations-administration-8375189/use-pg-dump-in-the-postgres-container?seekTo=267",
+    "crop": [
+      27,
+      26,
+      48,
+      10
+    ]
   },
   {
     "id": "10-shell-options",
@@ -386,6 +727,37 @@
     "source_url": "https://www.linkedin.com/learning/ubuntu-linux-operating-system-basics/working-with-processes?seekTo=84"
   },
   {
+    "id": "11-read-a-system-crontab",
+    "chapter": 11,
+    "passage": "note11",
+    "recording_second": 1703,
+    "title": "Who launches a scheduled command?",
+    "alt": "A system crontab shows SHELL=/bin/sh, a PATH, five schedule fields, and the root user before a run-parts command.",
+    "caption": "Read the hourly row from left to right. At minute 17, cron runs the command as root. The SHELL and PATH lines above establish the execution environment for the scheduled command.",
+    "image": "figures/11-read-a-system-crontab.png",
+    "width": 1280,
+    "height": 720,
+    "course": "Introduction to IT Automation",
+    "lesson": "Automating Linux",
+    "course_slug": "introduction-to-it-automation",
+    "lesson_slug": "automating-linux",
+    "source_second": 223,
+    "frame_pts": 3425280,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 3425792,
+    "sha256": "ddb2b3b99f09a186bf99fe9928600f11fe0941a99677de8fb5fd3c11c3d73842",
+    "source_url": "https://www.linkedin.com/learning/introduction-to-it-automation/automating-linux?seekTo=223",
+    "crop": [
+      3,
+      22,
+      66,
+      31
+    ]
+  },
+  {
     "id": "12-host-and-container-paths",
     "chapter": 12,
     "passage": "ch12-p01",
@@ -411,6 +783,62 @@
     "source_url": "https://www.linkedin.com/learning/web-servers-and-apis-using-c-plus-plus/adding-a-volume?seekTo=30"
   },
   {
+    "id": "12-who-parses-the-pipe",
+    "chapter": 12,
+    "passage": "ch12-p01",
+    "recording_second": 1733,
+    "title": "Who interprets the pipe character?",
+    "alt": "Ansible’s command and shell modules are shown side by side, with pipe and redirection support on the shell side.",
+    "caption": "The command module launches a program with its arguments. The shell module sends command text through a remote shell, which interprets characters such as | and >. Decide where that parsing should happen before adding a pipeline.",
+    "image": "figures/12-who-parses-the-pipe.png",
+    "width": 1280,
+    "height": 720,
+    "course": "Red Hat Certified Engineer (EX294) Cert Prep: 1 Foundations of Ansible",
+    "lesson": "Introduction to ad-hoc commands",
+    "course_slug": "red-hat-certified-engineer-ex294-cert-prep-1-foundations-of-ansible",
+    "lesson_slug": "introduction-to-ad-hoc-commands",
+    "source_second": 123,
+    "frame_pts": 1889280,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 1889792,
+    "sha256": "783c024d01512ab03faebad014a620de2fcababf3f42f5eb407698ebfd0f0e76",
+    "source_url": "https://www.linkedin.com/learning/red-hat-certified-engineer-ex294-cert-prep-1-foundations-of-ansible/introduction-to-ad-hoc-commands?seekTo=123",
+    "crop": [
+      5,
+      24,
+      80,
+      28
+    ]
+  },
+  {
+    "id": "12-environment-through-compose",
+    "chapter": 12,
+    "passage": "ch12-p03",
+    "recording_second": 1828,
+    "title": "Trace a variable from host to container",
+    "alt": "A diagram connects the host machine to a Compose file and branches to a build argument or a container environment variable.",
+    "caption": "A host value can supply Compose interpolation. The configuration decides whether to pass it into the image build or the running container. When a script sees an empty value, check each handoff along its route.",
+    "image": "figures/12-environment-through-compose.png",
+    "width": 1280,
+    "height": 720,
+    "course": "Learning Docker Compose",
+    "lesson": "Environment variables",
+    "course_slug": "learning-docker-compose",
+    "lesson_slug": "environment-variables",
+    "source_second": 36,
+    "frame_pts": 552960,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 553472,
+    "sha256": "f056073c2ace72bd99944ff2726e5e1189af59621378b6f1b1149f6912345ec3",
+    "source_url": "https://www.linkedin.com/learning/learning-docker-compose/environment-variables?seekTo=36"
+  },
+  {
     "id": "13-glob-or-regex",
     "chapter": 13,
     "passage": "ch13-p01",
@@ -434,6 +862,37 @@
     "next_frame_pts": 3072512,
     "sha256": "982ed1df457dc52a2e4dc43f29defe6bce1dbf9b092bad7322935d55ce8ddc03",
     "source_url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/the-magic-of-extended-globs?seekTo=200"
+  },
+  {
+    "id": "14-read-process-substitution",
+    "chapter": 14,
+    "passage": "ch14-p02",
+    "recording_second": 2113,
+    "title": "Find the missing parenthesis in a logging example",
+    "alt": "An Ansible slide shows exec redirecting output into a tee process substitution, with the closing parenthesis missing.",
+    "caption": "The complete Bash line is exec > >(tee logfile.txt). Later standard output goes through tee, which writes both to the log and to its own standard output. The closing parenthesis completes the process substitution.",
+    "image": "figures/14-read-process-substitution.png",
+    "width": 1280,
+    "height": 720,
+    "course": "Red Hat Certified Engineer (EX294) Cert Prep: 1 Foundations of Ansible",
+    "lesson": "Introduction to ad-hoc commands",
+    "course_slug": "red-hat-certified-engineer-ex294-cert-prep-1-foundations-of-ansible",
+    "lesson_slug": "introduction-to-ad-hoc-commands",
+    "source_second": 193,
+    "frame_pts": 2964480,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 2964992,
+    "sha256": "04310dac458dcfe953cd6ae3d49c00f93c20a9f83bce55078acb2b51ff43b2eb",
+    "source_url": "https://www.linkedin.com/learning/red-hat-certified-engineer-ex294-cert-prep-1-foundations-of-ansible/introduction-to-ad-hoc-commands?seekTo=193",
+    "crop": [
+      12,
+      37,
+      76,
+      28
+    ]
   },
   {
     "id": "14-parallel-work-and-join",
@@ -523,6 +982,68 @@
     "source_url": "https://www.linkedin.com/learning/learning-linux-command-line-26594217/using-github-codespaces-with-this-course?seekTo=144"
   },
   {
+    "id": "15-read-the-container-interpreter",
+    "chapter": 15,
+    "passage": "ch15-p01",
+    "recording_second": 2223,
+    "title": "Which interpreter does this container start?",
+    "alt": "A Kubernetes manifest selects a BusyBox image and gives /bin/sh and -c in its command array.",
+    "caption": "The image and the command answer different questions. Here /bin/sh receives the command string. Code that needs Bash features must run under an interpreter that supplies them.",
+    "image": "figures/15-read-the-container-interpreter.png",
+    "width": 1152,
+    "height": 720,
+    "course": "Learning Kubernetes",
+    "lesson": "Check that your application is working with BusyBox",
+    "course_slug": "learning-kubernetes-16086900",
+    "lesson_slug": "check-that-your-application-is-working-with-busybox",
+    "source_second": 41,
+    "frame_pts": 629760,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 630272,
+    "sha256": "20d18239d41c2ba2468e1fe21e81b181490e99ac9dc4980e307facff83ac7aa8",
+    "source_url": "https://www.linkedin.com/learning/learning-kubernetes-16086900/check-that-your-application-is-working-with-busybox?seekTo=41",
+    "crop": [
+      17,
+      80,
+      39,
+      18
+    ]
+  },
+  {
+    "id": "15-a-failed-test-blocks-a-commit",
+    "chapter": 15,
+    "passage": "ch15-p03",
+    "recording_second": 2319,
+    "title": "A passing test inside a failed run",
+    "alt": "A terminal shows a Git commit attempt, a Go syntax error, one passing test, a make error and the pre-commit hook’s failure message.",
+    "caption": "One test prints PASS while the build as a whole fails. Read through to make’s error and the hook’s final message. The hook uses the overall result to stop the commit.",
+    "image": "figures/15-a-failed-test-blocks-a-commit.png",
+    "width": 1152,
+    "height": 720,
+    "course": "DevOps Foundations: Continuous Delivery/Continuous Integration",
+    "lesson": "Version control in action with Git",
+    "course_slug": "devops-foundations-continuous-delivery-continuous-integration-14449917",
+    "lesson_slug": "version-control-in-action-with-git",
+    "source_second": 283,
+    "frame_pts": 4346880,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 4347392,
+    "sha256": "04cbb0853684e882832f91c2ef5ab0e45f100e1fb2f53b64ac3ed80b56625508",
+    "source_url": "https://www.linkedin.com/learning/devops-foundations-continuous-delivery-continuous-integration-14449917/version-control-in-action-with-git?seekTo=283",
+    "crop": [
+      0,
+      49,
+      100,
+      48
+    ]
+  },
+  {
     "id": "16-read-the-finished-report",
     "chapter": 16,
     "passage": "ch16-p01",
@@ -602,6 +1123,62 @@
     "next_frame_pts": 4009472,
     "sha256": "176e9bbd42c9329c3f6d57f742ce7fcb6d15668b53f2895a3db91c8084b826db",
     "source_url": "https://www.linkedin.com/learning/azure-devops-for-beginners-23145679/the-pipeline-components?seekTo=261"
+  },
+  {
+    "id": "18-event-or-clock",
+    "chapter": 18,
+    "passage": "source030",
+    "recording_second": 2953,
+    "title": "What starts the refresh script?",
+    "alt": "Two GitHub Actions workflow listings highlight push and pull-request events on one side and a cron schedule on the other.",
+    "caption": "Look at the on block in each workflow. A repository event starts the check on the left. A clock schedule starts the data refresh on the right, where a step invokes Bash.",
+    "image": "figures/18-event-or-clock.png",
+    "width": 1280,
+    "height": 720,
+    "course": "Data Pipeline Automation with GitHub Actions Using R and Python",
+    "lesson": "Introduction to GitHub Actions",
+    "course_slug": "data-pipeline-automation-with-github-actions-using-r-and-python",
+    "lesson_slug": "introduction-to-github-actions",
+    "source_second": 72,
+    "frame_pts": 1105920,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 1106432,
+    "sha256": "c5b28804a7aca634a0d8ed85082c3d1218cd13e4097382018476f8f6eeaec0f8",
+    "source_url": "https://www.linkedin.com/learning/data-pipeline-automation-with-github-actions-using-r-and-python/introduction-to-github-actions?seekTo=72"
+  },
+  {
+    "id": "18-a-shell-command-in-a-python-cell",
+    "chapter": 18,
+    "passage": "source034",
+    "recording_second": 3043,
+    "title": "Who handles the exclamation mark?",
+    "alt": "A Databricks cell selects Python, runs !ls on a dataset directory, and displays the resulting CSV filenames.",
+    "caption": "The notebook handles the leading ! and sends ls to a system shell. A directory listing alone cannot identify the shell as Bash. Look at both the selected cell language and the command it launches.",
+    "image": "figures/18-a-shell-command-in-a-python-cell.png",
+    "width": 1280,
+    "height": 720,
+    "course": "Databricks Certified Data Engineer Associate Cert Prep (2025)",
+    "lesson": "Multilanguage support",
+    "course_slug": "databricks-certified-data-engineer-associate-cert-prep",
+    "lesson_slug": "multilanguage-support",
+    "source_second": 219,
+    "frame_pts": 3363840,
+    "time_base": [
+      1,
+      15360
+    ],
+    "next_frame_pts": 3364352,
+    "sha256": "f00b046cfa377f47445a6dd9179634f514ee31cbdb58c8466a1369e5b4c5a08f",
+    "source_url": "https://www.linkedin.com/learning/databricks-certified-data-engineer-associate-cert-prep/multilanguage-support?seekTo=219",
+    "crop": [
+      17,
+      64,
+      39,
+      27
+    ]
   },
   {
     "id": "18-dockerfile-build",
