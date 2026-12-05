@@ -32,6 +32,24 @@
 .lesson-figure .figure-caption { display: block; margin: .32rem 0 .55rem; font: 400 .97rem/1.55 system-ui, sans-serif; }
 .lesson-figure .figure-credit { display: block; color: #4b5e55; font: 400 .83rem/1.45 system-ui, sans-serif; }
 .lesson-figure .figure-source { font: 600 .88rem/1.5 system-ui, sans-serif; color: #07584f; text-decoration: underline; text-underline-offset: .17em; }
+.lesson-figure .figure-narration { display: inline-block; margin-left: .8rem; font: 500 .85rem/1.5 system-ui, sans-serif; color: #315f50; }
 .lesson-figure a:focus-visible { outline: 3px solid #a77314; outline-offset: -3px; }
 .courseAudio:has(.lesson-figure) > div { min-width: 0; width: 100%; }
-@media print { .lesson-figure { break-inside: avoid; } }
+.synced-figures { min-width: 0; margin: .6rem 0 .8rem; }
+.figure-tools, .figure-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; }
+.figure-tools { justify-content: space-between; }
+.figure-status { font: 500 .8rem/1.4 system-ui, sans-serif; }
+.figure-tools button { font: 600 .8rem/1.35 system-ui, sans-serif; border: 1px solid #9eafa6; color: #17493d;
+  background: #fffdf7; border-radius: .3rem; padding: .4rem .55rem; cursor: pointer; touch-action: manipulation; }
+.figure-tools button:disabled { opacity: .5; cursor: default; }
+.figure-tools button:focus-visible { outline: 3px solid #b87607; outline-offset: 2px; }
+.figure-stage .lesson-figure { margin: .6rem 0 0; width: 100%; }
+.card:has(.figure-stage figure) { align-self: start; }
+.card .synced-figures { margin-top: 0; }
+#recording { scroll-margin-top: 1rem; }
+.transcript-player { padding: 1rem 1.25rem; margin-block: 1.2rem; background: #fffdf6; border: 1px solid #b8c5b9; border-radius: .5rem; }
+.transcript-player h2 { font-size: 1.35rem; margin: 0 0 .6rem; }
+.transcript-player audio { display: block; width: 100%; }
+.transcript-player .synced-figures { margin-bottom: 0; }
+.playerBox .figure-status { color: #e0eadd; }
+@media print { .lesson-figure { break-inside: avoid; } .synced-figures, .transcript-player, .figure-narration { display: none; } }

@@ -22,7 +22,11 @@
     ],
     "next_frame_pts": 3272192,
     "sha256": "33940b90064d9efe998c598caebcf4effb5c6afdda473fc63b1042d90345d0aa",
-    "source_url": "https://www.linkedin.com/learning/learning-linux-command-line-26594217/what-is-the-command-line?seekTo=213"
+    "source_url": "https://www.linkedin.com/learning/learning-linux-command-line-26594217/what-is-the-command-line?seekTo=213",
+    "narration_cues": [
+      8,
+      13
+    ]
   },
   {
     "id": "01-which-prompt-is-reading",
@@ -53,6 +57,10 @@
       81,
       48,
       17
+    ],
+    "narration_cues": [
+      14,
+      16
     ]
   },
   {
@@ -84,6 +92,10 @@
       0,
       38,
       6
+    ],
+    "narration_cues": [
+      17,
+      22
     ]
   },
   {
@@ -109,7 +121,11 @@
     ],
     "next_frame_pts": 2120192,
     "sha256": "f7d2f5b8a60279ec467e45136eedde7de66613a9dca468d5cec0f2c685b9f644",
-    "source_url": "https://www.linkedin.com/learning/learning-linux-command-line-26594217/understanding-file-paths?seekTo=138"
+    "source_url": "https://www.linkedin.com/learning/learning-linux-command-line-26594217/understanding-file-paths?seekTo=138",
+    "narration_cues": [
+      36,
+      46
+    ]
   },
   {
     "id": "02-filename-patterns",
@@ -140,7 +156,11 @@
       82,
       78
     ],
-    "source_url": "https://www.linkedin.com/learning/lpic-1-exam-101-version-5-0-cert-prep/file-globbing-and-parameter-expansion?seekTo=33"
+    "source_url": "https://www.linkedin.com/learning/lpic-1-exam-101-version-5-0-cert-prep/file-globbing-and-parameter-expansion?seekTo=33",
+    "narration_cues": [
+      47,
+      54
+    ]
   },
   {
     "id": "02-read-versus-execute",
@@ -171,6 +191,10 @@
       52,
       71,
       27
+    ],
+    "narration_cues": [
+      66,
+      67
     ]
   },
   {
@@ -196,7 +220,11 @@
     ],
     "next_frame_pts": 1014272,
     "sha256": "8dc73cd9441d14726bf15fe27f3ab688a99a08826902e79137af8b6992ceb26c",
-    "source_url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/matching-with-brace-expansion?seekTo=66"
+    "source_url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/matching-with-brace-expansion?seekTo=66",
+    "narration_cues": [
+      68,
+      77
+    ]
   },
   {
     "id": "03-quoted-substitution",
@@ -221,7 +249,11 @@
     ],
     "next_frame_pts": 5499392,
     "sha256": "38be74eec62a40c0c08c382c9db4508619c13b93dfe46554ad0f586481f316c7",
-    "source_url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/use-command-and-variable-substitution?seekTo=358"
+    "source_url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/use-command-and-variable-substitution?seekTo=358",
+    "narration_cues": [
+      85,
+      87
+    ]
   },
   {
     "id": "04-standard-streams",
@@ -246,7 +278,11 @@
     ],
     "next_frame_pts": 553472,
     "sha256": "f4227994988a785ad178a15ec0755b7a6cd4ae1b9279ffd5eee7cd97526e5141",
-    "source_url": "https://www.linkedin.com/learning/learning-linux-command-line-26594217/output-redirection?seekTo=36"
+    "source_url": "https://www.linkedin.com/learning/learning-linux-command-line-26594217/output-redirection?seekTo=36",
+    "narration_cues": [
+      98,
+      104
+    ]
   },
   {
     "id": "04-separate-redirections",
@@ -271,7 +307,11 @@
     ],
     "next_frame_pts": 3471872,
     "sha256": "9ca3fb56a9b1c99d4ca6b55c82d9552d341408e9596f393f64211fd1286981ae",
-    "source_url": "https://www.linkedin.com/learning/learning-linux-command-line-26594217/output-redirection?seekTo=226"
+    "source_url": "https://www.linkedin.com/learning/learning-linux-command-line-26594217/output-redirection?seekTo=226",
+    "narration_cues": [
+      105,
+      112
+    ]
   },
   {
     "id": "05-script-interpreter",
@@ -302,7 +342,11 @@
       40,
       16
     ],
-    "source_url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/what-is-a-shell-script?seekTo=84"
+    "source_url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/what-is-a-shell-script?seekTo=84",
+    "narration_cues": [
+      125,
+      133
+    ]
   },
   {
     "id": "05-export-to-children",
@@ -333,6 +377,10 @@
       8,
       43,
       29
+    ],
+    "narration_cues": [
+      134,
+      139
     ]
   },
   {
@@ -364,6 +412,10 @@
       4,
       51,
       21
+    ],
+    "narration_cues": [
+      140,
+      146
     ]
   },
   {
@@ -389,7 +441,11 @@
     ],
     "next_frame_pts": 430592,
     "sha256": "874b1a3973ff2e415517d133792680f6f25ade2dd5d824d9b12d3bd733bbb49a",
-    "source_url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/conditional-flow-with-if-then-if?seekTo=28"
+    "source_url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/conditional-flow-with-if-then-if?seekTo=28",
+    "narration_cues": [
+      151,
+      159
+    ]
   },
   {
     "id": "06-text-or-number",
@@ -420,6 +476,10 @@
       10,
       80,
       71
+    ],
+    "narration_cues": [
+      160,
+      167
     ]
   },
   {
@@ -445,7 +505,11 @@
     ],
     "next_frame_pts": 369152,
     "sha256": "2500265f5e84315ad1210746286ec21901893e90108dc74ad9c78fd63894bcb2",
-    "source_url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/iterate-with-for-loops?seekTo=24"
+    "source_url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/iterate-with-for-loops?seekTo=24",
+    "narration_cues": [
+      178,
+      181
+    ]
   },
   {
     "id": "07-read-a-line-literally",
@@ -476,6 +540,10 @@
       15,
       33,
       21
+    ],
+    "narration_cues": [
+      182,
+      186
     ]
   },
   {
@@ -507,6 +575,10 @@
       0,
       97,
       16
+    ],
+    "narration_cues": [
+      203,
+      204
     ]
   },
   {
@@ -538,7 +610,11 @@
       61,
       34
     ],
-    "source_url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/bash-functions-for-frequent-tasks?seekTo=369"
+    "source_url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/bash-functions-for-frequent-tasks?seekTo=369",
+    "narration_cues": [
+      206,
+      214
+    ]
   },
   {
     "id": "08-output-error-status",
@@ -569,6 +645,10 @@
       29,
       50,
       51
+    ],
+    "narration_cues": [
+      215,
+      223
     ]
   },
   {
@@ -600,6 +680,10 @@
       66,
       60,
       11
+    ],
+    "narration_cues": [
+      244,
+      252
     ]
   },
   {
@@ -631,7 +715,11 @@
       79,
       58
     ],
-    "source_url": "https://www.linkedin.com/learning/ai-in-cybersecurity-the-future-of-red-teaming-and-blue-teaming/soc-of-the-future-log-analysis-and-detection-engineering?seekTo=105"
+    "source_url": "https://www.linkedin.com/learning/ai-in-cybersecurity-the-future-of-red-teaming-and-blue-teaming/soc-of-the-future-log-analysis-and-detection-engineering?seekTo=105",
+    "narration_cues": [
+      261,
+      263
+    ]
   },
   {
     "id": "10-a-backup-is-opened-first",
@@ -662,6 +750,10 @@
       26,
       48,
       10
+    ],
+    "narration_cues": [
+      264,
+      272
     ]
   },
   {
@@ -693,7 +785,11 @@
       46,
       28
     ],
-    "source_url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/reconfigure-or-migrate-centos?seekTo=229"
+    "source_url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/reconfigure-or-migrate-centos?seekTo=229",
+    "narration_cues": [
+      273,
+      279
+    ]
   },
   {
     "id": "11-jobs-and-pids",
@@ -724,7 +820,11 @@
       69,
       26
     ],
-    "source_url": "https://www.linkedin.com/learning/ubuntu-linux-operating-system-basics/working-with-processes?seekTo=84"
+    "source_url": "https://www.linkedin.com/learning/ubuntu-linux-operating-system-basics/working-with-processes?seekTo=84",
+    "narration_cues": [
+      291,
+      299
+    ]
   },
   {
     "id": "11-read-a-system-crontab",
@@ -755,6 +855,10 @@
       22,
       66,
       31
+    ],
+    "narration_cues": [
+      317,
+      319
     ]
   },
   {
@@ -780,7 +884,11 @@
     ],
     "next_frame_pts": 901,
     "sha256": "d8f00289813b39308bb83f48f4c7335adf550720f14aaa0d5997c77366008443",
-    "source_url": "https://www.linkedin.com/learning/web-servers-and-apis-using-c-plus-plus/adding-a-volume?seekTo=30"
+    "source_url": "https://www.linkedin.com/learning/web-servers-and-apis-using-c-plus-plus/adding-a-volume?seekTo=30",
+    "narration_cues": [
+      324,
+      329
+    ]
   },
   {
     "id": "12-who-parses-the-pipe",
@@ -811,6 +919,10 @@
       24,
       80,
       28
+    ],
+    "narration_cues": [
+      320,
+      323
     ]
   },
   {
@@ -836,7 +948,11 @@
     ],
     "next_frame_pts": 553472,
     "sha256": "f056073c2ace72bd99944ff2726e5e1189af59621378b6f1b1149f6912345ec3",
-    "source_url": "https://www.linkedin.com/learning/learning-docker-compose/environment-variables?seekTo=36"
+    "source_url": "https://www.linkedin.com/learning/learning-docker-compose/environment-variables?seekTo=36",
+    "narration_cues": [
+      338,
+      343
+    ]
   },
   {
     "id": "13-glob-or-regex",
@@ -861,7 +977,11 @@
     ],
     "next_frame_pts": 3072512,
     "sha256": "982ed1df457dc52a2e4dc43f29defe6bce1dbf9b092bad7322935d55ce8ddc03",
-    "source_url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/the-magic-of-extended-globs?seekTo=200"
+    "source_url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/the-magic-of-extended-globs?seekTo=200",
+    "narration_cues": [
+      349,
+      356
+    ]
   },
   {
     "id": "14-read-process-substitution",
@@ -892,6 +1012,10 @@
       37,
       76,
       28
+    ],
+    "narration_cues": [
+      386,
+      389
     ]
   },
   {
@@ -917,7 +1041,11 @@
     ],
     "next_frame_pts": 2980352,
     "sha256": "e417e0b575ba6c0e58f0e9d3d6306dd639191ad8f7d7d4868c1f7e695dac7bc3",
-    "source_url": "https://www.linkedin.com/learning/data-engineering-foundations/airflow?seekTo=194"
+    "source_url": "https://www.linkedin.com/learning/data-engineering-foundations/airflow?seekTo=194",
+    "narration_cues": [
+      393,
+      398
+    ]
   },
   {
     "id": "14-redirect-a-group",
@@ -948,7 +1076,11 @@
       78,
       34
     ],
-    "source_url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/execute-compound-commands?seekTo=280"
+    "source_url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/execute-compound-commands?seekTo=280",
+    "narration_cues": [
+      399,
+      400
+    ]
   },
   {
     "id": "15-verify-the-interpreter",
@@ -979,7 +1111,11 @@
       78,
       46
     ],
-    "source_url": "https://www.linkedin.com/learning/learning-linux-command-line-26594217/using-github-codespaces-with-this-course?seekTo=144"
+    "source_url": "https://www.linkedin.com/learning/learning-linux-command-line-26594217/using-github-codespaces-with-this-course?seekTo=144",
+    "narration_cues": [
+      403,
+      406
+    ]
   },
   {
     "id": "15-read-the-container-interpreter",
@@ -1010,6 +1146,10 @@
       80,
       39,
       18
+    ],
+    "narration_cues": [
+      407,
+      412
     ]
   },
   {
@@ -1041,6 +1181,10 @@
       49,
       100,
       48
+    ],
+    "narration_cues": [
+      420,
+      424
     ]
   },
   {
@@ -1072,7 +1216,11 @@
       81,
       30
     ],
-    "source_url": "https://www.linkedin.com/learning/ubuntu-linux-operating-system-basics/system-usage-reporting?seekTo=394"
+    "source_url": "https://www.linkedin.com/learning/ubuntu-linux-operating-system-basics/system-usage-reporting?seekTo=394",
+    "narration_cues": [
+      430,
+      438
+    ]
   },
   {
     "id": "17-bitbucket-pipe-tools",
@@ -1097,7 +1245,11 @@
     ],
     "next_frame_pts": 2227712,
     "sha256": "07fbbb8f5bbee90dfc912393bf199a94babc8a6e9f0598659ec8e15bc09d2e10",
-    "source_url": "https://www.linkedin.com/learning/advanced-bitbucket-pipelines-automating-deployments-and-managing-third-party-integrations/when-to-use-custom-pipes?seekTo=145"
+    "source_url": "https://www.linkedin.com/learning/advanced-bitbucket-pipelines-automating-deployments-and-managing-third-party-integrations/when-to-use-custom-pipes?seekTo=145",
+    "narration_cues": [
+      467,
+      470
+    ]
   },
   {
     "id": "17-azure-pipeline-stages",
@@ -1122,7 +1274,11 @@
     ],
     "next_frame_pts": 4009472,
     "sha256": "176e9bbd42c9329c3f6d57f742ce7fcb6d15668b53f2895a3db91c8084b826db",
-    "source_url": "https://www.linkedin.com/learning/azure-devops-for-beginners-23145679/the-pipeline-components?seekTo=261"
+    "source_url": "https://www.linkedin.com/learning/azure-devops-for-beginners-23145679/the-pipeline-components?seekTo=261",
+    "narration_cues": [
+      513,
+      516
+    ]
   },
   {
     "id": "18-event-or-clock",
@@ -1147,7 +1303,11 @@
     ],
     "next_frame_pts": 1106432,
     "sha256": "c5b28804a7aca634a0d8ed85082c3d1218cd13e4097382018476f8f6eeaec0f8",
-    "source_url": "https://www.linkedin.com/learning/data-pipeline-automation-with-github-actions-using-r-and-python/introduction-to-github-actions?seekTo=72"
+    "source_url": "https://www.linkedin.com/learning/data-pipeline-automation-with-github-actions-using-r-and-python/introduction-to-github-actions?seekTo=72",
+    "narration_cues": [
+      599,
+      602
+    ]
   },
   {
     "id": "18-a-shell-command-in-a-python-cell",
@@ -1178,6 +1338,10 @@
       64,
       39,
       27
+    ],
+    "narration_cues": [
+      625,
+      628
     ]
   },
   {
@@ -1203,7 +1367,11 @@
     ],
     "next_frame_pts": 3272192,
     "sha256": "b444b1f5410a00844c8464e7509a0a410a5a8fbc52072797916cd070c4fc7437",
-    "source_url": "https://www.linkedin.com/learning/docker-essential-training/the-anatomy-of-a-dockerfile?seekTo=213"
+    "source_url": "https://www.linkedin.com/learning/docker-essential-training/the-anatomy-of-a-dockerfile?seekTo=213",
+    "narration_cues": [
+      686,
+      687
+    ]
   },
   {
     "id": "19-two-task-dependency",
@@ -1228,7 +1396,11 @@
     ],
     "next_frame_pts": 676352,
     "sha256": "c04a55f919cba989d43a975e25a2c082083549f831953e8fc4da0b2b8212d887",
-    "source_url": "https://www.linkedin.com/learning/hands-on-introduction-data-engineering/build-a-2-task-dag?seekTo=44"
+    "source_url": "https://www.linkedin.com/learning/hands-on-introduction-data-engineering/build-a-2-task-dag?seekTo=44",
+    "narration_cues": [
+      778,
+      779
+    ]
   },
   {
     "id": "20-airflow-architecture",
@@ -1253,7 +1425,11 @@
     ],
     "next_frame_pts": 4808192,
     "sha256": "bb0c3968766fc34f5f0de8344d552ec9d8e1784c5a687992353b85769edeb094",
-    "source_url": "https://www.linkedin.com/learning/learning-apache-airflow/apache-airflow-concepts-and-architecture?seekTo=313"
+    "source_url": "https://www.linkedin.com/learning/learning-apache-airflow/apache-airflow-concepts-and-architecture?seekTo=313",
+    "narration_cues": [
+      858,
+      859
+    ]
   },
   {
     "id": "20-airflow-bash-tasks",
@@ -1284,7 +1460,11 @@
       56,
       50
     ],
-    "source_url": "https://www.linkedin.com/learning/learning-apache-airflow/using-bash-scripts-in-the-dag?seekTo=132"
+    "source_url": "https://www.linkedin.com/learning/learning-apache-airflow/using-bash-scripts-in-the-dag?seekTo=132",
+    "narration_cues": [
+      868,
+      869
+    ]
   },
   {
     "id": "21-container-action-entrypoint",
@@ -1315,7 +1495,11 @@
       60,
       28
     ],
-    "source_url": "https://www.linkedin.com/learning/practical-github-actions/creating-an-entry-point?seekTo=10"
+    "source_url": "https://www.linkedin.com/learning/practical-github-actions/creating-an-entry-point?seekTo=10",
+    "narration_cues": [
+      1156,
+      1157
+    ]
   },
   {
     "id": "22-process-isolation",
@@ -1340,6 +1524,10 @@
     ],
     "next_frame_pts": 1428992,
     "sha256": "0db495b54d2f321f8e7ec904e5ad5b00888cd7abacdbd47f326fbd4eed0d2b02",
-    "source_url": "https://www.linkedin.com/learning/threat-modeling-denial-of-service-and-expansion-of-authority/sandboxes-and-isolation-protect-your-environment?seekTo=93"
+    "source_url": "https://www.linkedin.com/learning/threat-modeling-denial-of-service-and-expansion-of-authority/sandboxes-and-isolation-protect-your-environment?seekTo=93",
+    "narration_cues": [
+      1290,
+      1291
+    ]
   }
 ]

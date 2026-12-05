@@ -6,7 +6,8 @@ import shutil
 import sys
 from html import escape
 from pathlib import Path
-from figures import figure, guide_markup, load_figures, update_edition, update_source_links
+from figures import (figure, figure_templates, guide_markup, load_figures, narration_timing,
+                     playback_panel, update_edition, update_source_links)
 
 
 def page(title, body, *, transcript=False):
@@ -18,7 +19,8 @@ def page(title, body, *, transcript=False):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · A field guide to Bash</title><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="figures.css"></head>
+<title>{title} · A field guide to Bash</title><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="figures.css">
+<script defer src="figure-player.js"></script></head>
 <body><header><div class="wrap bar">
 <a class="brand" href="./"><span aria-hidden="true">$</span> Bash field guide</a>
 <nav aria-label="Guide views">{' '.join(nav)}</nav></div></header>
@@ -47,7 +49,8 @@ def chapter_cards(chapters, lesson_count, figures):
         visual = figures[n][0]
         cards.append(f'''<li class="card" id="chapter-{n}">
 <div class="meta">Chapter {n:02d} · {duration}</div><h3 id="title-{n}">{title}</h3>
-<audio controls preload="none" aria-labelledby="title-{n}" src="{src}"></audio>
+<audio id="audio-{n}" controls preload="none" aria-labelledby="title-{n}" src="{src}"></audio>
+{playback_panel(f"audio-{n}", n, chapter["start_seconds"])}
 <div class="links"><a href="{guide}">{link_text}</a>
 <a href="transcript.html#chapter-{n}">Transcript</a><a href="transcript.html#figure-{visual['id']}">View chapter figures</a><a href="{src}">Audio file</a></div></li>''')
     return '<ul class="cards">' + "\n".join(cards) + '</ul>'
@@ -55,22 +58,13 @@ def chapter_cards(chapters, lesson_count, figures):
 
 def chapter_page(chapters, lesson_count, figures):
     intro = '''<p class="intro">Play any chapter on its own, or listen to the
-<a href="bash-course.m4a">complete recording</a>.</p>'''
+<a href="transcript.html#recording">complete recording with figures</a>.</p>'''
     groups = [("Lessons", chapters[:lesson_count]), ("Spoken source index", chapters[lesson_count:])]
     body = intro + ''.join(f"<h2>{name}</h2>" + chapter_cards(rows, lesson_count, figures) for name, rows in groups)
-    return page("Chapter audio", body + '''
-<script>
-document.addEventListener('play', event => {
-  if (event.target.tagName === 'AUDIO') {
-    for (const player of document.querySelectorAll('audio')) {
-      if (player !== event.target && !player.paused) player.pause();
-    }
-  }
-}, true);
-</script>''')
+    return page("Chapter audio", body + figure_templates(figures))
 
 
-def transcript_page(chapters, lesson_count, original, figures):
+def transcript_page(chapters, lesson_count, original, figures, timings):
     times = r"\d+(?::\d{2}){1,2}"
     sections = re.split(rf"^(?={times}  )", original, flags=re.MULTILINE)[1:]
     contents, passages = [], []
@@ -95,6 +89,7 @@ def transcript_page(chapters, lesson_count, original, figures):
             for part in stamp.split(":"):
                 seconds = seconds * 60 + int(part)
             paragraphs.append(f'<p><a class="stamp" href="bash-course.m4a#t={seconds}" '
+                              f'data-narration-ms="{timings[seconds][0]}" '
                               f'aria-label="Play from {stamp}">{stamp}</a>{escape(words)}</p>')
             for row in figures[n]:
                 if row["recording_second"] == seconds:
@@ -107,10 +102,15 @@ def transcript_page(chapters, lesson_count, original, figures):
 <h2>{n:02d} · {title}</h2><div class="links"><span class="meta">{start}</span>
 <a href="chapters.html#chapter-{n}">Chapter audio</a><a href="{guide}">Open in the guide</a></div>
 {''.join(paragraphs)}</section>''')
-    intro = '''<p class="intro">Timestamps open the full recording at the matching passage.
+    intro = '''<p class="intro">Select a timestamp to listen from that passage.
 <a href="bash-transcript.txt">Plain text transcript</a></p>'''
+    player = f'''<section id="recording" class="transcript-player" aria-labelledby="recording-title">
+<h2 id="recording-title">Complete recording</h2>
+<audio id="full-recording" controls preload="metadata" aria-labelledby="recording-title" src="bash-course.m4a">
+<a href="bash-course.m4a">Open the audio file</a></audio>
+{playback_panel("full-recording")}</section>'''
     jump = '<details><summary>Jump to a chapter</summary><ol>' + ''.join(contents) + '</ol></details>'
-    return page("Transcript", intro + jump + ''.join(passages), transcript=True)
+    return page("Transcript", intro + player + jump + ''.join(passages), transcript=True)
 
 
 def build(public):
@@ -121,7 +121,8 @@ def build(public):
         if not (public / chapter["audio"]).is_file():
             raise FileNotFoundError(chapter["audio"])
 
-    figures = load_figures(public, chapters)
+    cues, timings = narration_timing(public)
+    figures = load_figures(public, chapters, cues, timings)
     guide = (public / "bash-guide.html").read_text()
     guide = re.sub(r"<!-- chapter-figures:start -->.*?<!-- chapter-figures:end -->", "", guide, flags=re.S)
     links = {
@@ -140,12 +141,19 @@ def build(public):
 
     if '<link rel="stylesheet" href="figures.css">' not in guide:
         guide = guide.replace("</head>", '<link rel="stylesheet" href="figures.css"></head>')
+    if 'data-audio="audio"' not in guide:
+        guide = guide.replace('<div class="playerBox">', '<div class="playerBox" id="recording">')
+        anchor = '<div class="playerFoot">'
+        if guide.count(anchor) != 1:
+            raise ValueError("Could not locate the complete recording controls")
+        guide = guide.replace(anchor, playback_panel("audio") + anchor)
     guide = guide.replace("</body>", guide_markup(figures) + "</body>")
     for name in ("index.html", "bash-guide.html"):
         (public / name).write_text(guide)
     (public / "chapters.html").write_text(chapter_page(chapters, lesson_count, figures))
     transcript = (public / "bash-transcript.txt").read_text()
-    (public / "transcript.html").write_text(transcript_page(chapters, lesson_count, transcript, figures))
+    (public / "transcript.html").write_text(
+        transcript_page(chapters, lesson_count, transcript, figures, timings))
     shutil.copyfile(Path(__file__).with_name("reader.css"), public / "reader.css")
     update_source_links(public)
     update_edition(public, edition, figures)
