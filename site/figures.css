@@ -1,0 +1,37 @@
+.lesson-figure {
+  display: block;
+  max-width: 48rem;
+  margin: 1.35rem 0 1.7rem;
+  border: 1px solid #b8c5b9;
+  border-radius: .45rem;
+  background: #fffdf7;
+  overflow: hidden;
+  line-height: 1.55;
+  scroll-margin-block-start: 5rem;
+}
+.lesson-figure:target { outline: 2px solid #07584f; outline-offset: 3px; }
+.lesson-figure .figure-window {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+  background: #f3f0e7;
+  cursor: zoom-in;
+  border-bottom: 1px solid #cbd2c6;
+}
+.figure-window img {
+  position: absolute;
+  top: var(--img-y);
+  left: var(--img-x);
+  width: var(--img-width);
+  max-width: none;
+  height: auto;
+}
+.lesson-figure figcaption { display: block; padding: .75rem 1rem .9rem; color: #203c35; text-align: left; }
+.lesson-figure .figure-title { display: block; font: 700 1.13rem/1.25 Charter, Georgia, serif; color: #183f35; }
+.lesson-figure .figure-caption { display: block; margin: .32rem 0 .55rem; font: 400 .97rem/1.55 system-ui, sans-serif; }
+.lesson-figure .figure-credit { display: block; color: #4b5e55; font: 400 .83rem/1.45 system-ui, sans-serif; }
+.lesson-figure .figure-source { font: 600 .88rem/1.5 system-ui, sans-serif; color: #07584f; text-decoration: underline; text-underline-offset: .17em; }
+.lesson-figure a:focus-visible { outline: 3px solid #a77314; outline-offset: -3px; }
+.courseAudio:has(.lesson-figure) > div { min-width: 0; width: 100%; }
+@media print { .lesson-figure { break-inside: avoid; } }

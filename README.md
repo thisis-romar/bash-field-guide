@@ -4,13 +4,15 @@ An original course from the first shell command to a tested reporting script. Th
 
 - [Read the guide and try the labs](https://thisis-romar.github.io/bash-field-guide/)
 - [Play the 22 chapters individually](https://thisis-romar.github.io/bash-field-guide/chapters.html)
-- [Read the timestamped transcript](https://thisis-romar.github.io/bash-field-guide/transcript.html)
+- [Read the illustrated, timestamped transcript](https://thisis-romar.github.io/bash-field-guide/transcript.html)
 - [Play the complete recording](https://thisis-romar.github.io/bash-field-guide/bash-course.m4a)
 - [Browse the timestamped course references](https://thisis-romar.github.io/bash-field-guide/#sources)
 
+The guide and transcript show 28 selected course frames alongside the passages they illustrate. Each figure opens at full resolution and links to the source lesson at the displayed second. [Figure sources and frame timestamps](https://thisis-romar.github.io/bash-field-guide/figures.json)
+
 The narration was produced with [SpeechKit](https://github.com/EMBLEM-NLP/speechkit-voice-tts-offline-pipeline/tree/22fd8b99e4e3e5d787e9cdfe31b680684a98d9b2). References point to the [pinned transcript vault](https://github.com/thisis-romar/linkedin-learning-vault/tree/a5cc0c7ac9d740049aa6f4552b299e38132abfda).
 
-For offline use, extract the [study kit](https://github.com/thisis-romar/bash-field-guide/releases/download/bash-study-kit-v1/bash-study-kit.zip) and open `bash-guide.html`.
+The original offline narration, text, and labs are available in the [study kit](https://github.com/thisis-romar/bash-field-guide/releases/download/bash-study-kit-v1/bash-study-kit.zip).
 
 ## Publishing
 
