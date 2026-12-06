@@ -362,5 +362,54 @@
         "narration": "Parse and run the one-line script you would submit, using only the local fixture. Queue operations belong on the host running the scheduler."
       }
     ]
+  },
+  {
+    "id": "supp-here-document",
+    "title": "Read a block up to a delimiter",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "code": "cat <<'RECORDS'\napi:ready\nweb:waiting\nRECORDS",
+        "expected": "api:ready\nweb:waiting\n",
+        "narration": "The two lines arrive on standard input. Cat writes both records, and the delimiter remains Bash syntax."
+      }
+    ]
+  },
+  {
+    "id": "supp-here-doc-quoting",
+    "title": "Choose literal text or expansion",
+    "covers": [],
+    "setup": "mode=nightly",
+    "steps": [
+      {
+        "code": "cat <<DATA\nmode=$mode\nDATA\ncat <<'DATA'\nmode=$mode\nDATA",
+        "expected": "mode=nightly\nmode=$mode\n",
+        "narration": "The unquoted delimiter lets Bash expand the mode variable. The quoted delimiter sends the dollar sign and the variable name as text."
+      },
+      {
+        "code": "cat <<-DATA\n\tleading tab stripped\n  two spaces preserved\n\tDATA",
+        "expected": "leading tab stripped\n  two spaces preserved\n",
+        "narration": "The dash form strips the tab on the first input line and the tab before the closing delimiter. Both spaces on the second line stay visible."
+      }
+    ]
+  },
+  {
+    "id": "supp-here-string",
+    "title": "Read a shell value with a here-string",
+    "covers": [],
+    "setup": "row='api service|ready\\pending'",
+    "steps": [
+      {
+        "code": "IFS='|' read -r -a fields <<< \"$row\"\nprintf '<%s>\\n' \"${fields[@]}\"",
+        "expected": "<api service>\n<ready\\pending>\n",
+        "narration": "Read splits on the pipe character. The first field retains its space. The raw flag retains the backslash in the second field."
+      },
+      {
+        "code": "wc -l <<< ''",
+        "expected": "1\n",
+        "narration": "Line count returns one for an empty here-string operand. The input contains the newline Bash added even though the operand is empty."
+      }
+    ]
   }
 ]

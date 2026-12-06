@@ -783,5 +783,76 @@
       "Here-document delimiters",
       "Here-string syntax"
     ]
-  }
+  },
+  "supplemental": [
+    {
+      "id": "here-document",
+      "title": "Read a block up to a delimiter",
+      "topic": "redirection",
+      "beat": "c23-concept-1",
+      "lab": "supp-here-document",
+      "related": [
+        "c04-concept-1",
+        "c20-concept-4"
+      ],
+      "addition": "Send a multiline fixture to standard input and identify the line that closes it.",
+      "sources": [
+        {
+          "course": "Learning Bash Scripting",
+          "lesson": "Pipes and redirections",
+          "timestamp": "5:01",
+          "url": "https://www.linkedin.com/learning/learning-bash-scripting-26210777/pipes-and-redirections?seekTo=301",
+          "teaches": "Introduces two less-than signs and the delimiter that bounds the input block.",
+          "manual": "https://www.gnu.org/software/bash/manual/bash.html#Here-Documents",
+          "verifiedBy": "Publisher WebVTT cue at 5:01.090 and lesson player seek at 5:01"
+        }
+      ]
+    },
+    {
+      "id": "here-doc-quoting",
+      "title": "Choose literal text or expansion",
+      "topic": "redirection",
+      "beat": "c23-concept-2",
+      "lab": "supp-here-doc-quoting",
+      "related": [
+        "c03-concept-1",
+        "c04-concept-1"
+      ],
+      "addition": "Compare quoted and unquoted delimiters and verify which indentation the dash form removes.",
+      "sources": [
+        {
+          "course": "Learning Bash Scripting",
+          "lesson": "Pipes and redirections",
+          "timestamp": "5:44",
+          "url": "https://www.linkedin.com/learning/learning-bash-scripting-26210777/pipes-and-redirections?seekTo=344",
+          "teaches": "Explains how the dash form strips leading tabs and preserves spaces. The GNU Bash manual specifies the delimiter quoting rules.",
+          "manual": "https://www.gnu.org/software/bash/manual/bash.html#Here-Documents",
+          "verifiedBy": "Publisher WebVTT cue at 5:44.470"
+        }
+      ]
+    },
+    {
+      "id": "here-string",
+      "title": "Read a shell value with a here-string",
+      "topic": "redirection",
+      "beat": "c23-concept-3",
+      "lab": "supp-here-string",
+      "related": [
+        "c07-concept-2",
+        "c20-concept-4"
+      ],
+      "addition": "Feed a variable into read, preserve meaningful whitespace, and verify the appended newline.",
+      "sources": [
+        {
+          "course": "Découvrir l’écriture de scripts en Bash",
+          "lesson": "Traiter une liste",
+          "timestamp": "1:34",
+          "url": "https://www.linkedin.com/learning/decouvrir-l-ecriture-de-scripts-en-bash/traiter-une-liste?seekTo=94",
+          "teaches": "The French-language lesson uses triple chevrons to pass a list to read. The GNU Bash manual specifies expansion and newline behavior.",
+          "manual": "https://www.gnu.org/software/bash/manual/bash.html#Here-Strings",
+          "verifiedBy": "Interactive caption jump and direct lesson link at 1:34"
+        }
+      ]
+    }
+  ]
 }

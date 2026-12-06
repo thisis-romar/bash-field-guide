@@ -275,3 +275,38 @@ token = "once"
 code = '''at 16:25
 atq'''
 voice = "At queues a command for a single time. At queue lists pending jobs, and the dump option displays the stored command and its environment. Source an explicit configuration file or include the needed paths in a job so something implicit in your terminal does not decide its outcome. The browser guest rehearses the script content as an ordinary Bash invocation. On a host running the scheduler, examine the queue entry as a separate step."
+
+[[chapter]]
+title = "Feed inline input with here-documents and here-strings"
+level = "Supplemental lessons"
+outcome = "Pass literal blocks and shell values to standard input, then predict what Bash expands."
+lab = "supp-here-document"
+demos = ["supp-here-document", "supp-here-doc-quoting", "supp-here-string"]
+
+[[chapter.scene]]
+title = "Read a block up to a delimiter"
+topics = ["redirection"]
+nodes = [["Script", "Two fixture lines"], ["Here-document", "Stop at RECORDS"], ["cat", "Read the block on stdin"]]
+token = "lines"
+code = '''cat <<'RECORDS'
+api:ready
+web:waiting
+RECORDS'''
+voice = "A here-document supplies a block of input directly from the script. Put two less-than signs and a delimiter after the command. Bash reads the following lines until a line contains only that delimiter, then passes the collected lines to the command's standard input. The closing line ends the block. Here it sends two fixture records to cat. Choose a delimiter that never occurs alone inside the intended block."
+
+[[chapter.scene]]
+title = "Choose literal text or expansion"
+topics = ["redirection"]
+nodes = [["Delimiter", "Quoted or unquoted"], ["Bash", "Preserve text or expand values"], ["Standard input", "Use the resulting lines"]]
+token = "value"
+code = '''cat <<DATA      # expand variables
+cat <<'DATA'    # preserve literal text'''
+voice = "Quotes on the opening delimiter control what happens to the body. An unquoted delimiter allows variable, command, and arithmetic expansion. A quoted delimiter preserves literal text, including dollar signs. In both cases, end with the delimiter itself on a separate line. The dash form also strips leading tab characters from the body and from the closing line. Leading spaces stay in the input. Try the three cases and read the exact output before using a here-document as a template."
+
+[[chapter.scene]]
+title = "Read a shell value with a here-string"
+topics = ["redirection"]
+nodes = [["Shell variable", "api service | ready\\pending"], ["Here-string", "Append a newline"], ["read", "Split fields in this shell"]]
+token = "value"
+code = '''IFS='|' read -r -a fields <<< "$row"'''
+voice = "A here-string uses three less-than signs. Bash expands its operand and feeds the resulting value to standard input with one extra newline. In this example, read uses a pipe character as its field separator and puts the fields into an array in the calling shell. The raw flag preserves the backslash in the second field. Even an empty value supplies the added newline. For a strictly portable shell script, use a here-document or an explicit input stream."

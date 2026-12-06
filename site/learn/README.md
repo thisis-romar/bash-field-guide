@@ -48,3 +48,7 @@ The new lessons are authored in `curriculum-extensions.toml`, and `extension-exe
 guest inputs, expected results, and demo narration. Supply `--reuse /path/to/previous-voice` to the
 narrator to preserve verified voice files whose chapter scripts still match. The combined recording
 appends the new chapters after the original course clock.
+
+Chapter 23 adds input redirection from inline blocks and values. The supplemental records in
+`coverage.json` use independently verified LinkedIn Learning lesson timestamps and GNU Bash
+manual anchors. The pinned-vault scan and its 28 findings use the original vault commit.
