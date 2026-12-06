@@ -1,8 +1,18 @@
 # A field guide to Bash
 
+The Bash Learning Path follows one reporting CLI from the first log line to validated concurrent processing. Each of the sixteen films has fresh SpeechKit narration, a timestamped transcript, animated diagrams, and a lab that runs GNU Bash in the browser.
+
+- [Start the Bash Learning Path](https://thisis-romar.github.io/bash-field-guide/learn/v2/)
+- [Listen to the complete recording or read the transcript](https://thisis-romar.github.io/bash-field-guide/learn/v2/recording.html)
+- [Find a Bash command or reserved word](https://thisis-romar.github.io/bash-field-guide/learn/v2/commands.html)
+- [Download and test the reporting CLI](https://thisis-romar.github.io/bash-field-guide/learn/v2/project.html)
+- [Review the timestamped lesson sources](https://thisis-romar.github.io/bash-field-guide/learn/v2/sources.html)
+
+## Earlier edition
+
 An original course from the first shell command to a tested reporting script. The sixteen lessons include runnable labs. Six more audio chapters index all 767 mentions of Bash in 308 lessons across 115 LinkedIn Learning courses.
 
-- [Read the guide and try the labs](https://thisis-romar.github.io/bash-field-guide/)
+- [Read the earlier guide and try its labs](https://thisis-romar.github.io/bash-field-guide/previous-guide.html)
 - [Watch the 22 animated chapter videos](https://thisis-romar.github.io/bash-field-guide/videos.html)
 - [Listen to the complete video narration with synchronized figures](https://thisis-romar.github.io/bash-field-guide/videos.html#complete-recording)
 - [Read its full timestamped transcript with commands and output](https://thisis-romar.github.io/bash-field-guide/videos/guide.txt)
@@ -12,7 +22,7 @@ An original course from the first shell command to a tested reporting script. Th
 - [Play the 22 chapters individually](https://thisis-romar.github.io/bash-field-guide/chapters.html)
 - [Read the illustrated, timestamped transcript](https://thisis-romar.github.io/bash-field-guide/transcript.html)
 - [Play the complete SpeechKit recording with synchronized figures](https://thisis-romar.github.io/bash-field-guide/transcript.html#recording)
-- [Browse the timestamped course references](https://thisis-romar.github.io/bash-field-guide/#sources)
+- [Browse the timestamped course references](https://thisis-romar.github.io/bash-field-guide/previous-guide.html#sources)
 
 The full recording and all 22 chapter players show 47 figures from 31 courses as the relevant passages play. **Hear this figure** starts the narration at that image. **Previous figure** and **Next figure** move between images, and each source link opens the original lesson at the displayed second.
 
@@ -29,3 +39,5 @@ The original offline narration, text, and labs are available in the [study kit](
 ## Publishing
 
 The Pages workflow verifies the checksums of the study kit, emulator and narration inputs, then runs the Bash examples in Chromium. FFmpeg renders the films with the recorded results. Media checks verify the audio edits, source images and captions before the site deploys from `main`. To redeploy the same edition, run **Publish the Bash field guide** in Actions. [Browser lab and narration build](site/terminal/README.md)
+
+The [Learning Path build instructions](site/learn/README.md) cover the new edition, including the pinned vault audit and narration pack. The original chapter URLs continue to use their original playback clocks.

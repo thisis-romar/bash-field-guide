@@ -1,0 +1,503 @@
+[[chapter]]
+title = "From prompt to program"
+level = "Foundations"
+outcome = "Identify the running shell and inspect the first event in a log."
+lab = "lab-01"
+demos = ["resolution", "alias", "status"]
+
+[[chapter.scene]]
+title = "Trace one command"
+topics = ["terminal", "history"]
+code = "head -n 1 events.tsv"
+nodes = [["Terminal", "Keystrokes and screen"], ["Bash", "Parse and launch"], ["head", "Read the first row"]]
+token = "head"
+voice = "We will build a report that counts successful events by service. Start with one log. Type head, dash n, one, and the name of the file. The terminal sends your keystrokes to Bash. Bash parses a command name and three arguments, locates the program, and starts it. Head reads the first record. Its output comes back to the terminal, where you can read it."
+
+[[chapter.scene]]
+title = "Resolve the command name"
+topics = ["command-lookup"]
+code = "type -a printf; command -v head"
+nodes = [["Name", "printf"], ["Shell lookup", "Function or builtin"], ["PATH", "Search for executables"]]
+token = "printf"
+voice = "The same name can lead to a function, a builtin, or a program on disk. Type tells you how Bash resolves a name, and its all flag can show multiple definitions. Command with its lookup flag reports the selected meaning. An alias works earlier, when Bash reads a command. Test the lookup in the shell that will actually run your report."
+
+[[chapter.scene]]
+title = "Read the status immediately"
+topics = ["exit-status"]
+code = '''false; printf '%s\n' "$?"'''
+nodes = [["false", "Exit status 1"], ["$?", "Read before it changes"], ["printf", "Show the number"]]
+token = "1"
+voice = "Every completed command gives the shell a status. Zero reports success. False returns one, even though it prints no message. The dollar question mark parameter holds that result until another command replaces it. In the reporting script we will use a command directly as an if condition whenever possible. Save the number immediately when you need to distinguish several outcomes."
+
+[[chapter]]
+title = "Paths, files, and permissions"
+level = "Foundations"
+outcome = "Locate input files and predict which paths and permissions a command will use."
+lab = "lab-02"
+demos = ["directories", "file-mask"]
+
+[[chapter.scene]]
+title = "Give relative paths a starting point"
+topics = ["paths"]
+code = "pwd; cd logs; pwd"
+nodes = [["Working directory", "report-project"], ["cd logs", "Change this shell"], ["Relative path", "events.tsv starts here"]]
+token = "logs"
+voice = "A relative path starts from the current working directory. Print that directory with P W D. After C D moves into logs, the same bare file name refers to a different place. A child process inherits its starting directory. Use an explicit input path in the report interface so a caller can choose a file without changing their working directory."
+
+[[chapter.scene]]
+title = "Let Bash select a set of files"
+topics = ["globbing"]
+code = "printf '<%s>\n' logs/*.tsv"
+nodes = [["Pattern", "logs/*.tsv"], ["Bash matches", "Expand before launch"], ["Arguments", "One path per match"]]
+token = "*.tsv"
+voice = "An unquoted star in a pathname is expanded by Bash before the program starts. Each matching name becomes an argument, including a name with spaces. A leading dot needs an explicit match or the dot glob option. With the default settings an unmatched pattern stays literal. In a script, handle the empty set deliberately. A Bash array with null glob scoped to a subshell is one option."
+
+[[chapter.scene]]
+title = "Separate reading from executing"
+topics = ["permissions"]
+code = "chmod u+x report.bash; ls -l report.bash"
+nodes = [["Mode", "Read, write, execute"], ["chmod u+x", "Add owner execute"], ["umask", "Mask future creation"]]
+token = "u+x"
+voice = "Read, write, and execute permissions answer different questions. Bash can read a script passed as a file when that file is readable. Launching it directly also needs execute permission and a usable interpreter. On directories, execute allows traversal. The file creation mask removes permission bits from newly created files. You can create private scratch output by narrowing the mask before creation."
+
+[[chapter]]
+title = "Words, quoting, and expansion"
+level = "Foundations"
+outcome = "Pass spaces, wildcards, and empty strings as deliberate argument boundaries."
+lab = "lab-03"
+demos = ["argv", "capture"]
+
+[[chapter.scene]]
+title = "Keep a filename in one argument"
+topics = ["quoting", "expansion"]
+code = '''printf '<%s>\n' "$path"'''
+nodes = [["Variable", "May notes.tsv"], ["Quotes", "Preserve the boundary"], ["Argument vector", "One filename"]]
+token = "May notes"
+voice = "Give the variable path a filename with a space. When you expand it in double quotes, the entire value occupies one argument. An unquoted expansion can be split on field separators and then treated as a filename pattern. Single quotes preserve literal text. Double quotes allow expansions while preserving boundaries. The report accepts filenames as arguments, so quote values when you pass them onward."
+
+[[chapter.scene]]
+title = "Keep the argument vector intact"
+topics = ["quoting", "arrays"]
+code = '''args=('May notes.tsv' ''); printf '<%s>\n' "${args[@]}"'''
+nodes = [["Array", "Name and empty value"], ["Quoted expansion", "One word per element"], ["printf", "Two output records"]]
+token = "two args"
+voice = "An argument vector can contain an empty string, and it can contain a star as data. Put the arguments in an indexed array, then expand the array with at inside double quotes. Bash gives the next command one word per element. Quoted dollar at does the same for positional arguments. The printed boundaries let us check the exact words that arrived."
+
+[[chapter.scene]]
+title = "Choose which expansion you need"
+topics = ["expansion", "subshell", "quoting"]
+code = '''count=$(wc -l < "$path"); work=${work:-.}'''
+nodes = [["Source", "Value, output, or pattern"], ["Expansion", "Parameter or substitution"], ["Result", "A value for the next step"]]
+token = "$(...)"
+voice = "Brace expansion generates text alternatives early. Tilde can expand to a home directory. Parameter expansion can supply a default, and arithmetic expansion creates a number. Dollar parentheses runs a command and captures standard output, removing trailing newlines. In Bash five point three a separate brace form can run the substitution in the current shell. Use it only when that version and the side effects are part of your contract."
+
+[[chapter]]
+title = "Streams, redirection, and pipelines"
+level = "Foundations"
+outcome = "Route standard streams and identify a failing stage in a pipeline."
+lab = "lab-04"
+demos = ["redirect", "pipe-status"]
+
+[[chapter.scene]]
+title = "Replace a stream endpoint"
+topics = ["streams", "redirection"]
+code = "head -n 100 events.tsv > sample.tsv"
+nodes = [["events.tsv", "Input records"], ["head -n 100", "Write selected rows"], ["sample.tsv", "File on descriptor 1"]]
+token = "rows"
+voice = "The shell gives a process standard input, standard output, and standard error on file descriptors zero, one, and two. Greater than opens the target file for output before the program runs. First make a sample from the event log. Head writes the text as usual, and descriptor one now leads to the sample file. Two greater-than signs append. A less-than sign opens a file for standard input."
+
+[[chapter.scene]]
+title = "Follow left-to-right redirection"
+topics = ["streams", "redirection"]
+code = "emit >combined.log 2>&1"
+nodes = [["Redirect stdout", "Descriptor 1 → file"], ["Duplicate descriptor 1", "Descriptor 2 → same file"], ["emit", "Data and warning arrive"]]
+token = "fd 2"
+voice = "Trace the operators as Bash applies them. The first operator opens the log on descriptor one. The second makes descriptor two refer to the destination descriptor one holds at this instant. Now both data and warnings enter the log. Reverse the two operators and the warning copies the original terminal before output moves to the file. Keep diagnostics separate when another command expects clean data."
+
+[[chapter.scene]]
+title = "Connect two programs and keep both statuses"
+topics = ["pipelines", "exit-status"]
+code = '''tail -n 20 events.tsv | grep $'\tok\t' '''
+nodes = [["tail", "Last twenty rows"], ["Pipe", "stdout → stdin"], ["grep", "Pass matching records"]]
+token = "row"
+voice = "A pipe connects standard output of one program to standard input of the next. The stages can run at the same time. Standard error keeps its own destination unless you redirect it. Bash normally reports the last stage's status. Pipe fail reports the rightmost failing stage when any fail. Capture the pipe status array immediately when you need a separate result from every stage."
+
+[[chapter]]
+title = "PATH, environment, and startup"
+level = "Scripting"
+outcome = "Choose the interpreter and control what a child process inherits."
+lab = "lab-05"
+demos = ["environment", "source"]
+
+[[chapter.scene]]
+title = "Predict which executable will run"
+topics = ["command-lookup", "environment"]
+code = '''PATH="$PWD/bin:$PATH"; command -v report'''
+nodes = [["PATH", "Ordered directories"], ["Search", "First usable match"], ["Execute", "Selected file"]]
+token = "report"
+voice = "Path is a colon separated list of directories. Bash traverses that list when it needs an external command without a slash. The first suitable executable wins, and Bash can cache a successful lookup. A name containing a slash gives a path directly. Keep your own project bin directory explicit and avoid a writable or empty directory entry in a shared search path."
+
+[[chapter.scene]]
+title = "Follow a value across a process boundary"
+topics = ["environment", "subshell"]
+code = '''LC_ALL=C sort services.txt'''
+nodes = [["Parent shell", "Ordinary local variables"], ["Command environment", "LC_ALL=C"], ["sort child", "Consistent byte ordering"]]
+token = "LC_ALL"
+voice = "An ordinary shell variable belongs to this shell. Export makes its current value available to children. A prefix assignment can set an environment entry for a single external command, as this sort example does. The child receives a copy. Assigning to the name there cannot update the parent. Set the C locale deliberately when the report needs consistent sorting across machines."
+
+[[chapter.scene]]
+title = "Pick an interpreter and startup mode"
+topics = ["startup", "interpreters", "portability"]
+code = '''#!/usr/bin/env bash
+source ./report-settings.bash'''
+nodes = [["Invocation", "Login, interactive, script"], ["Interpreter", "Shebang or chosen program"], ["Startup/config", "Read in the intended shell"]]
+token = "script"
+voice = "When you execute a script directly, the shebang selects its interpreter. Calling Bash with the script filename selects Bash explicitly. Login and interactive shells read different startup files. A noninteractive Bash may read the file named by Bash env. The dot and source builtins run trusted statements in the current shell, including assignments. Give automation an explicit startup and configuration contract."
+
+[[chapter]]
+title = "Conditions and arithmetic"
+level = "Scripting"
+outcome = "Validate a log path and a numeric job limit before starting work."
+lab = "lab-06"
+demos = ["branching", "dispatch", "selection"]
+
+[[chapter.scene]]
+title = "Branch on a command outcome"
+topics = ["conditions", "exit-status"]
+code = '''if [[ -r $input && -f $input ]]; then inspect "$input"; fi'''
+nodes = [["Readable file?", "Evaluate the test"], ["Success", "Inspect input"], ["Failure", "Return a diagnostic"]]
+mode = "choice"
+token = "status"
+voice = "If runs commands and branches on their status. In Bash, double brackets provide a compound conditional with file tests and logical operators. The single bracket form is the test command, with a final bracket argument. Quote its expansions and keep its spaces. Use and to continue on success or or to handle failure. A readable regular file is our first interface check."
+
+[[chapter.scene]]
+title = "Match a family of inputs"
+topics = ["conditions", "globbing"]
+code = '''case $input in *.tsv) kind=events ;; *) kind=unknown ;; esac'''
+nodes = [["Input path", "events.tsv"], ["First pattern", "*.tsv"], ["Branch action", "Choose event parser"]]
+token = "match"
+voice = "Case compares a word with patterns in order. The first matching arm runs. Put a catch-all star last when you want to handle any remaining value. This dispatch looks at the filename suffix. The parser still checks the file's contents. Select is a separate Bash construct that numbers menu choices and reads a response. Scripts that run unattended can take explicit options instead of prompting."
+
+[[chapter.scene]]
+title = "Convert digits after validation"
+topics = ["arithmetic", "conditions"]
+code = '''[[ $jobs =~ ^[0-9]+$ ]] && workers=$((10#$jobs))'''
+nodes = [["Input text", "08"], ["Validate", "Digits only"], ["Arithmetic", "Explicit base ten"]]
+token = "8"
+voice = "Command-line input starts as text. Check the allowed digits and bound their length before arithmetic, then select base ten so an input like zero eight has the intended meaning. Arithmetic expansion produces text for an assignment. A double-parentheses command also yields a status, succeeding when its value is nonzero. A counter increment in a condition can therefore affect control flow."
+
+[[chapter]]
+title = "Loops, records, and arrays"
+level = "Scripting"
+outcome = "Read complete records and carry each input filename in its own array element."
+lab = "lab-07"
+demos = ["loops", "records"]
+
+[[chapter.scene]]
+title = "Visit each supplied argument"
+topics = ["loops", "arrays"]
+code = '''for path in "$@"; do inspect "$path"; done'''
+nodes = [["Arguments", "One path per slot"], ["Loop body", "Inspect this path"], ["Next item", "Advance after this step"]]
+mode = "cycle"
+token = "next"
+voice = "A for loop takes one word at a time from a list. Here quoted dollar at supplies one complete path per iteration. Continue skips the remainder of the current body. Break leaves the loop. Use while for a condition that succeeds while there is work, and until when the condition describes completion. Each loop has a clear place where progress is made."
+
+[[chapter.scene]]
+title = "Read literal records from a file"
+topics = ["loops", "streams", "redirection"]
+code = '''while IFS= read -r line || [[ -n $line ]]; do printf '%s\n' "$line"; done < "$input"'''
+nodes = [["File", "Records and line endings"], ["read", "Preserve spaces and backslash"], ["Loop", "Handle last partial line"]]
+token = "record"
+voice = "An empty input field separator with read preserves outer spaces. The raw flag preserves backslashes. A final record can contain text even when the read status signals end of file, so this loop also tests the buffered line. Redirect the loop itself when its assignments need to stay in the current shell. File paths can contain newlines, so use a null separated stream for arbitrary path lists."
+
+[[chapter.scene]]
+title = "Store values without flattening them"
+topics = ["arrays", "expansion"]
+code = '''mapfile -t rows < "$input"; printf '%s\n' "${#rows[@]}"'''
+nodes = [["Input lines", "Read as records"], ["Indexed array", "One element per line"], ["Array length", "Count records"]]
+token = "rows"
+voice = "Mapfile, also called read array, reads a series of records into an indexed array. The dash t option removes the delimiter from each element. Empty entries still have positions. Use a quoted at expansion when passing the items, and the length form when you need the count. Associative arrays use keys. For an unbounded file, a streaming loop keeps memory use tied to a single record."
+
+[[chapter]]
+title = "Functions and CLI arguments"
+level = "Scripting"
+outcome = "Package reusable checks and parse options without losing input filenames."
+lab = "lab-08"
+demos = ["named", "options"]
+
+[[chapter.scene]]
+title = "Give a function a useful contract"
+topics = ["functions", "exit-status"]
+code = '''inspect() { local path=$1; [[ -f $path && -r $path ]]; }'''
+nodes = [["Function argument", "Input filename"], ["Local binding", "Scoped path value"], ["Return status", "Pass or fail"]]
+token = "$1"
+voice = "A function has its own positional parameters and executes in the calling shell. Local declares a scoped binding. Functions can print data on standard output and send a separate diagnostic to standard error. Return communicates a status, and the final command supplies it when there is no explicit return. Keep callers focused on the contract so the parser can change independently."
+
+[[chapter.scene]]
+title = "Read options, then shift"
+topics = ["options", "quoting"]
+code = '''while getopts ':j:o:' opt; do case $opt in j) jobs=$OPTARG ;; o) out=$OPTARG ;; *) exit 2 ;; esac; done
+shift "$((OPTIND-1))"'''
+nodes = [["Option vector", "-j 2 -o report -- file"], ["getopts", "Set option and value"], ["shift", "Leave only input paths"]]
+token = "OPTIND"
+voice = "Get opts parses short options. It supplies the current option and its argument and tracks where parsing stopped. Shift the processed positions away, then expand the remaining paths with quoted dollar at. Reset the option index when you parse a separate list in a function. Document a double dash for callers whose filename starts with a dash."
+
+[[chapter.scene]]
+title = "Pass data through the right channel"
+topics = ["functions", "streams", "exit-status"]
+code = '''if rows=$(summarize "$input"); then printf '%s\n' "$rows"; fi'''
+nodes = [["Function", "Return data and status"], ["stdout", "Capture report text"], ["stderr", "Keep diagnostics visible"]]
+mode = "choice"
+token = "result"
+voice = "A function can emit a report fragment and return a status. The captured assignment takes the status of the substitution. Declare a local variable separately from an assignment whose status matters because the declaration command has a result of its own. Capture small values, stream large ones, and leave diagnostics on standard error so data remains parseable."
+
+[[chapter]]
+title = "Filtering and counting data"
+level = "Scripting"
+outcome = "Build the project's first service-count report from known test records."
+lab = "lab-09"
+demos = ["count", "matches"]
+
+[[chapter.scene]]
+title = "Check the schema before transforming"
+topics = ["filters", "conditions"]
+code = '''awk -F '\t' 'NF == 3 && $2 == "ok" { print $1 }' events.tsv'''
+nodes = [["Tab-separated row", "service, state, message"], ["awk", "Check fields and state"], ["Selected data", "One service per success"]]
+token = "api"
+voice = "The project fixture has a service, a state, and a message separated by tabs. Ask awk for a field-aware filter and print the service for a successful record. This first exploration shows what flows downstream. The final parser validates every record and fails on a malformed one. Choose a real parser when the input format has escaping, such as quoted CSV or nested JSON."
+
+[[chapter.scene]]
+title = "Bring equal keys together"
+topics = ["filters", "pipelines"]
+code = '''LC_ALL=C sort services.txt | uniq -c'''
+nodes = [["Input", "api, web, api"], ["sort", "api, api, web"], ["uniq -c", "2 api, 1 web"]]
+token = "api"
+voice = "Uniq counts adjacent equal lines. Sorting first brings matching service names into one run. The data on this pipe is one name per line, so each output count has a clear meaning. Use a fixed locale for repeatable output. Inspect each stage separately with a small fixture before you chain them, then test the complete pipeline and its status."
+
+[[chapter.scene]]
+title = "Separate an empty answer from an error"
+topics = ["filters", "exit-status"]
+code = '''if grep -q 'fail' events.tsv; then printf 'found\n'; else rc=$?; fi'''
+nodes = [["grep result", "Record the status"], ["1", "No selected record"], ["2", "Read or syntax error"]]
+mode = "choice"
+token = "status"
+voice = "Grep reports success if it selected a matching line. One can mean a perfectly valid search with no matches. A read or syntax error has a different status. Save the status at the entrance to the else branch if you need to distinguish the cases. In the report, zero successful records can produce a header-only file. A failed input must stop publication."
+
+[[chapter]]
+title = "Safe files, cleanup, and failure"
+level = "Scripting"
+outcome = "Stage a report in its destination directory and clean up after failures."
+lab = "lab-10"
+demos = ["clean", "limits"]
+
+[[chapter.scene]]
+title = "Stage the next report privately"
+topics = ["files", "redirection"]
+code = '''scratch=$(mktemp -d -- "$out_dir/.report.XXXXXXXX")'''
+nodes = [["Destination directory", "Choose the filesystem"], ["Private staging", "Write and validate"], ["Publication", "Rename the completed file"]]
+token = "staged"
+voice = "Opening the live output with greater than can truncate a good report before any validation happens. Make a private staging directory beside the final file. Write the new report there, check the whole result, then rename it into place. Staging beside the destination keeps publication on the same filesystem. A reader sees the prior complete file or the new complete file."
+
+[[chapter.scene]]
+title = "Make cleanup follow the status"
+topics = ["signals", "files", "exit-status"]
+code = '''trap 'cleanup "$?"' EXIT'''
+nodes = [["Normal or failed exit", "Save the incoming status"], ["Cleanup", "Remove private scratch"], ["Caller", "Receive original status"]]
+token = "rc"
+voice = "Trap attaches an action to an event. An exit trap lets the script remove its scratch data on ordinary success and on handled failures. Record the incoming result before cleanup changes it. Interrupt and termination handlers can request an exit with a useful status. Forced termination and power loss can leave scratch files behind. Keep temporary state private and easy to identify."
+
+[[chapter.scene]]
+title = "Handle important failures explicitly"
+topics = ["shell-options", "exit-status", "conditions"]
+code = '''if ! validate "$input"; then printf 'Invalid log\n' >&2; exit 1; fi'''
+nodes = [["Bash options", "Useful diagnostic controls"], ["Explicit check", "Validate this operation"], ["Caller", "Actionable status and message"]]
+token = "check"
+voice = "Bash options can expose unset variables or pipeline failures, and the exit-on-error option has exceptions in conditionals and lists. Put explicit checks around validation and publication so a reader can see how the script responds. Use u limit to inspect inherited resource limits in a child rehearsal. Resource limits and application-level input checks solve different problems."
+
+[[chapter]]
+title = "Processes, jobs, and signals"
+level = "Advanced"
+outcome = "Track a worker by PID and explain the terminal's foreground job."
+lab = "lab-11"
+demos = ["workers", "foreground", "detach"]
+
+[[chapter.scene]]
+title = "Remember the child you launched"
+topics = ["jobs", "signals"]
+code = '''summarize "$input" & pid=$!; wait "$pid"'''
+nodes = [["Parent", "Launch a child"], ["Saved PID", "Identity of that child"], ["wait", "Collect its outcome"]]
+token = "PID"
+voice = "An ampersand starts asynchronous work. Dollar exclamation provides the identifier associated with that launch. Save it immediately, then wait for that child when its result matters. An interactive job number describes a job in that shell's table. The operating system uses process IDs. In the project, each worker writes its own result so two workers never compete for the same staging file."
+
+[[chapter.scene]]
+title = "Route terminal signals to a job"
+topics = ["jobs", "signals", "terminal"]
+code = "jobs -l; fg %1"
+nodes = [["TTY", "Input and terminal signals"], ["Foreground job", "Receives keyboard control"], ["Job table", "Background and stopped jobs"]]
+token = "TTY"
+voice = "In an interactive shell with job control, the terminal has a foreground process group. Control C normally sends interrupt there. Control Z asks the job to stop. The shell can resume a stopped job in the background or put it back in the foreground. Test this in the dedicated browser terminal, where a short disposable worker makes the transitions easy to observe."
+
+[[chapter.scene]]
+title = "Finish work before exit"
+topics = ["signals", "jobs", "exit-status"]
+code = '''kill -TERM "$pid"; wait "$pid"'''
+nodes = [["Parent", "Request termination"], ["Child", "Handle signal if able"], ["wait", "Observe completion"]]
+token = "TERM"
+voice = "The kill builtin sends a signal to a known process or job. Termination gives a cooperating process a chance to shut down. Wait is the step that confirms the child finished and brings its status into the parent. Disown changes the shell's job table. It leaves process lifetime, its open streams, and operating system supervision to their own mechanisms."
+
+[[chapter]]
+title = "Shell boundaries and portability"
+level = "Advanced"
+outcome = "Pass arguments into another shell and select a portable or Bash-specific contract."
+lab = "lab-12"
+demos = ["child", "clock"]
+
+[[chapter.scene]]
+title = "Put changing data in parameters"
+topics = ["quoting", "portability", "interpreters"]
+code = '''bash -c 'printf "%s\n" "$1"' report "$input"'''
+nodes = [["Caller", "Expand one quoted value"], ["Child program text", "Fixed shell source"], ["$1", "Receive the filename"]]
+token = "$1"
+voice = "When Bash runs a command string, the first word after the string is parameter zero and the next is parameter one. Keep the command string fixed and pass variable data through the argument vector. The receiving shell then expands that argument deliberately. Containers, automation runners, and remote commands can add parsing layers. Draw the boundary before deciding where the quoting belongs."
+
+[[chapter.scene]]
+title = "Choose how a wrapper starts its program"
+topics = ["interpreters", "signals", "portability"]
+code = '''exec bash ./report.bash "$@"'''
+nodes = [["Wrapper", "Prepare environment"], ["exec", "Replace this process image"], ["Report", "Receive the arguments"]]
+token = "exec"
+voice = "Exec can replace the running process with a program. A wrapper that has finished its setup can use this to pass the original argument vector and leave process management to the launched program. In a container, shell form and argument-vector form have different parsing behavior. When process identity or signal delivery matters, verify the actual process tree."
+
+[[chapter.scene]]
+title = "Run the same test in the declared shell"
+topics = ["portability", "shell-options", "timing"]
+code = "bash -n report.bash; time bash report.bash -o summary.tsv events.tsv"
+nodes = [["Contract", "Bash and utility versions"], ["Syntax check", "Parse with the named shell"], ["Execution", "Verify behavior and timing"]]
+token = "Bash"
+voice = "Arrays, double brackets, and process substitution are features to declare when a script requires Bash. A portable shell script uses the smaller shared language and should be tested in the shells it supports. Check parsing with the intended interpreter, then run real fixtures. The time keyword measures a pipeline, and the times builtin reports CPU usage for the shell and its children."
+
+[[chapter]]
+title = "Patterns, substitutions, and references"
+level = "Advanced"
+outcome = "Choose the right matcher and safely preserve named values across helper calls."
+lab = "lab-13"
+demos = ["patterns", "references"]
+
+[[chapter.scene]]
+title = "Use a shell pattern to transform a value"
+topics = ["expansion", "globbing"]
+code = '''name=${input##*/}; stem=${name%.tsv}'''
+nodes = [["Full path", "logs/May events.tsv"], ["Strip prefix", "May events.tsv"], ["Strip suffix", "May events"]]
+token = "stem"
+voice = "Parameter expansion can remove a prefix or suffix using shell pattern rules. A double hash removes the longest matching prefix, and a single percent removes the shortest matching suffix. The filename stays a value throughout these assignments. A glob matches filenames or strings in a shell pattern context. A regular expression and a filename pattern have different syntax."
+
+[[chapter.scene]]
+title = "Capture a validated pattern"
+topics = ["regex", "arithmetic"]
+code = '''re='^run-([0-9]+)$'; [[ $name =~ $re ]] && id=${BASH_REMATCH[1]}'''
+nodes = [["Candidate", "run-042"], ["Regular expression", "Capture digits"], ["BASH_REMATCH", "Group 1 = 042"]]
+token = "042"
+voice = "In double brackets, the regex operator matches an extended regular expression. Keep a regex in a variable and expand it unquoted on the right of that operator to use its pattern meaning. Save any captures you need before another match replaces them. Test the shape before converting the captured digits, and decide whether leading zeros belong in the public identifier."
+
+[[chapter.scene]]
+title = "Refer to a caller's array by name"
+topics = ["arrays", "functions", "expansion"]
+code = '''append_path() { local -n target=$1; target+=("$2"); }'''
+nodes = [["Caller", "Pass a trusted variable name"], ["Name reference", "Resolve an existing binding"], ["Array", "Append one full element"]]
+token = "value"
+voice = "A name reference points at a variable by name. This helper appends one complete element to a caller-owned array. Use a known internal name and keep the reference in a narrow scope. Arrays handle the report's filenames and key counts without reconstructing command text. For most functions an ordinary argument and a direct return value make ownership simpler."
+
+[[chapter]]
+title = "Descriptors and bounded concurrency"
+level = "Advanced"
+outcome = "Connect advanced streams and limit the number of active report workers."
+lab = "lab-14"
+demos = ["descriptors", "coprocess", "rolling"]
+
+[[chapter.scene]]
+title = "Give a second input its own descriptor"
+topics = ["streams", "redirection", "process-substitution"]
+code = '''exec 3< baseline.tsv; IFS= read -r row <&3; exec 3<&-'''
+nodes = [["baseline.tsv", "Open on descriptor 3"], ["read", "Duplicate 3 onto input"], ["close", "Release when finished"]]
+token = "fd 3"
+voice = "A script can hold an extra input on another descriptor. Open it in the current shell, direct the chosen read to it, then close it. Process substitution can hand a command a path backed by another process, as in diff of two generated streams. Its producer has an independent lifetime and status. Use a checked temporary file when the producer's failure must block the result."
+
+[[chapter.scene]]
+title = "Send a request and read a reply"
+topics = ["streams", "process-substitution", "jobs"]
+code = '''coproc UPPER { IFS= read -r text; printf '%s\n' "${text^^}"; }'''
+nodes = [["Parent", "Write one request"], ["Coprocess", "Transform the line"], ["Parent", "Read reply and wait"]]
+mode = "cycle"
+token = "row"
+voice = "Coproc launches a child with a pipe in each direction. The caller can send a request and read the reply through separate descriptors. Save the child identity and duplicate a descriptor if you need it to stay available under your own management. Protocols need a clear boundary for each message and a rule for who closes each end. The lab sends one line and waits for completion."
+
+[[chapter.scene]]
+title = "Free a slot before launching another worker"
+topics = ["jobs", "concurrency", "exit-status"]
+code = "wait -n -p finished"
+nodes = [["Queue", "Inputs waiting"], ["Active workers", "At most the chosen limit"], ["Completed", "Save PID and status"]]
+mode = "cycle"
+token = "slot"
+voice = "A worker limit bounds the number of active jobs. When a child finishes, account for its status and make its slot available. Wait with the next and identifier options can report a completed worker in modern Bash. The capstone uses a batch of saved child IDs, then joins them all before starting the next batch. Each approach needs an explicit policy for worker failure."
+
+[[chapter]]
+title = "Debugging and repeatable tests"
+level = "Advanced"
+outcome = "Test input boundaries, downstream failures, and the shell options you depend on."
+lab = "lab-15"
+demos = ["shell-options", "editing", "completion"]
+
+[[chapter.scene]]
+title = "Test the output and the exit status"
+topics = ["testing", "exit-status"]
+code = "bash -n report.bash; bash tests.bash"
+nodes = [["Fixture", "Good, empty, malformed"], ["Execute", "Capture stdout, stderr, status"], ["Assert", "Compare the observable result"]]
+token = "check"
+voice = "Start with a parse check. Run the actual program with whitespace in a path, an empty data set, a malformed row, and a missing file. Check standard output, standard error, the exit status, and the final file. Rerun the same tests in the deployment interpreter. A test that only checks that a file exists can miss a partial or stale report."
+
+[[chapter.scene]]
+title = "Contain changes to the debugging session"
+topics = ["testing", "shell-options", "subshell"]
+code = "(set -x; bash report.bash -o summary.tsv events.tsv)"
+nodes = [["Parent", "Keep normal options"], ["Diagnostic subshell", "Trace a command"], ["Output", "Inspect the relevant steps"]]
+token = "trace"
+voice = "The execution trace shows expanded commands. Use it on synthetic data and keep it away from secrets. Set an option in a subshell to contain its effect. Inspect Bash options with set or shopt, and confirm whether fixture behavior depends on one. ShellCheck can help find script mistakes, while execution tests tell you what the real shell and utilities do."
+
+[[chapter.scene]]
+title = "Make the interactive workflow repeatable"
+topics = ["history", "terminal", "testing"]
+code = '''complete -W 'build check publish' report'''
+nodes = [["Typed prefix", "report ch"], ["Readline", "Request completion"], ["Candidate", "check"]]
+token = "check"
+voice = "Readline is the line editor behind the interactive prompt. Bind exposes its editing functions, and history and F C give access to prior commands. Bash completion supplies candidates based on the current word. Try the completion lab with a real Tab key. Keep the reporting script's behavior covered by fixtures so interactive shortcuts remain a convenience."
+
+[[chapter]]
+title = "Ship the reporting CLI"
+level = "Capstone"
+outcome = "Run the complete utility, verify a failed input preserves the old report, and make a deliberate extension."
+lab = "lab-16"
+demos = ["publication"]
+
+[[chapter.scene]]
+title = "Follow the whole program"
+topics = ["functions", "files", "pipelines", "concurrency"]
+code = '''bash report.bash -j 2 -o 'summary report.tsv' -- events.tsv 'more events.tsv' '''
+nodes = [["Inputs", "Validate options and paths"], ["Workers", "Parse, count, and join"], ["Complete report", "Publish once"]]
+token = "report"
+voice = "Run the completed reporting command with two event logs and a worker limit. Option parsing leaves each filename in its own argument. Workers validate and summarize the logs into private files, and the parent waits for their results before assembling one sorted report. The final rename publishes a complete version. Read the resulting rows and check the expected counts in the fixture."
+
+[[chapter.scene]]
+title = "Prove failure keeps the last good result"
+topics = ["files", "testing", "exit-status"]
+code = '''bash report.bash -o summary.tsv -- malformed.tsv'''
+nodes = [["Malformed record", "Parser rejects the input"], ["Failure", "Stop before publication"], ["Previous report", "Remains readable"]]
+token = "rc 1"
+voice = "Give the command an input with a malformed record. The worker reports the problem and returns failure. The parent collects the result and exits after cleanup. Read the existing report again and compare it with the known good file. This test ties together scope, exit status, diagnostics, and file operations. Success and failure each have a concrete observable result."
+
+[[chapter.scene]]
+title = "Take the tool one step further"
+topics = ["testing", "portability", "command-lookup"]
+code = "bash tests.bash"
+nodes = [["Change request", "Choose one new behavior"], ["Fixture and test", "Specify the new result"], ["Implementation", "Verify against the shell"]]
+token = "test"
+voice = "Extend the project by adding a summary of failed records or a new output format. First add a fixture and decide what the new count, output, and status should be. Read the help and check which command version runs before using a new flag. The durable skill is following the arguments, streams, processes, and statuses until the behavior is predictable."

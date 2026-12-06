@@ -85,6 +85,11 @@ def install(inputs, public):
                     "group": label,
                 }
             )
+    choices.append({
+        "id": "report-project",
+        "title": "Run the reporting CLI tests",
+        "group": "Learning path project",
+    })
     (dest / "examples.json").write_text(json.dumps(choices, ensure_ascii=False))
     publish_game(exercises, source, shell_only, dest)
 

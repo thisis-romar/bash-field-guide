@@ -1,0 +1,3 @@
+web	ok	ready
+api	fail	invalid state
+cli	ok	finished

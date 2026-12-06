@@ -104,6 +104,11 @@ def build(apks, public, exercises, out):
             files[f"{prefix}-{n:02}"] = row["code"]
     files["report"] = (public / "bash-capstone.sh").read_text()
     here = Path(__file__).resolve().parent
+    project = here.parent / "learn/project"
+    for path in sorted(project.iterdir()):
+        if path.suffix in {".bash", ".tsv"}:
+            add(f"lab/project/{path.name}", stat.S_IFREG | 0o644, path.read_bytes())
+    files["report-project"] = "bash /lab/project/tests.bash"
     add("lab/runner.bash", stat.S_IFREG | 0o755, (here / "runner.bash").read_bytes())
     start_script = """#!/bin/bash
 case $2 in

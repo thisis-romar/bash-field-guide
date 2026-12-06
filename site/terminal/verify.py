@@ -153,6 +153,7 @@ def verify(public):
             cases[f"{label}-{i:02}"] = [
                 row["expected"].replace("{major}", "5").replace("{assoc}", "2") + "\n"
             ]
+    cases["report-project"] = ["Report project: seven checks passed.\n"]
     received = {}
     server = http.server.ThreadingHTTPServer(
         ("127.0.0.1", 0), functools.partial(QuietServer, directory=public)

@@ -1,0 +1,151 @@
+resolution = [
+  "Ask type for the category of printf. Bash identifies this implementation as a builtin.",
+  "Use command with dash v to see which form of printf this shell resolves. This answer belongs to the current shell.",
+  "Read the builtin help and then invoke the builtin directly. The confirmed command prints our test word.",
+]
+alias = [
+  "Define a short command name whose expansion includes an echo argument. Bash expands the alias when it reads a later command.",
+  "Run the short name at the next prompt. Echo writes the greeting and a newline.",
+  "Remove the alias with unalias. A later type lookup can confirm that this name is no longer defined.",
+]
+status = [
+  "True returns zero. Read the result before anything else runs and print it with a format. False has a separate result of one.",
+  "The exclamation mark reverses the status of the pipeline. The colon builtin expands its arguments and succeeds without printing.",
+]
+directories = [
+  "Switch into the notes directory and print the complete working path. This path now anchors relative names.",
+  "Push the parent directory onto the directory stack. Dirs shows where the shell is and where it can return.",
+  "Pop the top stack entry and display the working directory again. We are back in the notes directory.",
+]
+file-mask = [
+  "Set a restrictive creation mask and open a new file. The resulting mode lets the owner read and write it.",
+  "Set a less restrictive mask and create a second file. Inspect both modes to see which permissions belonged to creation time.",
+]
+argv = [
+  "Use set and a double dash to load exactly three positional arguments. One contains a space, one is empty, and the star is literal.",
+  "Forward the list with quoted dollar at. Print F runs the bracketed format once for each separate argument.",
+]
+capture = [
+  "Set the counter in a traditional command substitution and capture its printed word. The parent still holds the original counter.",
+  "Try the current-shell substitution supported by Bash five point three. Now the assignment updates the counter that the caller sees.",
+  "Eval parses this fixed expression as shell source a second time. Reserve that operation for deliberate code and keep variable data in ordinary arguments.",
+]
+redirect = [
+  "Group the emitter in braces and open the destination file first. Both descriptors lead to the file when the grouped command runs.",
+  "Swap the redirection operators. The warning keeps the original output destination and reading the data file shows the single data row.",
+]
+pipe-status = [
+  "Let the producer fail and the reader succeed. Save the two pipeline results before another command changes them.",
+  "Enable pipe fail in this shell and repeat the same pipeline. The aggregate status now exposes the producer failure.",
+]
+environment = [
+  "Export the region and start Bash with a fixed command. The child sees the exported value in its own environment.",
+  "Remove the parent's binding with unset. The parameter default shows the difference between missing and present.",
+  "Mark a name read only, then try reassigning it in a child. The parent retains its stable binding.",
+]
+source = [
+  "Read the settings file with the dot builtin. The assignment stays in the shell that called it.",
+  "Remove that setting and read the file again with source. Both spellings evaluate the trusted file in this shell.",
+  "Place a full command path in the lookup cache and inspect it with hash. The response identifies the remembered file.",
+]
+branching = [
+  "Compare the two integers with test. The single bracket spelling also accepts test operands, with a closing bracket as its final argument.",
+  "Use the Bash double-bracket pattern test to select a branch. The then, else if, else, and fee words mark each branch and its end.",
+]
+dispatch = [
+  "Match the filename against the ordered case arms. Bash executes the log arm and skips the remaining alternatives.",
+  "Evaluate a pre-increment using let. The returned value is one, so the arithmetic command reports success.",
+]
+selection = [
+  "Supply a menu choice to select through standard input. The supplied number picks the second entry.",
+  "Break leaves the menu loop. The following print shows that execution continued after the loop.",
+]
+loops = [
+  "Walk through numbered words with for. Continue skips a selected value, and break stops before the remaining values are visited.",
+  "Watch a counter drive the while and until loops. One repeats on success and the other repeats while its condition is unsuccessful.",
+]
+records = [
+  "Read one line with an empty field separator and the raw flag. The displayed result preserves its leading spaces and backslash.",
+  "Load both generated rows into an array with map file. Read array is the second name for the same builtin.",
+]
+named = [
+  "Call a function with a local binding. Caller reports the frame that invoked the helper, and return passes seven back to the call site.",
+  "Set the integer attribute with declare and the synonymous typeset. Both evaluate their arithmetic assignments before printing the values.",
+]
+options = [
+  "Build a trial argument list and run get opts. The short option receives its value before the double dash ends option parsing.",
+  "Shift off the consumed options using the saved option index. The remaining array still includes both the spaced name and the empty string.",
+]
+count = [
+  "Create a small fixture with two successful rows and one failure. Read it first so the report has a predictable answer.",
+  "Filter the success rows, sort the service names, then count runs of equal names. The final formatter prints the service and count.",
+]
+matches = [
+  "Run a quiet search for a pattern missing from the existing log. Read status one as the expected empty result.",
+  "Search a missing file with its message redirected. This run reports an error status even though the screen has no diagnostic.",
+]
+limits = [
+  "Lower the descriptor limit in a subshell. Read back the setting before leaving that process.",
+  "Check the original shell's limit after the child exits. This test shows that its inherited setting remained in place.",
+]
+clean = [
+  "Start a child with an exit cleanup action. It creates an incomplete draft, then exits with status seven.",
+  "Check the draft path from the parent and confirm the file is gone. The child's cleanup ran as it exited.",
+]
+workers = [
+  "Launch a disposable background worker, save its process ID, and locate that identifier in the jobs output.",
+  "Send the saved worker a termination signal and wait for its outcome. A second worker supplies a separate exit result.",
+]
+foreground = [
+  "Launch the example worker and let it stop itself. The interactive shell records the stopped job and can resume it in the background.",
+  "Foreground the current job and read the resulting status. Control returns to the shell after the job exits.",
+]
+detach = [
+  "Save the temporary worker's process ID before disowning the job. The job table entry disappears while the identifier still names the worker.",
+  "Try suspend in a child login shell. It refuses the ordinary request to stop that login shell.",
+  "Log out from the child login shell with a chosen status. The parent prompt receives that status.",
+]
+clock = [
+  "Time a pipeline using the Bash keyword and a fixed output format. The timing message is collected with the grouped output.",
+  "Inspect the CPU usage reported by times. The two rows represent the shell and its children.",
+]
+child = [
+  "Keep the Bash command string fixed. The label reaches parameter zero, and the path with a space and a star reaches parameter one intact.",
+  "Replace the child with echo using exec. The replacement prints its result, with no remaining command in the original child to run.",
+]
+patterns = [
+  "Remove the directory prefix and the file extension with two shell pattern operations on the same name.",
+  "Match the identifier with a regular expression, then use the first captured group as digits. Base ten keeps the leading zero unambiguous.",
+]
+references = [
+  "Point a local name reference at the caller's named array. Each function call appends exactly one supplied value.",
+  "Print the array with one format application per element. Both the space and the literal star survive.",
+]
+descriptors = [
+  "Open the list on descriptor three and read a record through that descriptor. Standard input remains available for another source.",
+  "Close the extra descriptor, then feed a new read through process substitution. The generated line arrives on its new input path.",
+]
+coprocess = [
+  "Create a two-way pipe to an uppercase worker. Keep the process ID and duplicate the reply descriptor before the exchange.",
+  "Write one request, read back the transformed line, and wait for the child. This proves the entire exchange completed.",
+]
+rolling = [
+  "Launch workers whose timing can be distinguished. Wait for the next one to finish and capture which process supplied its status.",
+  "Release the remaining worker and wait for its saved identifier. Both outcomes now belong to specific children.",
+]
+shell-options = [
+  "Enable null glob only in a subshell and try an unmatched pattern. The resulting array has zero elements.",
+  "Disable the echo builtin in another subshell. The same command lookup now finds an external executable.",
+]
+editing = [
+  "Ask bind for the names of Readline functions. The completion action is available to the current prompt.",
+  "Add a history entry without running it. Use the list mode of F C to display the saved command.",
+]
+completion = [
+  "Generate candidates from a fixed word list for an input prefix. Only the word check matches.",
+  "Register the candidates on the report command and set its completion options. The option in this example keeps the cursor at the end of the word.",
+]
+publication = [
+  "Run the small publication example on the valid fixture and read the report that was moved into place after validation.",
+  "Add a malformed record and run the example again. Observe the failure status and check that the two earlier counts still occupy the published file.",
+]
