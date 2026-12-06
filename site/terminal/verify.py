@@ -11,7 +11,7 @@ import re
 import threading
 from pathlib import Path
 
-from guest import guide_data
+from guest import extension_exercises, guide_data
 from playwright.sync_api import expect, sync_playwright
 
 HERE = Path(__file__).resolve().parent
@@ -154,6 +154,8 @@ def verify(public):
                 row["expected"].replace("{major}", "5").replace("{assoc}", "2") + "\n"
             ]
     cases["report-project"] = ["Report project: seven checks passed.\n"]
+    extensions = extension_exercises()
+    cases.update({demo["id"]: [step["expected"] for step in demo["steps"]] for demo in extensions})
     received = {}
     server = http.server.ThreadingHTTPServer(
         ("127.0.0.1", 0), functools.partial(QuietServer, directory=public)
@@ -191,6 +193,12 @@ def verify(public):
             setup = "task(){ printf 'completed=%s\\n' \"$1\"; }; complete -W 'check publish' task; printf '@@%s\\n' READY"
             send(setup, "@@READY\n")
             send("task ch\t", "completed=check\n")
+            send("rintf '@@%s\\n' CURSOR_READYx\x01p\x05\x7f", "@@CURSOR_READY\n")
+            send(
+                """history -s 'printf "@@%s\\n" HIST'ORY_READY; printf '@@%s\\n' SEEDED""",
+                "@@SEEDED\n",
+            )
+            send("\x12HISTORY_READY\x05", "@@HISTORY_READY\n")
             meta = send(
                 "stty -echo; printf '\\n@@B='; compgen -b | tr '\\n' ' '; printf '\\n@@K='; compgen -k | tr '\\n' ' '; printf '\\n@@V=%s;%s\\n' \"$BASH_VERSION\" \"$(uname -r)\"; printf '@@%s\\n' META",
                 "@@META\n",
@@ -244,11 +252,15 @@ def verify(public):
         "builtins": builtins,
         "keywords": keywords,
         "interactive_completion": "check",
+        "interactive_editing": {"cursor": "Control-A and Control-E", "history": "Control-R"},
+        "audit_labs": len(extensions),
         "results": received,
     }
     (public / "terminal/validation.json").write_text(json.dumps(info, indent=2) + "\n")
     print(
-        f"GNU Bash {version}, Linux {kernel}: {len(demos)} demonstrations, {len(guide['labs'])} labs, {len(guide['experiments'])} advanced experiments and interactive tab completion passed."
+        f"GNU Bash {version}, Linux {kernel}: {len(demos)} original demonstrations, "
+        f"{len(extensions)} audit demonstrations, {len(guide['labs'])} labs, "
+        f"{len(guide['experiments'])} advanced experiments and interactive Readline checks passed."
     )
 
 

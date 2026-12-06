@@ -1,0 +1,277 @@
+[[chapter]]
+title = "Find help and edit at the prompt"
+level = "Vault audit lessons"
+outcome = "Locate the right help, edit long commands, and recover past arguments safely."
+lab = "cov-help"
+demos = ["cov-help", "cov-cursor", "cov-reverse-search", "cov-history-designators"]
+
+[[chapter.scene]]
+title = "Choose the right command help"
+topics = ["command-lookup"]
+nodes = [["Resolve", "Builtin or external utility"], ["Help source", "help, --help, or man"], ["Apply", "Read the option and its operands"]]
+token = "usage"
+code = '''help printf; grep --help'''
+voice = "Start by asking type whether a name resolves to a Bash builtin or a program. Bash help explains the builtin. Many external utilities print quick usage with dash dash help. A system with manual pages can show a longer description, including sections for commands and file formats. When you read the synopsis, check which arguments a flag consumes and which entries are optional. The browser example compares the kinds of help supplied by Bash and its tools."
+
+[[chapter.scene]]
+title = "Edit a command before execution"
+topics = ["terminal"]
+nodes = [["Typed line", "The entire command buffer"], ["Readline", "Move the cursor"], ["Enter", "Pass the edited command to Bash"]]
+token = "cursor"
+code = '''bind -q beginning-of-line
+bind -q end-of-line'''
+voice = "A command that wraps across the screen can still be one line in Readline. In Bash's usual Emacs editing mode, Control A goes to the start and Control E goes to the end. Control U removes text from the cursor to the start, and Control K removes text to the end. Press Enter when the buffer contains the command you intend to run. Bind can report which keys your current shell assigned to each editing action."
+
+[[chapter.scene]]
+title = "Recover a command with reverse search"
+topics = ["history"]
+nodes = [["Search text", "A fragment of the command"], ["Ctrl+R", "Search backward in history"], ["Edit or execute", "Inspect the selected line"]]
+token = "match"
+code = '''bind -q reverse-search-history'''
+voice = "Control R starts a reverse search through previous command lines. Type a fragment, then repeat Control R to look for an earlier match. In the usual key map, an arrow key lets you inspect or edit the selected line before running it. Control G cancels a Readline search. Try searching for the filename from a command you ran earlier in this same browser session."
+
+[[chapter.scene]]
+title = "Preview history event and argument expansion"
+topics = ["history"]
+nodes = [["History entry", "printf '%s\\n' ready"], ["Designator", "!! or !$"], ["Preview", "Expand before executing"]]
+token = "preview"
+code = '''history -p '!!'
+history -p '!$''''
+voice = "History expansion can replace a designator with a prior command line or a word from it. A double exclamation refers to the previous event. An exclamation followed by a dollar sign chooses the last argument of that event. This is a property of interactive command reading and can be disabled. Use history with its preview flag on a quoted designator to see the text before executing it. This lab seeds a harmless known line."
+
+[[chapter]]
+title = "Match and inspect files"
+level = "Vault audit lessons"
+outcome = "Use shell patterns and file tests to select, identify, and protect report inputs."
+lab = "cov-character-classes"
+demos = ["cov-character-classes", "cov-extended-globs", "cov-links", "cov-file-tests", "cov-octal-modes"]
+
+[[chapter.scene]]
+title = "Match one character with a bracket expression"
+topics = ["globbing"]
+nodes = [["Files", "log1.tsv, logA.tsv, log12.tsv"], ["Glob", "log[[:digit:]].tsv"], ["Argument", "log1.tsv"]]
+token = "digit"
+code = '''printf '%s\n' log[[:digit:]].tsv'''
+voice = "A star can span several characters in an eligible pathname component. A question mark matches exactly one character. A bracket expression chooses one character from a set. Put the named digit class inside the outer brackets to match one digit. The filename with two digits needs a different pattern. Quoting the whole pattern gives it to the utility as a literal argument, which is useful when that utility does its own matching."
+
+[[chapter.scene]]
+title = "Enable and apply an extended glob"
+topics = ["globbing"]
+nodes = [["Option", "shopt -s extglob"], ["Alternatives", "@(api|worker)"], ["Matched files", "api.log, worker.log"]]
+token = "group"
+code = '''shopt -s extglob
+printf '%s\n' @(api|worker).log'''
+voice = "Extended globbing adds groups of alternatives to Bash patterns. At sign with parentheses matches exactly one listed alternative, and a plus can match repeated alternatives. Enable extglob before Bash parses code using these constructs. The shell then expands the group into actual path matches. Keep the extended pattern in a shell-pattern context and test it with fixtures before relying on it in a report."
+
+[[chapter.scene]]
+title = "Distinguish symbolic links from hard links"
+topics = ["paths"]
+nodes = [["Two additional names", "live.tsv and hard.tsv"], ["Rename", "report.tsv → archived.tsv"], ["Read", "Hard link still opens the file"]]
+token = "path"
+code = '''ln report.tsv hard.tsv
+ln -s report.tsv live.tsv'''
+voice = "A symbolic link stores a target pathname. For a relative target, lookup starts from the directory containing the link. A hard link is another directory entry for the same file. When we move the original name, the hard link still reaches the shared file, while the symbolic link still names the old path. Use the link test to inspect the entry and an ordinary existence test to check its resolved target."
+
+[[chapter.scene]]
+title = "Test file type, size, and age"
+topics = ["conditions"]
+nodes = [["Path and metadata", "Link, size, modification time"], ["Conditional", "-L, -s, or -nt"], ["Branch", "Classify a report input"]]
+token = "test"
+code = '''[[ -L live.tsv ]] && printf 'link\n'
+[[ summary.tsv -nt events.tsv ]]'''
+voice = "File conditions answer different questions about paths. Dash capital L identifies a symbolic link. Dash lowercase s tests whether a file has a nonzero size. Dash n t compares modification times. Here a link points to a nonempty summary that was made after the input fixture. Treat these checks as observations at the time they run, and still handle an open or read error when the script uses the path."
+
+[[chapter.scene]]
+title = "Read and apply an octal permission mode"
+topics = ["permissions"]
+nodes = [["Mode 640", "6, 4, 0"], ["Permissions", "rw-, r--, ---"], ["Observe", "stat reports 640"]]
+token = "640"
+code = '''chmod 640 summary.tsv
+stat -c '%a' summary.tsv'''
+voice = "Each basic mode digit describes permission bits for one class of users. Read is four, write is two, and execute is one. Add the desired bits to form each digit. Six four zero grants read and write to the owner, read to the group, and no permissions to other users. Chmod changes the existing file's mode. Use stat or a long listing to check the result."
+
+[[chapter]]
+title = "Compose commands and control their environment"
+level = "Vault audit lessons"
+outcome = "Predict how lists, grouping, substitution, and startup affect a script."
+lab = "cov-and-or-lists"
+demos = ["cov-and-or-lists", "cov-group-scope", "cov-braced-names", "cov-nested-capture", "cov-inspect-env", "cov-startup-order"]
+
+[[chapter.scene]]
+title = "Trace an AND and OR command list"
+topics = ["conditions"]
+nodes = [["Left command", "Status 0"], ["AND action", "Runs and returns 1"], ["OR action", "Runs after the failure"]]
+token = "status"
+code = '''true && false || printf 'fallback\n''''
+voice = "Double ampersand runs the next command when the preceding status indicates success. Double pipe runs it when the preceding status indicates failure. With these operators mixed in a list, work from left to right. Here true succeeds, so false runs, and then its failure triggers the fallback. If a script needs the two branches of one test, express that distinction directly with if and else. A semicolon by itself separates commands without a status condition."
+
+[[chapter.scene]]
+title = "Compare a brace group with a subshell"
+topics = ["subshell"]
+nodes = [["State", "state=old"], ["Parentheses", "Change only child state"], ["Braces", "Change the calling shell"]]
+token = "state"
+code = '''(state=preview)
+{ state=ready; }'''
+voice = "Both group forms can receive one redirection for the whole group. Parentheses also create a subshell environment, so changing a variable or directory there leaves the caller's state intact. A brace group uses the current shell in this standalone example. Leave spaces around the braces and separate the final command from the closing brace. A group used as a pipeline stage can execute in a subshell under the normal pipeline rules."
+
+[[chapter.scene]]
+title = "Separate a variable name from a suffix"
+topics = ["expansion"]
+nodes = [["Variable", "job = May logs"], ["Expansion", "${job}_summary.tsv"], ["Argument", "May logs_summary.tsv"]]
+token = "suffix"
+code = '''printf '<%s>\n' "${job}_summary.tsv"'''
+voice = "When letters or an underscore follow a variable expansion, Bash can read them as part of the variable name. Braces mark precisely where the name ends. Put the braced expansion and its suffix inside double quotes so a job name with spaces stays in one argument. Think about two boundaries here. The braces finish the variable name, and the quotes finish the argument."
+
+[[chapter.scene]]
+title = "Nest command substitutions deliberately"
+topics = ["subshell"]
+nodes = [["Inner command", "Print part of a value"], ["Outer command", "Receive one quoted argument"], ["Assignment", "Capture the result"]]
+token = "capture"
+code = '''tag=$(printf 'run-%s' "$(printf '%s\n\n' api)")'''
+voice = "Older shell scripts often use backticks to capture a command's output. Dollar parentheses names the same operation and can be nested with visible paired delimiters. Read from the inner command out. It prints API followed by trailing newlines, which command substitution removes. The outer command receives one quoted argument and constructs the report tag. The final assignment stores the captured text."
+
+[[chapter.scene]]
+title = "Inspect the environment of a child"
+topics = ["environment"]
+nodes = [["Shell bindings", "region and note"], ["Export region", "Include it in child environment"], ["env", "Show what a child receives"]]
+token = "export"
+code = '''env | grep '^REPORT_REGION=''''
+voice = "The shell can hold both local shell variables and exported environment entries. Env runs as a child and can print what that child received. Bash can still inspect its own shell-only binding with declare. If a script sees an unexpected setting, print only the relevant keys along the path from the caller to the child. Prefix assignments and explicit environment entries are useful when an automated run needs a predictable configuration."
+
+[[chapter.scene]]
+title = "Choose the startup file for the shell mode"
+topics = ["startup"]
+nodes = [["Bash invocation", "Login, interactive, or script"], ["Startup rules", "Choose the appropriate file"], ["Exercise", "--rcfile selects a fixture"]]
+token = "startup"
+code = '''bash --noprofile --rcfile ./startup -ic 'printf "%s\n" "$mode"''''
+voice = "An interactive login Bash reads system profile settings and the first readable personal login profile in its search order. An ordinary interactive non-login Bash reads the user's Bash R C file. A login profile can choose to source that file too. When debugging, identify how the shell was started before editing its configuration. Our example asks a separate interactive child to read a fixture instead of the usual Bash R C file."
+
+[[chapter]]
+title = "Route, duplicate, and inspect streams"
+level = "Vault audit lessons"
+outcome = "Use separate process channels and know when a stream needs a second reader."
+lab = "cov-pipe-errors"
+demos = ["cov-pipe-errors", "cov-tee-append", "cov-fifo", "cov-stream-test"]
+
+[[chapter.scene]]
+title = "Route diagnostics into a pipeline"
+topics = ["pipelines"]
+nodes = [["Emitter", "stdout and stderr"], ["Pipe operator", "|& sends both"], ["Consumer", "Reads selected stream"]]
+token = "fd 2"
+code = '''emit |& sort
+emit 2>&1 >/dev/null | sort'''
+voice = "An ordinary pipe connects descriptor one to the reader. Bash also offers pipe ampersand, which sends both ordinary output and diagnostics after the command's redirections. To pipe only diagnostics in this example, copy the existing pipe endpoint onto descriptor two, then move descriptor one to the null device. Predict where each stream goes before merging it into data that another command will parse."
+
+[[chapter.scene]]
+title = "Duplicate output and append a copy"
+topics = ["streams"]
+nodes = [["Generated rows", "api then web"], ["tee", "Copy the same bytes"], ["Two paths", "File and stdout"]]
+token = "row"
+code = '''printf 'api\n' | tee events.txt
+printf 'web\n' | tee -a events.txt'''
+voice = "Tee reads standard input, writes a copy to a file, and writes the same bytes to standard output. By default it opens the destination for replacement. With dash a it appends. Here we hide the second terminal copy so that the last two lines we see are the saved file. In a script, check failures in the producer and in tee when the file is an important output."
+
+[[chapter.scene]]
+title = "Connect independent commands with a named pipe"
+topics = ["process-substitution"]
+nodes = [["Writer", "Open rows for output"], ["FIFO", "A pathname for the channel"], ["Reader", "Open rows for input"]]
+token = "FIFO"
+code = '''mkfifo rows
+printf 'api\n' > rows &'''
+voice = "An unnamed pipeline connects processes started in one command list. A named pipe gives independently started processes a pathname for the channel. An ordinary blocking open can wait for the other endpoint, so start the writer in the background before reading. A FIFO delivers a stream and still has a filesystem entry after the exchange. The reader and the worker status both matter when the next report depends on the data."
+
+[[chapter.scene]]
+title = "Check what is connected to standard input"
+topics = ["streams"]
+nodes = [["Descriptor zero", "Attached terminal or other input"], ["Check", "[[ -t 0 ]]"], ["Use", "Prompt or parse records"]]
+token = "stdin"
+code = '''[[ -t 0 ]] && printf 'interactive input\n''''
+voice = "A command can inspect the object connected to its standard input. In Bash, dash t with descriptor zero tests whether that descriptor refers to a terminal. A pipe, a file, and a FIFO can all deliver input without being a terminal. The source lesson explicitly checks for a pipe. Our example uses the terminal condition to decide whether to prompt and only reads an expected format on the stream path."
+
+[[chapter]]
+title = "Pass filenames and transform text"
+level = "Vault audit lessons"
+outcome = "Keep filename arguments intact and choose a filter that matches the data format."
+lab = "cov-find-exec"
+demos = ["cov-find-exec", "cov-xargs", "cov-cut", "cov-translate", "cov-sed", "cov-grep-modes"]
+
+[[chapter.scene]]
+title = "Pass matched paths directly to a command"
+topics = ["globbing"]
+nodes = [["find", "Match *.tsv recursively"], ["-exec", "Substitute each matched path"], ["Arguments", "Spaces travel with each name"]]
+token = "argument"
+code = '''find . -type f -name '*.tsv' -exec printf '<%s>\n' {} + | sort'''
+voice = "Quote the name pattern so find can evaluate it while walking the directory tree. The exec action hands matched paths to another program as separate arguments. Braces are find's placeholder for those paths. An escaped semicolon requests one invocation for each match. The plus form batches matches into argument lists. This test avoids reconstructing commands from filenames and shows the name with a space arriving as one value."
+
+[[chapter.scene]]
+title = "Turn an input stream into arguments"
+topics = ["quoting"]
+nodes = [["Producer", "One NUL-terminated name at a time"], ["xargs -0", "Read one complete name"], ["Consumer", "Receive separate arguments"]]
+token = "NUL"
+code = '''printf '%s\0' 'May log.tsv' '-audit.tsv' | xargs -0 printf '<%s>\n''''
+voice = "A utility that expects filenames as arguments may have a separate use for standard input. X args reads an input stream and builds arguments for that utility. For arbitrary pathnames, use a producer that separates paths with the null byte and tell x args to read that separator. Spaces and newlines inside names then stay part of their names. The source lesson shows the argument adapter, and this example adds a filename-safe boundary."
+
+[[chapter.scene]]
+title = "Select a delimited field with cut"
+topics = ["filters"]
+nodes = [["Row", "api • ok • ready"], ["cut -f 1", "Select the tab-separated field"], ["Result", "api"]]
+token = "field"
+code = '''cut -f 1 events.tsv'''
+voice = "First check what separates the fields. Cut with dash f selects one-based field numbers and uses a tab by default. Its delimiter option can choose another single delimiter such as a colon. This example extracts service names from a controlled tab-separated fixture. For escaped data formats, use a parser that knows those rules, because selecting a raw delimiter position can split the wrong field."
+
+[[chapter.scene]]
+title = "Translate characters with tr"
+topics = ["filters"]
+nodes = [["Input", "API"], ["tr", "Uppercase to lowercase"], ["Stream", "api"]]
+token = "text"
+code = '''printf 'API\n' | tr '[:upper:]' '[:lower:]''''
+voice = "T R transforms a stream character by character. Give it an uppercase class and a lowercase class to normalize a status label in the C locale. Its delete flag removes individual characters from a set. When the change needs to recognize a whole phrase, choose a stream editor or a field-aware utility. Keep the character classes quoted so the shell passes them as patterns for T R."
+
+[[chapter.scene]]
+title = "Substitute a pattern in a stream"
+topics = ["filters"]
+nodes = [["Input", "ok;ok"], ["sed s///g", "Replace each match"], ["Output", "pass;pass"]]
+token = "match"
+code = '''printf 'ok;ok\n' | sed 's/ok/pass/g''''
+voice = "Sed reads a line, applies an editing expression, and writes the result to standard output. In this substitution, the first part matches OK and the second supplies the replacement. Without the global flag, the substitution changes the first match on each line. Add the flag to change each match on that line. Keep the editing expression quoted and review the resulting stream before redirecting it into a report."
+
+[[chapter.scene]]
+title = "Choose literal or regular-expression search"
+topics = ["regex"]
+nodes = [["Input", "api.ok and apiXok"], ["grep -F", "Match a literal period"], ["grep -E", "Interpret the regex period"]]
+token = "pattern"
+code = '''grep -F 'api.ok' events.txt
+grep -E '^api.ok$' events.txt'''
+voice = "A quoted pattern reaches grep as one argument. The shell quotes are gone by the time grep interprets that value. Fixed string mode treats the period as a literal character. Extended regular expression mode lets a period match one character and uses the anchors to check positions. Pick the search mode to match your intent. That choice is separate from the shell quoting that protects the argument boundary."
+
+[[chapter]]
+title = "Run beyond the interactive session"
+level = "Vault audit lessons"
+outcome = "Detach short work, reason about scheduler inputs, and inspect a job’s execution environment."
+lab = "cov-nohup"
+demos = ["cov-nohup", "cov-cron", "cov-at-once"]
+
+[[chapter.scene]]
+title = "Detach a command and choose its log"
+topics = ["jobs"]
+nodes = [["nohup", "Start with hangup ignored"], ["&", "Run in the background"], ["Log", "Send output and diagnostics to a file"]]
+token = "worker"
+code = '''nohup bash -c 'printf "worker ready\n"' </dev/null >worker.log 2>&1 &'''
+voice = "A child can receive a hangup signal when a terminal session ends. Nohup starts a command with hangup ignored. The ampersand provides the separate choice of running in the background. Here the worker has no keyboard input and writes both its streams to a named log file. A long-lived service can have a service manager supervise it. This short lab focuses on the shell process and stream decisions."
+
+[[chapter.scene]]
+title = "Read a crontab and test its environment"
+topics = ["startup"]
+nodes = [["Schedule", "15 2 * * *"], ["Cron environment", "Set paths and interpreter"], ["Report", "Read fixed inputs"]]
+token = "schedule"
+code = '''15 2 * * * /bin/bash /work/report.bash -o /work/summary.tsv /work/events.tsv'''
+voice = "Read a user crontab from left to right. Minute, hour, day of month, month, and day of week come before the command text. Fifteen and two with stars in the remaining fields represents a daily time of two fifteen. In a system crontab, the job also specifies the account. Choose explicit file paths and an interpreter. Test the same invocation with a small environment, because scheduler jobs start outside your ordinary interactive session."
+
+[[chapter.scene]]
+title = "Plan a one-time shell job"
+topics = ["startup"]
+nodes = [["Job input", "One command and a time"], ["at queue", "Inspect the scheduled job"], ["Run", "Shell starts at the requested time"]]
+token = "once"
+code = '''at 16:25
+atq'''
+voice = "At queues a command for a single time. At queue lists pending jobs, and the dump option displays the stored command and its environment. Source an explicit configuration file or include the needed paths in a job so something implicit in your terminal does not decide its outcome. The browser guest rehearses the script content as an ordinary Bash invocation. On a host running the scheduler, examine the queue entry as a separate step."

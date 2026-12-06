@@ -86,7 +86,8 @@ def write(dest, filename, text):
 def page(title, contents, current=""):
     links = [
         ("Course", "./"), ("Recording", "recording.html"), ("Commands", "commands.html"),
-        ("Project", "project.html"), ("Previous edition", "../../previous-guide.html"),
+        ("Project", "project.html"), ("Vault audit", "coverage.html"),
+        ("Previous edition", "../../previous-guide.html"),
     ]
     nav = "".join(f'<a href="{url}"{" aria-current=page" if label == current else ""}>{label}</a>'
                   for label, url in links)
@@ -176,7 +177,7 @@ def observed(beat):
 <p>{link('../../terminal/lab.html?example=' + beat['example'], 'Run this example in Bash')}</p>"""
 
 
-def chapter_page(ch, all_chapters, refs):
+def chapter_page(ch, all_chapters, refs, followups):
     n = ch["number"]
     name = filename(n)
     nav = []
@@ -188,11 +189,14 @@ def chapter_page(ch, all_chapters, refs):
         label = beat["title"]
         if beat["kind"] == "concept" or beat["step"] == 0:
             outline.append(f'<li><a href="#{key}" data-seek="{begin}"><span>{time(begin)}</span>{e(label)}</a></li>')
+        onward = ""
+        if key in followups:
+            onward = '<p class="followup">Continue with ' + " · ".join(followups[key]) + "</p>"
         passages.append(f"""<section id="{key}" class="passage">
 <div class="passage-head"><h3>{e(label)}</h3>
 <a class="seek" href="#{key}" data-seek="{begin}" aria-label="Jump to {time(begin)}">{time(begin)}</a></div>
 <p>{e(beat['voice'])}</p><pre class="code"><code>{e(beat['code'].strip())}</code></pre>
-{observed(beat)}{evidence(beat, refs)}{figure_cards(beat)}</section>""")
+{observed(beat)}{evidence(beat, refs)}{figure_cards(beat)}{onward}</section>""")
     if n > 1:
         nav.append(link(filename(n - 1) + ".html", "← " + all_chapters[n - 2]["title"]))
     if n < len(all_chapters):
@@ -295,10 +299,10 @@ an unavailable input file, filenames with spaces and a leading dash, a rejected 
 <a href="chapter-16.html">Watch the capstone</a></div></section>""", "Project")
 
 
-def sources_page(edition, source):
+def sources_page(edition, source, additions):
     counts = source["counts"]
     chapter_map = {beat["id"]: ch["number"] for ch in edition["chapters"] for beat in ch["beats"]}
-    evidence = sorted(source["graphEvidence"] + source["reviewedEvidence"], key=lambda row: (row["course"].lower(), row["url"]))
+    evidence = sorted(source["graphEvidence"] + source["reviewedEvidence"] + additions, key=lambda row: (row["course"].lower(), row["url"]))
     items = []
     for row in evidence:
         beat = row.get("beat") or GRAPH_TO_BEAT[row["topic"]]
@@ -311,16 +315,16 @@ def sources_page(edition, source):
 for teaching passages by concept. {counts['transcriptsUnavailable']:,} listed lessons lacked transcripts.</p>
 <p>These citations were reviewed for the curriculum. Each connects a teaching scene to the original lesson and transcript.</p>
 <div class="source-links">{link('https://github.com/thisis-romar/linkedin-learning-vault/tree/' + VAULT, 'Pinned vault')}
-{link(source['graphRun'], 'Verified graph query run')}</div></section>
+{link(source['graphRun'], 'Verified graph query run')}{link('coverage.html', 'What the full-vault audit added')}</div></section>
 <ul class="citation-list">{''.join(items)}</ul>""")
 
 
-def validate_sources(edition, source):
+def validate_sources(edition, source, additions):
     if source["vaultCommit"] != VAULT or len(source["graphEvidence"]) != source["graphCourses"]:
         raise ValueError("Invalid pinned source catalog")
     beats = {beat["id"]: beat for ch in edition["chapters"] for beat in ch["beats"]}
     refs = defaultdict(list)
-    for row in source["graphEvidence"] + source["reviewedEvidence"]:
+    for row in source["graphEvidence"] + source["reviewedEvidence"] + additions:
         beat_id = row.get("beat") or GRAPH_TO_BEAT[row["topic"]]
         if row["topic"] not in beats[beat_id]["topics"]:
             raise ValueError(f"Source topic {row['topic']} does not match {beat_id}")
@@ -336,6 +340,94 @@ def validate_sources(edition, source):
             raise ValueError(f"Invalid pinned lesson timestamp: {row['url']}")
         refs[beat_id].append(row)
     return refs
+
+
+def coverage_references(coverage, edition, source, guest):
+    counts = coverage["scope"]
+    source_counts = source["counts"]
+    same_scope = (
+        coverage["vaultCommit"] == VAULT
+        and counts["availableTranscripts"] == source_counts["transcribed"]
+        and counts["courses"] == source_counts["courses"]
+        and counts["timestampedCaptionBlocks"] == source_counts["captionBlocks"]
+        and counts["unavailableTranscripts"] == source_counts["transcriptsUnavailable"]
+    )
+    if not same_scope:
+        raise ValueError("The coverage audit and source review differ on the pinned scope")
+    old_beats = {beat["id"] for ch in edition["chapters"] if ch["level"] != "Vault audit lessons"
+                 for beat in ch["beats"]}
+    new_scenes = {
+        beat["id"]: ch["beats"][i + 1]
+        for ch in edition["chapters"] if ch["level"] == "Vault audit lessons"
+        for i, beat in enumerate(ch["beats"]) if beat["kind"] == "concept"
+    }
+    actual = coverage["additions"]
+    if set(new_scenes) != {gap["beat"] for gap in actual} or len(actual) != len(new_scenes):
+        raise ValueError("Each new teaching scene needs one coverage finding")
+    if guest["audit_labs"] != len(actual) or not guest["interactive_editing"]:
+        raise ValueError("The audit's examples need browser Bash and Readline verification")
+    rows = []
+    for gap in actual:
+        demo = new_scenes[gap["beat"]]
+        if (demo.get("example") != gap["lab"] or not gap["sources"]
+                or not set(gap["related"]) <= old_beats or gap["lab"] not in guest["results"]):
+            raise ValueError(f"Missing evidence or demonstration for {gap['title']}")
+        rows.extend({**row, "topic": gap["topic"], "beat": gap["beat"]} for row in gap["sources"])
+    return rows
+
+
+def coverage_page(coverage, edition, count):
+    counts = coverage["scope"]
+    chapters = edition["chapters"]
+    beats = {beat["id"]: (ch["number"], beat) for ch in chapters for beat in ch["beats"]}
+    findings = defaultdict(list)
+    for gap in coverage["additions"]:
+        number, beat = beats[gap["beat"]]
+        hear = filename(number) + ".html#" + beat["id"]
+        examples = "../../terminal/lab.html?example=" + gap["lab"]
+        related = []
+        for key in gap["related"]:
+            n, prior = beats[key]
+            related.append(link(filename(n) + ".html#" + key, f"Ch. {n} · {prior['title']}"))
+        sources = "".join(
+            f'<li><strong>{e(row["course"])}</strong>'
+            f'<p>{e(row["teaches"])}</p><div class="source-links">'
+            + link(row["url"], row["lesson"] + " · " + row["timestamp"]) + link(row["source"], "Pinned caption")
+            + "</div></li>"
+            for row in gap["sources"]
+        )
+        findings[number].append(f"""<li class="passage" id="{e(gap['id'])}">
+<h3>{e(gap['title'])}</h3><p>{e(gap['addition'])}</p>
+<div class="actions">{link(hear, "Watch the new scene")}{link(examples, "Run the Bash example")}</div>
+<details class="sources"><summary>Related scenes in the first release</summary><ul>
+{"".join("<li>" + item + "</li>" for item in related)}</ul></details>
+<ul class="audit-sources">{sources}</ul></li>""")
+    groups = "".join(
+        f'<section class="audit-group"><h2>{e(chapters[n - 1]["title"])}</h2><ol class="audit-findings">'
+        + "".join(rows) + "</ol></section>"
+        for n, rows in findings.items()
+    )
+    reviewed = len(coverage["additions"])
+    return page("What the vault audit added", f"""<section class="chapter-intro">
+<h1>What the vault audit added</h1>
+<p>{reviewed} concepts gained a dedicated explanation and a browser-tested example across {len(findings)} new chapters.
+The {count} timestamp links below point to the matching passages in LinkedIn Learning.</p>
+<div class="actions">{link("chapter-17.html", "Start the audit lessons")}{link("coverage.json", "Download audit data")}</div></section>
+<section class="audit-scope">
+<h2>Audit scope</h2>
+<p>The review indexed {counts['timestampedCaptionBlocks']:,} timestamped caption blocks from
+{counts['availableTranscripts']:,} available lesson transcripts across {counts['courses']:,} pinned course notes.
+It searched by lesson title, shell syntax, and alternate spoken phrasing, then checked candidate passages against the
+first release’s narration, demonstrations, and project. Each displayed time is the start of the verified caption block.
+The vault lists {counts['unavailableTranscripts']:,} additional lessons without transcripts.</p>
+<div class="source-links">{link("https://github.com/thisis-romar/linkedin-learning-vault/tree/" + VAULT, "Pinned vault")}
+{link("https://github.com/thisis-romar/bash-field-guide/commit/" + coverage["baseline"], "Course baseline")}
+{link("https://www.gnu.org/software/bash/manual/bash.html", "Bash Reference Manual")}
+{link("https://www.gnu.org/software/findutils/manual/html_node/find_html/Unusual-Characters-in-File-Names.html", "GNU filename handling")}</div>
+<details class="sources"><summary>Evidence still pending</summary><p>Here-document delimiters and here-string syntax need a verified teaching passage.
+The browser examples and this review use the transcript captions as their vault evidence.</p>
+{link(coverage['graphCheck']['url'], "Graph Ask cross-check")}</details></section>
+{groups}""", "Vault audit")
 
 
 def plain_transcript(edition, refs):
@@ -365,8 +457,10 @@ def publish(public):
     dest = public / "learn/v2"
     edition = load(dest / "edition.json")
     source = load(HERE / "sources.json")
-    refs = validate_sources(edition, source)
+    coverage = load(HERE / "coverage.json")
     guest = load(public / "terminal/validation.json")
+    additions = coverage_references(coverage, edition, source, guest)
+    refs = validate_sources(edition, source, additions)
     for file in ("style.css", "player.js"):
         shutil.copyfile(HERE / file, dest / file)
     project = dest / "project"
@@ -377,9 +471,17 @@ def publish(public):
     write(dest, "recording.html", recording(edition, refs))
     write(dest, "commands.html", command_index(edition, guest))
     write(dest, "project.html", project_page())
-    write(dest, "sources.html", sources_page(edition, source))
+    write(dest, "sources.html", sources_page(edition, source, additions))
+    write(dest, "coverage.html", coverage_page(coverage, edition, len(additions)))
+    shutil.copyfile(HERE / "coverage.json", dest / "coverage.json")
+    by_beat = {beat["id"]: ch["number"] for ch in edition["chapters"] for beat in ch["beats"]}
+    followups = defaultdict(list)
+    for gap in coverage["additions"]:
+        url = filename(by_beat[gap["beat"]]) + ".html#" + gap["beat"]
+        for prior in gap["related"]:
+            followups[prior].append(link(url, gap["title"]))
     for ch in edition["chapters"]:
-        write(dest, filename(ch["number"]) + ".html", chapter_page(ch, edition["chapters"], refs))
+        write(dest, filename(ch["number"]) + ".html", chapter_page(ch, edition["chapters"], refs, followups))
 
     entry = public / "index.html"
     legacy = public / "previous-guide.html"

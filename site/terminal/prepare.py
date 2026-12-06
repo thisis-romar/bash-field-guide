@@ -7,7 +7,7 @@ import shutil
 import tarfile
 from pathlib import Path
 
-from guest import build, guide_data
+from guest import build, extension_exercises, guide_data
 from typing_game import publish_game
 
 HERE = Path(__file__).resolve().parent
@@ -46,11 +46,12 @@ def install(inputs, public):
             for source, target in names.items():
                 (dest / target).write_bytes(tar.extractfile(source).read())
     exercises = json.loads((HERE / "exercises.json").read_text())
+    extensions = extension_exercises()
     source = guide_data(public)
     build(
         [inputs / a["name"] for a in lock if a["name"].endswith(".apk")],
         public,
-        exercises,
+        exercises + extensions,
         dest / "root.cpio.gz",
     )
     for name in (
@@ -70,6 +71,10 @@ def install(inputs, public):
         }
         for d in exercises
     ]
+    choices.extend(
+        {"id": case["id"], "title": case["title"], "group": "Vault audit lessons"}
+        for case in extensions
+    )
     shell_only = []
     for code, label, field in (
         ("lab", "Chapter labs", "labs"),
