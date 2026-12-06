@@ -1,0 +1,854 @@
+[
+  {
+    "id": "resolution",
+    "before_cue": 19,
+    "title": "Find out what will run",
+    "covers": [
+      "type",
+      "command",
+      "builtin",
+      "help"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "type identifies the implementation of a name. With its type flag, it prints just the category.",
+        "code": "type -t printf",
+        "expected": "builtin\n"
+      },
+      {
+        "narration": "command performs a lookup even when a function has taken a familiar name. Here it finds the shell builtin.",
+        "code": "command -v printf",
+        "expected": "printf\n"
+      },
+      {
+        "narration": "builtin calls printf directly. The help builtin can also confirm that the installed shell documents it.",
+        "code": "help printf >/dev/null && builtin printf 'documented\\n'",
+        "expected": "documented\n"
+      }
+    ]
+  },
+  {
+    "id": "alias",
+    "before_cue": 23,
+    "title": "Give a command a short name",
+    "covers": [
+      "alias",
+      "unalias",
+      "echo"
+    ],
+    "setup": "shopt -s expand_aliases",
+    "steps": [
+      {
+        "narration": "An alias substitutes text when Bash reads a command. This alias makes the name hello stand for echo with an argument.",
+        "code": "alias hello='echo welcome'",
+        "expected": ""
+      },
+      {
+        "narration": "echo writes the greeting followed by a newline.",
+        "code": "hello",
+        "expected": "welcome\n"
+      },
+      {
+        "narration": "unalias removes the abbreviation. A later lookup can see that hello is gone.",
+        "code": "unalias hello\ntype hello >/dev/null 2>&1 || printf 'alias removed\\n'",
+        "expected": "alias removed\n"
+      }
+    ]
+  },
+  {
+    "id": "status",
+    "before_cue": 26,
+    "title": "Observe a status without visible output",
+    "covers": [
+      "true",
+      "false",
+      ":",
+      "!"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "true succeeds without printing. false returns one. The special parameter shown here reads the most recent status immediately.",
+        "code": "true; printf 'true: %s\\n' \"$?\"\nfalse; printf 'false: %s\\n' \"$?\"",
+        "expected": "true: 0\nfalse: 1\n"
+      },
+      {
+        "narration": "An exclamation mark inverts a pipeline's status. The colon builtin succeeds after expanding its arguments.",
+        "code": "! false; printf 'inverted: %s\\n' \"$?\"\n: \"unused\"; printf 'colon: %s\\n' \"$?\"",
+        "expected": "inverted: 0\ncolon: 0\n"
+      }
+    ]
+  },
+  {
+    "id": "directories",
+    "before_cue": 47,
+    "title": "Leave a trail back to your directory",
+    "covers": [
+      "cd",
+      "pwd",
+      "dirs",
+      "pushd",
+      "popd"
+    ],
+    "setup": "mkdir -p /work/nav/notes; cd /work/nav",
+    "steps": [
+      {
+        "narration": "cd changes this shell's directory. pwd prints its absolute path.",
+        "code": "cd notes; pwd",
+        "expected": "/work/nav/notes\n"
+      },
+      {
+        "narration": "pushd remembers the old location. dirs shows the current directory first, followed by the return address.",
+        "code": "pushd .. >/dev/null; dirs",
+        "expected": "/work/nav /work/nav/notes\n"
+      },
+      {
+        "narration": "popd removes the top entry and returns to the previous directory.",
+        "code": "popd >/dev/null; pwd",
+        "expected": "/work/nav/notes\n"
+      }
+    ]
+  },
+  {
+    "id": "file-mask",
+    "before_cue": 63,
+    "title": "Predict permissions on a new file",
+    "covers": [
+      "umask"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "umask specifies permissions to remove when a file is created. Here the group and everyone else lose all access.",
+        "code": "umask 077; : >private.txt\nstat -c '%a' private.txt",
+        "expected": "600\n"
+      },
+      {
+        "narration": "A different mask affects the next new file. The first file keeps its original permissions.",
+        "code": "umask 022; : >shared.txt\nstat -c '%a %n' private.txt shared.txt",
+        "expected": "600 private.txt\n644 shared.txt\n"
+      }
+    ]
+  },
+  {
+    "id": "argv",
+    "before_cue": 85,
+    "title": "See an empty argument and a literal star",
+    "covers": [
+      "set",
+      "printf"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "set followed by two dashes replaces the positional arguments. The empty quoted string occupies a slot.",
+        "code": "set -- 'May notes' '' '*'\nprintf 'argc=%s\\n' \"$#\"",
+        "expected": "argc=3\n"
+      },
+      {
+        "narration": "printf reuses its format for each argument. The brackets show the empty value and the literal star.",
+        "code": "printf '<%s>\\n' \"$@\"",
+        "expected": "<May notes>\n<>\n<*>\n"
+      }
+    ]
+  },
+  {
+    "id": "capture",
+    "before_cue": 93,
+    "title": "Compare two forms of command substitution",
+    "covers": [
+      "eval"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "Traditional command substitution captures output in a subshell. The assignment inside it leaves the parent's counter at zero.",
+        "code": "n=0; result=$(n=1; printf value)\nprintf '%s, n=%s\\n' \"$result\" \"$n\"",
+        "expected": "value, n=0\n"
+      },
+      {
+        "narration": "In Bash 5.3, the brace form captures output in the current shell. This time the counter changes.",
+        "code": "result=${ n=2; printf value; }\nprintf '%s, n=%s\\n' \"$result\" \"$n\"",
+        "expected": "value, n=2\n"
+      },
+      {
+        "narration": "eval parses its argument again as shell code. This fixed expression adds three. Keep changing data in arguments or arrays.",
+        "code": "eval 'n=$((n+3))'; printf '%s\\n' \"$n\"",
+        "expected": "5\n"
+      }
+    ]
+  },
+  {
+    "id": "redirect",
+    "before_cue": 113,
+    "title": "Reverse two redirections and watch stderr",
+    "covers": [
+      "{",
+      "}"
+    ],
+    "setup": "emit() { printf 'row\\n'; printf 'warning\\n' >&2; }",
+    "steps": [
+      {
+        "narration": "Braces group commands in the current shell. Opening the log first lets standard error copy the new destination.",
+        "code": "{ emit; } >both 2>&1; cat both",
+        "expected": "row\nwarning\n"
+      },
+      {
+        "narration": "Reverse the order and the warning stays on the original output. Only the data row lands in the file.",
+        "code": "{ emit; } 2>&1 >data; cat data",
+        "expected": "warning\nrow\n"
+      }
+    ]
+  },
+  {
+    "id": "pipe-status",
+    "before_cue": 121,
+    "title": "Find the failed pipeline stage",
+    "covers": [
+      "set"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "The final reader succeeds, although the producer failed. The saved array preserves both statuses.",
+        "code": "false | cat; stages=(\"${PIPESTATUS[@]}\")\nprintf '%s ' \"${stages[@]}\"; printf '\\n'",
+        "expected": "1 0 \n"
+      },
+      {
+        "narration": "With pipefail enabled, the same pipeline reports a failure to its caller.",
+        "code": "set -o pipefail; false | cat\nprintf 'pipeline=%s\\n' \"$?\"",
+        "expected": "pipeline=1\n"
+      }
+    ]
+  },
+  {
+    "id": "environment",
+    "before_cue": 140,
+    "title": "Compare exported values with local state",
+    "covers": [
+      "export",
+      "unset",
+      "readonly"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "export copies a variable into the environment of a new process. The child can read this value.",
+        "code": "export REGION=north; bash -c 'echo \"$REGION\"'",
+        "expected": "north\n"
+      },
+      {
+        "narration": "unset removes the parent's binding. A default expression makes its absence visible.",
+        "code": "unset REGION; printf '%s\\n' \"${REGION-unset}\"",
+        "expected": "unset\n"
+      },
+      {
+        "narration": "readonly prevents reassignment. A child subshell tests the failure while the parent keeps the original value.",
+        "code": "readonly label=stable\n( label=changed ) 2>/dev/null || echo \"still $label\"",
+        "expected": "still stable\n"
+      }
+    ]
+  },
+  {
+    "id": "source",
+    "before_cue": 147,
+    "title": "Execute a file in this shell",
+    "covers": [
+      ".",
+      "source",
+      "hash"
+    ],
+    "setup": "printf 'mode=quiet\\n' >settings.bash",
+    "steps": [
+      {
+        "narration": "A dot reads a file into the current shell. Its assignment survives when the file ends.",
+        "code": ". ./settings.bash; echo \"$mode\"",
+        "expected": "quiet\n"
+      },
+      {
+        "narration": "source is another spelling for the same operation.",
+        "code": "unset mode; source ./settings.bash; echo \"$mode\"",
+        "expected": "quiet\n"
+      },
+      {
+        "narration": "hash remembers where an external command was found. Asking the hash table for cat shows the cached pathname.",
+        "code": "hash -p /bin/cat cat; hash -t cat",
+        "expected": "/bin/cat\n"
+      }
+    ]
+  },
+  {
+    "id": "branching",
+    "before_cue": 160,
+    "title": "Select a branch using exit status",
+    "covers": [
+      "if",
+      "then",
+      "elif",
+      "else",
+      "fi",
+      "test",
+      "[",
+      "[[",
+      "]]"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "test and the single bracket command compare integers. A single bracket command needs its closing bracket as an argument.",
+        "code": "test 12 -gt 8 && echo larger\n[ 12 -eq 12 ] && echo equal",
+        "expected": "larger\nequal\n"
+      },
+      {
+        "narration": "Inside double brackets a pattern can match text. The if, then, elif, else, and fi keywords select just one branch.",
+        "code": "f='May.csv'\nif [[ $f == *.log ]]; then echo log\nelif [[ $f == *.csv ]]; then echo table\nelse echo other; fi",
+        "expected": "table\n"
+      }
+    ]
+  },
+  {
+    "id": "dispatch",
+    "before_cue": 168,
+    "title": "Match a case and update a number",
+    "covers": [
+      "case",
+      "in",
+      "esac",
+      "let"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "case checks the word against its patterns in order. The in and esac keywords enclose the branches.",
+        "code": "case May.log in *.csv) echo table;; *.log) echo log;; *) echo other;; esac",
+        "expected": "log\n"
+      },
+      {
+        "narration": "let evaluates integer arithmetic. The pre-increment produces one, so this arithmetic command succeeds.",
+        "code": "n=0; let '++n'; printf 'n=%s status=%s\\n' \"$n\" \"$?\"",
+        "expected": "n=1 status=0\n"
+      }
+    ]
+  },
+  {
+    "id": "selection",
+    "before_cue": 174,
+    "title": "Read a selection from a menu",
+    "covers": [
+      "select",
+      "break"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "select numbers a list of choices. The demonstration supplies choice two to its input stream.",
+        "code": "select color in red blue; do echo \"picked $color\"; break; done 2>/dev/null <<<2",
+        "expected": "picked blue\n"
+      },
+      {
+        "narration": "break leaves the loop after the first selection. Bash can now run the next command.",
+        "code": "printf 'selection complete\\n'",
+        "expected": "selection complete\n"
+      }
+    ]
+  },
+  {
+    "id": "loops",
+    "before_cue": 187,
+    "title": "Decide when a loop stops",
+    "covers": [
+      "for",
+      "do",
+      "done",
+      "while",
+      "until",
+      "continue",
+      "break"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "for visits the supplied words. continue skips the current item, and break stops before the next item.",
+        "code": "for n in 1 2 3 4; do\n  [[ $n == 2 ]] && continue; [[ $n == 4 ]] && break\n  printf '%s\\n' \"$n\"; done",
+        "expected": "1\n3\n"
+      },
+      {
+        "narration": "A while loop repeats while its test succeeds. An until loop repeats until its test succeeds.",
+        "code": "n=0; while ((n<2)); do ((++n)); done; echo \"while $n\"\nuntil ((n==0)); do ((--n)); done; echo \"until $n\"",
+        "expected": "while 2\nuntil 0\n"
+      }
+    ]
+  },
+  {
+    "id": "records",
+    "before_cue": 194,
+    "title": "Read literal lines into an array",
+    "covers": [
+      "read",
+      "mapfile",
+      "readarray"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "read with an empty field separator and the raw flag preserves leading spaces and backslashes.",
+        "code": "IFS= read -r line <<<'  May\\notes'; printf '<%s>\\n' \"$line\"",
+        "expected": "<  May\\notes>\n"
+      },
+      {
+        "narration": "mapfile collects lines into an array. Its alternative name is readarray. The dash t flag shown here removes each line ending.",
+        "code": "mapfile -t rows < <(printf 'May\\nJune\\n'); echo \"${#rows[@]} rows\"\nreadarray -t copy < <(printf '%s\\n' \"${rows[@]}\"); echo \"${copy[1]}\"",
+        "expected": "2 rows\nJune\n",
+        "spoken": "Map file collects lines into an array. Its alternative name is read array. The dash tee flag removes each line ending."
+      }
+    ]
+  },
+  {
+    "id": "named",
+    "before_cue": 215,
+    "title": "Follow a function call and its variables",
+    "covers": [
+      "function",
+      "local",
+      "return",
+      "caller",
+      "declare",
+      "typeset"
+    ],
+    "setup": "function frame() { caller 0 | awk '{print $2}'; }",
+    "steps": [
+      {
+        "narration": "The function keyword defines a command. local gives it a scoped binding, caller identifies its caller, and return passes a status back.",
+        "code": "function outer() { local mode=brief; frame; return 7; }\nouter; printf 'returned %s\\n' \"$?\"",
+        "expected": "outer\nreturned 7\n"
+      },
+      {
+        "narration": "declare and typeset both assign variable attributes. Here the integer attribute evaluates a sum before storing it.",
+        "code": "declare -i count=2+3; typeset -i other=3+4\nprintf '%s and %s\\n' \"$count\" \"$other\"",
+        "expected": "5 and 7\n"
+      }
+    ]
+  },
+  {
+    "id": "options",
+    "before_cue": 231,
+    "title": "Read an option and forward the rest",
+    "covers": [
+      "getopts",
+      "shift"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "getopts recognizes the option and puts its value in OPTARG. OPTIND points at the next argument to process.",
+        "code": "set -- -p May -- 'north west' ''; OPTIND=1\nwhile getopts 'p:' opt; do echo \"prefix=$OPTARG\"; done",
+        "expected": "prefix=May\n",
+        "spoken": "Get opts recognizes the option and puts its value in the option argument variable. The option index points at the next argument to process."
+      },
+      {
+        "narration": "shift removes the parsed arguments. Quoted forwarding preserves the space and the empty argument.",
+        "code": "shift \"$((OPTIND-1))\"; printf '<%s>\\n' \"$@\"",
+        "expected": "<north west>\n<>\n"
+      }
+    ]
+  },
+  {
+    "id": "count",
+    "before_cue": 244,
+    "title": "Sort equal records before counting",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "First filter the tab-separated fixture with awk. Only a result of ok sends its service name down the pipe.",
+        "code": "printf 'api\\tok\\nweb\\tfail\\napi\\tok\\n' >events\nawk -F '\\t' '$2==\"ok\" {print $1}' events",
+        "expected": "api\napi\n",
+        "spoken": "First filter the tab separated fixture with awk. Only a result of okay sends its service name down the pipe."
+      },
+      {
+        "narration": "Sort brings equal names together. Uniq counts adjacent names, and the final awk stage prints the service and its count.",
+        "code": "awk -F '\\t' '$2==\"ok\" {print $1}' events | sort | uniq -c | awk '{print $2, $1}'",
+        "expected": "api 2\n"
+      }
+    ]
+  },
+  {
+    "id": "matches",
+    "before_cue": 260,
+    "title": "Distinguish no match from a read error",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "A search with no match returns one. That status can describe a valid empty result.",
+        "code": "printf 'ok\\n' >events; grep -q fail events; echo \"no match: $?\"",
+        "expected": "no match: 1\n"
+      },
+      {
+        "narration": "Searching for a missing file produces a different status. The caller can now distinguish an empty report from an error.",
+        "code": "grep -q fail missing 2>/dev/null; echo \"read error: $?\"",
+        "expected": "read error: 2\n"
+      }
+    ]
+  },
+  {
+    "id": "limits",
+    "before_cue": 280,
+    "title": "Inspect a limit before changing it",
+    "covers": [
+      "ulimit"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "ulimit reports the process limits inherited by a shell. This test changes the limit on open files only inside a subshell.",
+        "code": "( ulimit -n 64; printf 'child limit: %s\\n' \"$(ulimit -n)\" )",
+        "expected": "child limit: 64\n"
+      },
+      {
+        "narration": "The parent keeps its original limit. A child cannot raise a limit beyond the hard limit it inherits.",
+        "code": "(( $(ulimit -n) > 64 )) && echo 'parent limit retained'",
+        "expected": "parent limit retained\n"
+      }
+    ]
+  },
+  {
+    "id": "clean",
+    "before_cue": 286,
+    "title": "Remove a temporary file on exit",
+    "covers": [
+      "trap",
+      "exit"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "trap registers cleanup for shell exit. The child returns seven after it writes a partial file.",
+        "code": "bash -c 'trap \"rm -f draft\" EXIT; echo partial >draft; exit 7'\necho \"child status: $?\"",
+        "expected": "child status: 7\n"
+      },
+      {
+        "narration": "The parent tests the filename after the child exits. The cleanup removed the incomplete draft.",
+        "code": "[[ ! -e draft ]] && echo 'draft removed'",
+        "expected": "draft removed\n"
+      }
+    ]
+  },
+  {
+    "id": "workers",
+    "before_cue": 300,
+    "title": "Collect two real worker statuses",
+    "covers": [
+      "wait",
+      "kill",
+      "jobs"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "The ampersand launches two workers. jobs lists the active job, and its process identifier lets the parent address this specific child.",
+        "code": "sleep 30 & pid=$!; jobs -p | grep -qx \"$pid\" && echo tracked",
+        "expected": "tracked\n"
+      },
+      {
+        "narration": "kill sends a termination signal to this worker. wait collects the outcome, including a separately launched worker that exits seven.",
+        "code": "kill -TERM \"$pid\"; wait \"$pid\" 2>/dev/null; echo \"terminated: $?\"\n( exit 7 ) & other=$!; wait \"$other\"; echo \"other: $?\"",
+        "expected": "terminated: 143\nother: 7\n"
+      }
+    ]
+  },
+  {
+    "id": "foreground",
+    "before_cue": 304,
+    "title": "Stop, resume and foreground a job",
+    "covers": [
+      "bg",
+      "fg"
+    ],
+    "setup": "set -m\ncat >worker <<'BASH'\nkill -STOP $$\nwhile read -r pid name state ppid group sid tty foreground rest <\"/proc/$$/stat\"; do\n  [[ $group == \"$foreground\" ]] && break\n  sleep .02\ndone\nexit 6\nBASH",
+    "steps": [
+      {
+        "narration": "This worker pauses itself. Once the shell observes the stopped state, bg continues the job in the background.",
+        "code": "bash worker & pid=$!\nwhile ! grep -q '^State:.*T' \"/proc/$pid/status\"; do :; done\nbg %+ >/dev/null; echo 'continued in background'",
+        "expected": "continued in background\n"
+      },
+      {
+        "narration": "fg brings that job to the foreground. Its exit status becomes the result of the foreground command.",
+        "code": "fg %+ >/dev/null; printf 'foreground status: %s\\n' \"$?\"",
+        "expected": "foreground status: 6\n"
+      }
+    ]
+  },
+  {
+    "id": "detach",
+    "before_cue": 308,
+    "title": "Separate a job from the job table",
+    "covers": [
+      "disown",
+      "suspend",
+      "logout"
+    ],
+    "setup": "set -m",
+    "steps": [
+      {
+        "narration": "disown removes the job from the shell's job table. Its saved process identifier still names the temporary worker.",
+        "code": "sleep 30 & pid=$!; disown; jobs -p\nkill \"$pid\"; echo 'removed from job table'",
+        "expected": "removed from job table\n"
+      },
+      {
+        "narration": "suspend normally stops the current shell until it receives a continue signal. An ordinary suspend is refused in a login shell.",
+        "code": "bash --noprofile -lc 'suspend' 2>/dev/null || echo 'login shell refused suspend'",
+        "expected": "login shell refused suspend\n"
+      },
+      {
+        "narration": "logout exits a login shell. Running it in a child lets us inspect the status back at the parent prompt.",
+        "code": "bash --noprofile -lc 'logout 4'; echo \"logout status: $?\"",
+        "expected": "logout status: 4\n"
+      }
+    ]
+  },
+  {
+    "id": "clock",
+    "before_cue": 316,
+    "title": "Measure elapsed time and shell CPU time",
+    "covers": [
+      "time",
+      "times"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "The time keyword measures a pipeline. We use a fixed format here so runs at different speeds display the same label.",
+        "code": "TIMEFORMAT='pipeline timed'; { time true; } 2>&1",
+        "expected": "pipeline timed\n"
+      },
+      {
+        "narration": "times prints CPU time for the shell and its children. Counting the two rows keeps the comparison independent of this computer's speed.",
+        "code": "times | wc -l | awk '{print $1 \" timing rows\"}'",
+        "expected": "2 timing rows\n"
+      }
+    ]
+  },
+  {
+    "id": "child",
+    "before_cue": 338,
+    "title": "Pass literal arguments across shells",
+    "covers": [
+      "exec"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "A fixed program receives the label child as parameter zero. May and the star travel together as one argument.",
+        "code": "bash -c 'printf \"%s received <%s>\\n\" \"$0\" \"$1\"' child 'May *'",
+        "expected": "child received <May *>\n"
+      },
+      {
+        "narration": "exec replaces the child process with the chosen program. The command after exec is never reached.",
+        "code": "bash -c 'exec /bin/echo replacement; echo after'",
+        "expected": "replacement\n"
+      }
+    ]
+  },
+  {
+    "id": "patterns",
+    "before_cue": 365,
+    "title": "Choose a matcher before writing a pattern",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "A shell pattern works on the text itself. The parameter expansion removes the directory and then the extension.",
+        "code": "p='incoming/May report.csv'; name=${p##*/}\n[[ $name == *.csv ]] && printf '%s\\n' \"${name%.csv}\"",
+        "expected": "May report\n"
+      },
+      {
+        "narration": "A regular expression captures part of the identifier. Arithmetic with base ten turns the captured digits into forty two.",
+        "code": "re='^run-([0-9]+)$'; [[ run-042 =~ $re ]]\nprintf 'run=%s\\n' \"$((10#${BASH_REMATCH[1]}))\"",
+        "expected": "run=42\n"
+      }
+    ]
+  },
+  {
+    "id": "references",
+    "before_cue": 372,
+    "title": "Update a caller's array through a name reference",
+    "covers": [
+      "declare",
+      "local"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "A local name reference points to the array named by the caller. Two calls append two complete values.",
+        "code": "append_item() { local -n target=$1; target+=(\"$2\"); }\nfiles=(); append_item files 'May notes'; append_item files '*.csv'",
+        "expected": ""
+      },
+      {
+        "narration": "Printing each element reveals both boundaries. The asterisk stayed literal.",
+        "code": "printf '<%s>\\n' \"${files[@]}\"",
+        "expected": "<May notes>\n<*.csv>\n"
+      }
+    ]
+  },
+  {
+    "id": "descriptors",
+    "before_cue": 386,
+    "title": "Reserve a descriptor for a second input",
+    "covers": [
+      "exec",
+      "read"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "exec opens descriptor three in the current shell. The first read draws from that file while the next read uses standard input.",
+        "code": "printf 'task-A\\n' >list; exec 3<list\nIFS= read -r item <&3; IFS= read -r answer <<<yes\nprintf '%s=%s\\n' \"$item\" \"$answer\"",
+        "expected": "task-A=yes\n"
+      },
+      {
+        "narration": "Closing descriptor three releases the file. A separate process substitution can still provide a fresh input stream.",
+        "code": "exec 3<&-; IFS= read -r result < <(printf 'fresh\\n')\necho \"$result\"",
+        "expected": "fresh\n"
+      }
+    ]
+  },
+  {
+    "id": "coprocess",
+    "before_cue": 393,
+    "title": "Exchange one record with a coprocess",
+    "covers": [
+      "coproc"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "coproc starts a child with two channels. The parent saves the child identifier and duplicates the response descriptor before sending a request.",
+        "code": "coproc UPPER { IFS= read -r word; printf '%s\\n' \"${word^^}\"; }\npid=$UPPER_PID; exec 3<&\"${UPPER[0]}\"",
+        "expected": "",
+        "spoken": "Coprocess starts a child with two channels. The parent saves the child identifier and duplicates the response descriptor before sending a request."
+      },
+      {
+        "narration": "The parent sends one line and reads one reply. Waiting for the saved child confirms that the exchange finished.",
+        "code": "printf 'north west\\n' >&\"${UPPER[1]}\"; IFS= read -r reply <&3\nexec 3<&-; wait \"$pid\"; echo \"$reply\"",
+        "expected": "NORTH WEST\n"
+      }
+    ]
+  },
+  {
+    "id": "rolling",
+    "before_cue": 399,
+    "title": "Wait for the next worker to finish",
+    "covers": [
+      "wait"
+    ],
+    "setup": "mkfifo gate",
+    "steps": [
+      {
+        "narration": "On this Bash version, wait can report the next completed child and assign its identifier to a variable.",
+        "code": "( sleep .15; exit 3 ) & first=$!\n( read -r _ <gate; exit 0 ) & second=$!\nwait -n -p who; status=$?\n[[ $who == \"$first\" ]] && echo \"first finished: $status\"",
+        "expected": "first finished: 3\n"
+      },
+      {
+        "narration": "Waiting on the remaining identifier accounts for the second worker independently.",
+        "code": "printf 'done\\n' >gate; wait \"$second\"; printf 'second finished: %s\\n' \"$?\"",
+        "expected": "second finished: 0\n"
+      }
+    ]
+  },
+  {
+    "id": "shell-options",
+    "before_cue": 413,
+    "title": "Inspect and contain shell options",
+    "covers": [
+      "shopt",
+      "enable"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "shopt changes optional shell behavior. Inside this subshell, nullglob turns an unmatched filename pattern into an empty array.",
+        "code": "( shopt -s nullglob; x=(*.absent); echo \"matches: ${#x[@]}\" )",
+        "expected": "matches: 0\n",
+        "spoken": "Shell opt changes optional shell behavior. Inside this subshell, null glob turns an unmatched filename pattern into an empty array."
+      },
+      {
+        "narration": "enable controls which builtins participate in lookup. Disabling the echo builtin in a child lets an external echo take its place.",
+        "code": "( enable -n echo; type -t echo )",
+        "expected": "file\n"
+      }
+    ]
+  },
+  {
+    "id": "editing",
+    "before_cue": 420,
+    "title": "Inspect Readline, history and completion",
+    "covers": [
+      "bind",
+      "history",
+      "fc"
+    ],
+    "setup": "set -o emacs",
+    "steps": [
+      {
+        "narration": "bind lists functions available to the interactive line editor. Here we check that Readline offers a completion operation.",
+        "code": "bind -l | grep -x complete",
+        "expected": "complete\n"
+      },
+      {
+        "narration": "history can add a command without executing it. The list mode of fc retrieves the saved line.",
+        "code": "history -c; history -s 'echo remembered'\nfc -ln 1 1 | sed 's/^[[:space:]]*//'",
+        "expected": "echo remembered\n",
+        "spoken": "History can add a command without executing it. The list mode of F C retrieves the saved line."
+      }
+    ]
+  },
+  {
+    "id": "completion",
+    "before_cue": 425,
+    "title": "Build a vocabulary for tab completion",
+    "covers": [
+      "compgen",
+      "complete",
+      "compopt"
+    ],
+    "setup": "",
+    "steps": [
+      {
+        "narration": "compgen generates candidates matching a prefix. Only check begins with these two letters.",
+        "code": "compgen -W 'build check publish' -- ch",
+        "expected": "check\n",
+        "spoken": "Comp gen generates candidates matching a prefix. Only check begins with these two letters."
+      },
+      {
+        "narration": "complete installs that vocabulary for a command. compopt changes its options so completion can leave the cursor at the end of the word.",
+        "code": "complete -W 'build check publish' report; compopt -o nospace report\ncomplete -p report | grep -q nospace && echo 'nospace enabled'",
+        "expected": "nospace enabled\n",
+        "spoken": "Complete installs that vocabulary for a command. Comp opt changes its options so completion can leave the cursor at the end of the word."
+      }
+    ]
+  },
+  {
+    "id": "publication",
+    "before_cue": 446,
+    "title": "Publish only a complete report",
+    "covers": [
+      "if",
+      "exit"
+    ],
+    "setup": "printf 'ok\\nfail\\nok' >events; cp /lab/report.bash ./report.bash",
+    "steps": [
+      {
+        "narration": "Run the reporting script with three known input rows. It writes the counts into a temporary file and renames the file after validation.",
+        "code": "bash report.bash events report; cat report",
+        "expected": "ok=2\nfail=1\n"
+      },
+      {
+        "narration": "Add an invalid row and run the same script again. Its nonzero status reaches the caller, and the published report keeps both old counts.",
+        "code": "printf '\\nother\\n' >>events\nbash report.bash events report 2>error; echo \"status=$?\"; cat report",
+        "expected": "status=2\nok=2\nfail=1\n"
+      }
+    ]
+  }
+]

@@ -1,0 +1,688 @@
+{
+  "rate": 22050,
+  "model_sha256": "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a",
+  "profile_sha256": "4a23fc02bf4f30c814f587a774379670d2e408536488ea3daa737d316ea19ea4",
+  "script_sha256": "2a622f5248b6ff4f426a66d072dbd27f838741e7e041966162775ac1fc9dfc27",
+  "chapters": {
+    "1": {
+      "file": "01.flac",
+      "sha256": "e63644a4355614826a18c462b34c5de750af969be03e78d9b07859e07f5e27f9",
+      "samples": 1317960,
+      "demos": [
+        {
+          "id": "resolution",
+          "begin": 0,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 151483
+            },
+            {
+              "start": 157326,
+              "samples": 162235
+            },
+            {
+              "start": 324191,
+              "samples": 169659
+            }
+          ],
+          "samples": 495283
+        },
+        {
+          "id": "alias",
+          "begin": 495283,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 198075
+            },
+            {
+              "start": 203918,
+              "samples": 68608
+            },
+            {
+              "start": 277156,
+              "samples": 148411
+            }
+          ],
+          "samples": 427000
+        },
+        {
+          "id": "status",
+          "begin": 922283,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 208246
+            },
+            {
+              "start": 214089,
+              "samples": 180155
+            }
+          ],
+          "samples": 395677
+        }
+      ]
+    },
+    "2": {
+      "file": "02.flac",
+      "sha256": "04179d6d3146665600caf1283725c0744e73fc12f1a386ca3df7f0b2d6b28ddd",
+      "samples": 798170,
+      "demos": [
+        {
+          "id": "directories",
+          "begin": 0,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 136379
+            },
+            {
+              "start": 142222,
+              "samples": 177595
+            },
+            {
+              "start": 324447,
+              "samples": 104960
+            }
+          ],
+          "samples": 430840
+        },
+        {
+          "id": "file-mask",
+          "begin": 430840,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 208059
+            },
+            {
+              "start": 213902,
+              "samples": 151995
+            }
+          ],
+          "samples": 367330
+        }
+      ]
+    },
+    "3": {
+      "file": "03.flac",
+      "sha256": "84c2dd125b831684eb0ac435150b36e5e4f824f2b0edb42b6de25f8d40d1c160",
+      "samples": 985936,
+      "demos": [
+        {
+          "id": "argv",
+          "begin": 0,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 180411
+            },
+            {
+              "start": 186254,
+              "samples": 170427
+            }
+          ],
+          "samples": 358114
+        },
+        {
+          "id": "capture",
+          "begin": 358114,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 196539
+            },
+            {
+              "start": 202382,
+              "samples": 196539
+            },
+            {
+              "start": 403551,
+              "samples": 222838
+            }
+          ],
+          "samples": 627822
+        }
+      ]
+    },
+    "4": {
+      "file": "04.flac",
+      "sha256": "1d0aacd0a6bbbb4afa3796b056c802b48884e84d3cfc91810d2f52df33f2d7a5",
+      "samples": 652809,
+      "demos": [
+        {
+          "id": "redirect",
+          "begin": 0,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 186043
+            },
+            {
+              "start": 191886,
+              "samples": 167099
+            }
+          ],
+          "samples": 360418
+        },
+        {
+          "id": "pipe-status",
+          "begin": 360418,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 167355
+            },
+            {
+              "start": 173198,
+              "samples": 117760
+            }
+          ],
+          "samples": 292391
+        }
+      ]
+    },
+    "5": {
+      "file": "05.flac",
+      "sha256": "32aef77cf06a5e254b5f2667d3862d9d289b9d48b3586f348d4bc8d4cbe79fc8",
+      "samples": 938411,
+      "demos": [
+        {
+          "id": "environment",
+          "begin": 0,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 177083
+            },
+            {
+              "start": 182926,
+              "samples": 138939
+            },
+            {
+              "start": 326495,
+              "samples": 198843
+            }
+          ],
+          "samples": 526771
+        },
+        {
+          "id": "source",
+          "begin": 526771,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 145083
+            },
+            {
+              "start": 150926,
+              "samples": 70400
+            },
+            {
+              "start": 225956,
+              "samples": 184251
+            }
+          ],
+          "samples": 411640
+        }
+      ]
+    },
+    "6": {
+      "file": "06.flac",
+      "sha256": "706adc704797cae8e84e4c842864876fa204a1bd172f9a1aa0e3a6048f959737",
+      "samples": 1098662,
+      "demos": [
+        {
+          "id": "branching",
+          "begin": 0,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 208059
+            },
+            {
+              "start": 213902,
+              "samples": 217019
+            }
+          ],
+          "samples": 432354
+        },
+        {
+          "id": "dispatch",
+          "begin": 432354,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 160699
+            },
+            {
+              "start": 166542,
+              "samples": 196283
+            }
+          ],
+          "samples": 364258
+        },
+        {
+          "id": "selection",
+          "begin": 796612,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 154299
+            },
+            {
+              "start": 160142,
+              "samples": 140475
+            }
+          ],
+          "samples": 302050
+        }
+      ]
+    },
+    "7": {
+      "file": "07.flac",
+      "sha256": "75de182f486c925d9768b03ccff89113dc944dc14842f04c896cc29766d8d529",
+      "samples": 715716,
+      "demos": [
+        {
+          "id": "loops",
+          "begin": 0,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 167867
+            },
+            {
+              "start": 173710,
+              "samples": 159931
+            }
+          ],
+          "samples": 335074
+        },
+        {
+          "id": "records",
+          "begin": 335074,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 154368
+            },
+            {
+              "start": 160211,
+              "samples": 218998
+            }
+          ],
+          "samples": 380642
+        }
+      ]
+    },
+    "8": {
+      "file": "08.flac",
+      "sha256": "584b3a90995ec0fcf0d0e05aba0378ae72038f311c8f8f9c770e18b053b17e4d",
+      "samples": 884676,
+      "demos": [
+        {
+          "id": "named",
+          "begin": 0,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 224955
+            },
+            {
+              "start": 230798,
+              "samples": 231099
+            }
+          ],
+          "samples": 463330
+        },
+        {
+          "id": "options",
+          "begin": 463330,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 242619
+            },
+            {
+              "start": 248462,
+              "samples": 171451
+            }
+          ],
+          "samples": 421346
+        }
+      ]
+    },
+    "9": {
+      "file": "09.flac",
+      "sha256": "39462ca78b66c6804c1b3064a5b474c6ab2ea400efcd2c1204a39b20731ace7d",
+      "samples": 736964,
+      "demos": [
+        {
+          "id": "count",
+          "begin": 0,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 187067
+            },
+            {
+              "start": 192910,
+              "samples": 210363
+            }
+          ],
+          "samples": 404706
+        },
+        {
+          "id": "matches",
+          "begin": 404706,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 142779
+            },
+            {
+              "start": 148622,
+              "samples": 182203
+            }
+          ],
+          "samples": 332258
+        }
+      ]
+    },
+    "10": {
+      "file": "10.flac",
+      "sha256": "5fcf43d5bd022d80a406da39d47a39f827de68b904d2ab08b3d81ffe0f8f4f70",
+      "samples": 696516,
+      "demos": [
+        {
+          "id": "limits",
+          "begin": 0,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 199867
+            },
+            {
+              "start": 205710,
+              "samples": 163515
+            }
+          ],
+          "samples": 370658
+        },
+        {
+          "id": "clean",
+          "begin": 370658,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 160699
+            },
+            {
+              "start": 166542,
+              "samples": 157883
+            }
+          ],
+          "samples": 325858
+        }
+      ]
+    },
+    "11": {
+      "file": "11.flac",
+      "sha256": "6e73e4ca4f2f895f00adcb08b0fa3e07ed863320d9e8052b30976842e513616b",
+      "samples": 1833817,
+      "demos": [
+        {
+          "id": "workers",
+          "begin": 0,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 261051
+            },
+            {
+              "start": 266894,
+              "samples": 201659
+            }
+          ],
+          "samples": 469986
+        },
+        {
+          "id": "foreground",
+          "begin": 469986,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 188603
+            },
+            {
+              "start": 194446,
+              "samples": 178107
+            }
+          ],
+          "samples": 373986
+        },
+        {
+          "id": "detach",
+          "begin": 843972,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 184763
+            },
+            {
+              "start": 190606,
+              "samples": 212155
+            },
+            {
+              "start": 407391,
+              "samples": 174779
+            }
+          ],
+          "samples": 583603
+        },
+        {
+          "id": "clock",
+          "begin": 1427575,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 191163
+            },
+            {
+              "start": 197006,
+              "samples": 207803
+            }
+          ],
+          "samples": 406242
+        }
+      ]
+    },
+    "12": {
+      "file": "12.flac",
+      "sha256": "aa3af58468104a6ae9bff7838f2b5badd24b06f45724ea9c7251f4500bdf0c50",
+      "samples": 348898,
+      "demos": [
+        {
+          "id": "child",
+          "begin": 0,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 177083
+            },
+            {
+              "start": 182926,
+              "samples": 164539
+            }
+          ],
+          "samples": 348898
+        }
+      ]
+    },
+    "13": {
+      "file": "13.flac",
+      "sha256": "bebe621834b7f4855ee38f6cd44f84fceeaeb5f5918d875828e4e9ed1d79b437",
+      "samples": 698308,
+      "demos": [
+        {
+          "id": "patterns",
+          "begin": 0,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 169915
+            },
+            {
+              "start": 175758,
+              "samples": 192699
+            }
+          ],
+          "samples": 369890
+        },
+        {
+          "id": "references",
+          "begin": 369890,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 182971
+            },
+            {
+              "start": 188814,
+              "samples": 138171
+            }
+          ],
+          "samples": 328418
+        }
+      ]
+    },
+    "14": {
+      "file": "14.flac",
+      "sha256": "6c1b8fb883e9575530183dfbedf0b5b03c982fc40d58aac46f424e81daf2589c",
+      "samples": 1132336,
+      "demos": [
+        {
+          "id": "descriptors",
+          "begin": 0,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 218043
+            },
+            {
+              "start": 223886,
+              "samples": 187067
+            }
+          ],
+          "samples": 412386
+        },
+        {
+          "id": "coprocess",
+          "begin": 412386,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 247483
+            },
+            {
+              "start": 253326,
+              "samples": 179643
+            }
+          ],
+          "samples": 434402
+        },
+        {
+          "id": "rolling",
+          "begin": 846788,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 162560
+            },
+            {
+              "start": 168403,
+              "samples": 115712
+            }
+          ],
+          "samples": 285548
+        }
+      ]
+    },
+    "15": {
+      "file": "15.flac",
+      "sha256": "63e3eb042e049f90e908f04035eb89493b5f518b087d650cc0888fd5ef94121e",
+      "samples": 1226150,
+      "demos": [
+        {
+          "id": "shell-options",
+          "begin": 0,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 235195
+            },
+            {
+              "start": 241038,
+              "samples": 215227
+            }
+          ],
+          "samples": 457698
+        },
+        {
+          "id": "editing",
+          "begin": 457698,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 201915
+            },
+            {
+              "start": 207758,
+              "samples": 165563
+            }
+          ],
+          "samples": 374754
+        },
+        {
+          "id": "completion",
+          "begin": 832452,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 149691
+            },
+            {
+              "start": 155534,
+              "samples": 236731
+            }
+          ],
+          "samples": 393698
+        }
+      ]
+    },
+    "16": {
+      "file": "16.flac",
+      "sha256": "c37914dd427524d483cf77aebb235e6db4b687e3a77d5e63cee0769f112cdb97",
+      "samples": 446178,
+      "demos": [
+        {
+          "id": "publication",
+          "begin": 0,
+          "steps": [
+            {
+              "start": 1213,
+              "samples": 210875
+            },
+            {
+              "start": 216718,
+              "samples": 228027
+            }
+          ],
+          "samples": 446178
+        }
+      ]
+    }
+  }
+}

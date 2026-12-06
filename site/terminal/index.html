@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Browser Bash lab · Bash field guide</title>
+    <link rel="stylesheet" href="../reader.css" />
+    <link rel="stylesheet" href="xterm.css" />
+    <link rel="stylesheet" href="terminal.css" />
+    <script defer src="libv86.js"></script>
+    <script defer src="xterm.js"></script>
+    <script defer src="terminal.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../"><span>$</span> Bash field guide</a>
+        <nav>
+          <a href="../videos.html">Chapter videos</a
+          ><a href="../command-index.html">Command index</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>Browser Bash lab</h1>
+      <p>
+        Run GNU Bash 5.3.3 in a Linux guest on this device. Start the terminal
+        to use the exercises from the videos or type your own commands. Its
+        files last for this session.
+      </p>
+      <div class="lab-actions">
+        <button id="start">Start Bash</button
+        ><label for="examples">Example</label
+        ><select id="examples"></select>
+        <button id="run" disabled>Run example</button>
+      </div>
+      <p id="status" role="status">Ready to start.</p>
+      <div id="terminal" aria-label="Interactive GNU Bash terminal"></div>
+      <p class="links">
+        <a href="validation.json">Browser validation results</a>
+        <a href="NOTICE.txt">Runtime sources</a>
+      </p>
+    </main>
+  </body>
+</html>

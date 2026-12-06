@@ -1,10 +1,10 @@
 # How the Bash chapter videos are drawn
 
-The sixteen taught chapters use 95 authored scenes. Each scene has three states tied to specific sentences in the released SpeechKit captions. The other six chapters animate the guide's spoken source index. They follow all 115 courses through 308 lessons and 439 cited caption times. A timestamp with a multiplier accounts for multiple mentions in one block.
+The sixteen taught chapters use 95 authored diagrams and 36 terminal demonstrations with 79 additional narrated steps. Each scene has three states tied to specific sentences in the released SpeechKit captions. The diagrams follow the original timing and each verified terminal replay adds its own spoken time. The other six chapters animate the guide's spoken source index. They follow all 115 courses through 308 lessons and 439 cited caption times. A timestamp with a multiplier accounts for multiple mentions in one block.
 
 ## Tooling choice
 
-For this edition, use Python to define the drawings, libass to animate them, and FFmpeg to export H.264 MP4 with the original SpeechKit AAC. The input already has the voice, 1,323 timed captions and a separate audio file for each chapter. Using that clock keeps the diagram, captions, figure citation and audio aligned after seeking. The renderer runs on a standard Linux Actions runner. The resulting videos play through the browser's native controls. [FFmpeg ASS filter](https://ffmpeg.org/ffmpeg-filters.html#ass) · [libass](https://github.com/libass/libass) · [FFmpeg stream copying](https://ffmpeg.org/ffmpeg.html#Stream-copy)
+Python defines the drawings, libass animates them and FFmpeg exports H.264 video with AAC sound. The renderer inserts the 79 new SpeechKit explanations at sentence boundaries in the sixteen teaching tracks and uses the original audio in the six source-index chapters. The same sample offsets place each diagram, terminal, figure and caption on the revised timeline. The renderer runs on a standard Linux Actions runner. The videos play through the browser's native controls. [FFmpeg ASS filter](https://ffmpeg.org/ffmpeg-filters.html#ass) · [libass](https://github.com/libass/libass)
 
 | Tool | What it draws or records | Fit for this guide |
 | --- | --- | --- |
@@ -23,15 +23,8 @@ The comparison is based on the projects' documentation. The published films exer
 - In chapter 9, sorting brings identical service names together so the subsequent counts make sense.
 - In chapter 14, separate worker lanes show a freed slot picking up another task. In chapter 16, each input row updates the appropriate report counter before publication.
 - In the six index chapters the clock shown inside a drawing belongs to the source lesson. When one spoken sentence lists several timestamps, all of its markers are highlighted together. The player exposes each exact lesson URL below the picture.
-- The 47 reviewed course figures appear alongside the corresponding video passages on Pages. Their original lesson clocks are separate from the SpeechKit playback clock.
+- The 47 reviewed course figures are drawn into the exported movies and linked beside the corresponding video passages on Pages. Their original lesson clocks are separate from the SpeechKit playback clock.
 
 ## Rebuilding
 
-Extract the published study kit into a directory called `public`. On Ubuntu install FFmpeg with libass and libx264, Python 3, Pillow, and the DejaVu core fonts. An alternative FFmpeg executable or DejaVu font directory can be selected through `FFMPEG` and `MOTION_FONTS`.
-
-```sh
-python3 site/motion/render.py public public/videos --jobs 2
-python3 site/build.py public
-```
-
-For a single chapter, append `--chapters 4` to the render command. For an inspectable drawing timeline, use `--boards-only` with a scratch destination. Timings in `lessons.txt` are global SpeechKit cue numbers. The player and the rendered file both use chapter-relative milliseconds. The videos contain selectable English subtitles and the site also supplies a WebVTT track for browser playback.
+The Pages workflow prepares the pinned emulator and new SpeechKit narration, records the demonstrations in Chromium and renders the films. Its final media check verifies each source picture, caption track and audio splice. [Rebuild commands and runtime requirements](../terminal/README.md)

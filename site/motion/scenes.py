@@ -557,4 +557,6 @@ def draw(ch, path):
     for f in ch["figures"]:
         title = f"Figure   /   {f['title']}   ·   source {clock(f['time'] * 1000)}"
         d.text(f["start"], f["end"], 65, 661, title, 22, "sans", MUTED, 1147)
+    from terminal_media import replay
+    replay(d,ch)
     d.save(path)

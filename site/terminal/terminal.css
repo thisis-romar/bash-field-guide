@@ -1,0 +1,35 @@
+.lab-actions {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lab-actions select,
+.lab-actions button {
+  font: inherit;
+  max-width: 100%;
+  padding: 0.4rem 0.7rem;
+}
+.lab-actions button {
+  border: 1px solid #07584f;
+  border-radius: 0.25rem;
+  background: #07584f;
+  color: white;
+}
+.lab-actions button:disabled {
+  opacity: 0.53;
+}
+#terminal {
+  background: #102b26;
+  border-radius: 0.25rem;
+  padding: 0.65rem;
+  width: 100%;
+  min-height: 12rem;
+  overflow: auto;
+}
+#terminal .xterm {
+  width: max-content;
+}
+#status {
+  margin: 0.65rem 0;
+}

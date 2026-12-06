@@ -33,14 +33,41 @@ jobs:
           gh release download "$KIT_TAG" --repo "$GITHUB_REPOSITORY" --pattern bash-study-kit.zip
           printf '%s  %s\n' "$KIT_SHA256" bash-study-kit.zip | sha256sum --check
           unzip -q bash-study-kit.zip -d "$GITHUB_WORKSPACE/public"
-      - name: Render the 22 chapter videos with the released SpeechKit audio
+      - name: Fetch the pinned browser and narration inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TERMINAL_TAG: bash-terminal-assets-v1
+          TERMINAL_SHA256: fa4e137b2ac30720c9f5164e1406593f5fb297ddad4ed5a276d25030e1c17357
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir -p terminal-download terminal-assets
+          gh release download "$TERMINAL_TAG" --repo "$GITHUB_REPOSITORY" --pattern 'terminal-assets.part-*' --dir terminal-download
+          cat terminal-download/terminal-assets.part-* > terminal-assets.zip
+          printf '%s  %s\n' "$TERMINAL_SHA256" terminal-assets.zip | sha256sum --check
+          unzip -q terminal-assets.zip -d terminal-assets
+      - name: Boot GNU Bash in Chromium and record the examples
+        run: |
+          python3 site/terminal/prepare.py "$RUNNER_TEMP/terminal-assets/inputs" public
+          python3 -m venv "$RUNNER_TEMP/guest-check"
+          "$RUNNER_TEMP/guest-check/bin/pip" install --disable-pip-version-check playwright==1.64.1
+          if command -v google-chrome >/dev/null; then
+            export CHROME_BIN="$(command -v google-chrome)"
+          else
+            "$RUNNER_TEMP/guest-check/bin/playwright" install --with-deps chromium
+          fi
+          "$RUNNER_TEMP/guest-check/bin/python" site/terminal/verify.py public
+      - name: Render diagrams, recorded terminals, figures and narration
+        env:
+          BASH_NARRATION: ${{ runner.temp }}/terminal-assets/narration
         run: |
           if ! command -v ffmpeg >/dev/null || ! /usr/bin/python3 -c 'from PIL import ImageFont' || ! test -f /usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf; then
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends ffmpeg python3-pil fonts-dejavu-core
           fi
           /usr/bin/python3 site/motion/render.py public public/videos --jobs 2
-      - name: Build the chapter players and transcript
+      - name: Check the exported audio edits, captions and source images
+        run: /usr/bin/python3 site/motion/verify_media.py public --jobs 2
+      - name: Build the chapter players and transcripts
         run: python3 site/build.py public
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

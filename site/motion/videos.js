@@ -1,9 +1,10 @@
 (() => {
   const film = document.getElementById('film');
-  const {figures, lessons} = JSON.parse(document.getElementById('film-data').textContent);
+  const {figures, lessons, demos} = JSON.parse(document.getElementById('film-data').textContent);
   const figureBox = document.getElementById('figure-now');
   const sourceBox = document.getElementById('source-now');
-  let figure, lesson;
+  const demoBox = document.getElementById('demo-now');
+  let figure, lesson, demo;
   const stamp = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
   function node(tag, value) {
     const el = document.createElement(tag);
@@ -20,7 +21,17 @@
   function update() {
     const ms = Math.round(film.currentTime * 1000);
     const at = row => !film.ended && row.start <= ms && ms < row.end;
-    const nextFigure = figures.find(at);
+    const nextDemo = demos.find(at);
+    if (nextDemo !== demo) {
+      demo = nextDemo;
+      demoBox.replaceChildren();
+      demoBox.hidden = !demo;
+      if (demo) {
+        const run = link('terminal/index.html?example=' + demo.id, 'Run this example in Bash');
+        demoBox.append(node('strong', demo.title), node('p',''), run);
+      }
+    }
+    const nextFigure = demo ? undefined : figures.find(at);
     if (nextFigure !== figure) {
       figure = nextFigure;
       figureBox.replaceChildren();

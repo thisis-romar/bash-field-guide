@@ -1,0 +1,71 @@
+[
+  {
+    "url": "https://registry.npmjs.org/v86/-/v86-0.5.494.tgz",
+    "sha256": "dca62ce13eed80cb3733251103c3770d3ef6e778bdff73cde429b885efef95d4",
+    "name": "v86-0.5.494.tgz"
+  },
+  {
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86/netboot/vmlinuz-lts",
+    "sha256": "765bc9be14481fd70c393fa22be638087cda89e679ab92c0b26148ca1e04e391",
+    "name": "vmlinuz-lts",
+    "license": "GPL-2.0-only",
+    "source": "https://gitlab.alpinelinux.org/alpine/aports/-/commits/3.23-stable/main/linux-lts?until=2026-11-05"
+  },
+  {
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86/bash-5.3.3-r1.apk",
+    "sha256": "141016d37d6186e8a233099b3c98e814781561b3bcefe54730d4b65b6bcfa506",
+    "name": "bash-5.3.3-r1.apk",
+    "license": "GPL-3.0-or-later",
+    "source": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/62f5c1ced949bdcec9759c442ff0f8e452d22ddb/main/bash"
+  },
+  {
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86/musl-1.2.5-r24.apk",
+    "sha256": "cfc373b73542784561f4c16c08e711f720272b0e57325edeb12941b1e77058b4",
+    "name": "musl-1.2.5-r24.apk",
+    "license": "MIT",
+    "source": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/fd05fc094264bce4fb76efc6c7f61ba4abfcb609/main/musl"
+  },
+  {
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86/readline-8.3.1-r0.apk",
+    "sha256": "a8f8066105021774a372730aa6092642467dcf4bfa317533fd5c44399dc4f3dd",
+    "name": "readline-8.3.1-r0.apk",
+    "license": "GPL-3.0-or-later",
+    "source": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/1d76ecdcac4abea004f7946038405cdb8b214522/main/readline"
+  },
+  {
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86/libncursesw-6.5_p20251123-r0.apk",
+    "sha256": "5362c3583de0a4fef106daf08e9e5cebe14a50b27bdb2ac393a0b0b8ba966f7f",
+    "name": "libncursesw-6.5_p20251123-r0.apk",
+    "license": "X11",
+    "source": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/f7479f62dcb52ace52d99650c80de275010ec3ac/main/ncurses"
+  },
+  {
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86/ncurses-terminfo-base-6.5_p20251123-r0.apk",
+    "sha256": "55f46b1a5d286eff2579bb77ecd84cabbc61abfa766518490604f867a4ede500",
+    "name": "ncurses-terminfo-base-6.5_p20251123-r0.apk",
+    "license": "X11",
+    "source": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/f7479f62dcb52ace52d99650c80de275010ec3ac/main/ncurses"
+  },
+  {
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86/busybox-1.37.0-r31.apk",
+    "sha256": "93e51b305740b4b5715377a9edf33ef40060e8320053d390da3dc86832d9054c",
+    "name": "busybox-1.37.0-r31.apk",
+    "license": "GPL-2.0-only",
+    "source": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/8c52e01869b07e2731a88b5744d52829974d0fe9/main/busybox"
+  },
+  {
+    "url": "https://registry.npmjs.org/@xterm/xterm/-/xterm-6.0.0.tgz",
+    "sha256": "908e66e04af6c8dc6b00dd3b54de088e2e81e5ed866284fd6c2fb3c2d1c7a3f6",
+    "name": "xterm-6.0.0.tgz"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/copy/v86/3d290f2fcdde31e41a70374fc87fc6ba19bc6849/bios/seabios.bin",
+    "sha256": "73e3f359102e3a9982c35fce98eb7cd08f18303ac7f1ba6ebfbe6cdc1c244d98",
+    "name": "seabios.bin"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/copy/v86/3d290f2fcdde31e41a70374fc87fc6ba19bc6849/bios/vgabios.bin",
+    "sha256": "a4bc0d80cc3ca028c73dafa8fee396b8d054ce87ebd8abfbd31b06b437607880",
+    "name": "vgabios.bin"
+  }
+]

@@ -15,3 +15,13 @@
 #figure-now img { display:block; width:clamp(6rem,24vw,14rem); height:auto }
 #figure-now p, #source-now p { margin:.18rem 0 }
 .films video:focus-visible { outline:3px solid #b87607; outline-offset:3px }
+
+#demo-now:not([hidden]){background:var(--paper);border-left:4px solid var(--teal);padding:.75rem 1rem}
+#demo-now p{margin:.1rem}
+.command-index{padding:0;list-style:none}
+.command-index li{display:grid;grid-template-columns:7rem 1fr auto;gap:.8rem;border-bottom:1px solid var(--line);padding:.65rem 0}
+.films pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.75rem;background:#e7efe7}
+.films .term-code{background:#113c37;color:white;margin-bottom:.1rem}
+.films .term-output{margin-top:0}
+.film-speech a{font-variant-numeric:tabular-nums;margin-right:.5rem}
+@media(max-width:600px){.command-index li{grid-template-columns:4.5rem 1fr}.command-index li>a{grid-column:2}}

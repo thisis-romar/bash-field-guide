@@ -1,0 +1,9 @@
+The Bash field guide browser lab uses v86 0.5.494 (BSD-2-Clause) and xterm.js 6.0.0 (MIT).
+The two complete JavaScript license notices are served beside this file as LICENSE-v86.txt and LICENSE-xterm.txt.
+Upstream projects: https://github.com/copy/v86 and https://github.com/xtermjs/xterm.js
+Firmware comes from the v86 BIOS distribution pinned in inputs.json. Its BIOS source and build instructions are at https://github.com/copy/v86/tree/3d290f2fcdde31e41a70374fc87fc6ba19bc6849/bios
+Linux and GNU Bash run inside the guest. Alpine Linux provides the x86 kernel, GNU Bash, BusyBox, musl, Readline and ncurses packages. The original download locations, package licenses, digests and source recipes are listed in inputs.json.
+Alpine distribution sources: https://gitlab.alpinelinux.org/alpine/aports and https://distfiles.alpinelinux.org/distfiles/
+GNU Bash source: https://ftp.gnu.org/gnu/bash/
+Linux source: https://www.kernel.org/
+The guest initialization, command examples and reproduction scripts are at https://github.com/thisis-romar/bash-field-guide/tree/main/site/terminal

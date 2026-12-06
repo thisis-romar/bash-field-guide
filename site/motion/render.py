@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 from drawing import FONTDIR, PAPER
 from edition import prepare, write_captions
 from scenes import draw
+from terminal_media import figure_card, mix
 
 FPS = 16
 
@@ -27,6 +28,19 @@ def motion_frames(ch):
             ticks.update([lesson["start"], lesson["at"]])
     for fig in ch["figures"]:
         ticks.update([fig["start"], fig["end"]])
+    for demo in ch["terminal_demos"]:
+        ticks.update([demo["start"], demo["end"]])
+        for step in demo["steps"]:
+            ticks.update(
+                [
+                    step["start"],
+                    step["start"] + 950,
+                    step["start"] + 1900,
+                    step["start"] + 2500,
+                ]
+            )
+    for fig in ch["figures"]:
+        ticks.update([fig["screen_start"], fig["screen_end"]])
     ranges = []
     for t in sorted(ticks):
         first = math.floor(t * FPS / 1000)
@@ -78,21 +92,40 @@ def render(ch, public, dest, boards_only=False):
         draw(ch, board)
         if boards_only:
             return
+        audio = mix(ch, public, tmp, run)
+        images = []
+        filters = [
+            "[0:v]select='"
+            + motion_frames(ch)
+            + "',ass=filename=board.ass:fontsdir=fonts[board]"
+        ]
+        before = "board"
+        for i, fig in enumerate(ch["figures"]):
+            card = tmp / f"source-{i}.png"
+            figure_card(fig, Path(__file__).resolve().parent.parent, card)
+            images.extend(["-i", card])
+            after = f"fig{i}"
+            start, end = fig["screen_start"] / 1000, fig["screen_end"] / 1000
+            filters.append(
+                f"[{before}][{3 + i}:v]overlay=0:0:enable='gte(t,{start:.3f})*lt(t,{end:.3f})'[{after}]"
+            )
+            before = after
         args = [
             "-f",
             "lavfi",
             "-i",
             f"color=c=0x{PAPER}:s=1280x720:r={FPS}:d={ch['duration_ms'] / 1000:.3f}",
             "-i",
-            public / ch["audio"],
+            audio,
             "-i",
             vtt,
-            "-filter_threads",
+            *images,
+            "-filter_complex_threads",
             "1",
-            "-vf",
-            "select='" + motion_frames(ch) + "',ass=filename=board.ass:fontsdir=fonts",
+            "-filter_complex",
+            ";".join(filters),
             "-map",
-            "0:v:0",
+            f"[{before}]",
             "-map",
             "1:a:0",
             "-map",

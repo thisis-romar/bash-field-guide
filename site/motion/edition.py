@@ -113,6 +113,9 @@ def prepare(public):
             "duration_ms": end - start,
             "audio": source["audio"],
             "cue_count": len(cues),
+            "original_samples": round(
+                (source["end_seconds"] - source["start_seconds"]) * 22050
+            ),
             "figures": [],
             "lessons": [],
             "courses": [],
@@ -128,6 +131,7 @@ def prepare(public):
                     "id": f["id"],
                     "image": f["image"],
                     "alt": f["alt"],
+                    "crop": f.get("crop"),
                     "course": f["course"],
                     "lesson": f["lesson"],
                     "url": f["source_url"],
@@ -184,7 +188,11 @@ def prepare(public):
         or sum(c["cue_count"] for c in chapters) != len(raw)
     ):
         raise ValueError("The recording or the full lesson inventory is not covered")
-    return chapters
+    if __package__:
+        from .terminal_film import adapt
+    else:
+        from terminal_film import adapt
+    return adapt(chapters, public)
 
 
 def write_captions(path, chapter):

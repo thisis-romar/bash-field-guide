@@ -4,6 +4,7 @@ import json
 import shutil
 from html import escape
 
+from .commands import render as render_command_pages
 from .edition import HERE, clock, prepare
 
 
@@ -53,6 +54,10 @@ def film_page(ch):
     scene_rows = [(s["ticks"][0], s["title"]) for s in ch["scenes"]] or [
         (c["start"], c["title"]) for c in ch["courses"]
     ]
+    scene_rows = sorted(
+        scene_rows
+        + [(d["start"], "Terminal · " + d["title"]) for d in ch["terminal_demos"]]
+    )
     contents = "".join(
         "<li>" + seek(n, start, clock(start) + "   " + title) + "</li>"
         for start, title in scene_rows
@@ -108,7 +113,14 @@ def film_page(ch):
                 }
             )
     data = json.dumps(
-        {"figures": ch["figures"], "lessons": active},
+        {
+            "figures": ch["figures"],
+            "lessons": active,
+            "demos": [
+                {k: d[k] for k in ("id", "title", "start", "end")}
+                for d in ch["terminal_demos"]
+            ],
+        },
         ensure_ascii=False,
         separators=(",", ":"),
     ).replace("<", "\\u003c")
@@ -125,8 +137,8 @@ def film_page(ch):
 <source src="{stem}.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="{stem}.vtt">
 {link(stem + ".mp4", "Open the chapter video")}</video>
 <div class="links video-links">{link(stem + ".mp4", "MP4 video")} {link(stem + ".vtt", "English captions")}
-{link("transcript.html#chapter-" + str(n), "Chapter transcript")} {link("videos.html", "All 22 videos")}</div>
-<div id="source-now" hidden></div><div id="figure-now" hidden></div>
+{link(f"video-text-{n:02}.html", "Video transcript")} {link("terminal/index.html", "Browser Bash lab")} {link("command-index.html", "Command index")} {link("videos.html", "All 22 videos")}</div>
+<div id="demo-now" hidden></div><div id="source-now" hidden></div><div id="figure-now" hidden></div>
 <h2>{"Jump to a course" if ch["courses"] else "Jump to a concept"}</h2><ol class="film-chapters">{contents}</ol>
 <details><summary>{source_heading}</summary><ul>{sources}</ul></details>
 <details><summary>Figures and their lesson links</summary><ul>{related}</ul></details>
@@ -137,6 +149,7 @@ def film_page(ch):
 
 def publish(public):
     chapters = prepare(public)
+    extra_files = render_command_pages(public, chapters, shell, clock)
     items = []
     for ch in chapters:
         n = ch["number"]
@@ -148,7 +161,7 @@ def publish(public):
         items.append(
             f'<li><a href="{filename(n)}"><span class="meta">{n:02}</span><strong>{text(ch["title"])}</strong><span class="runtime">{clock(ch["duration_ms"])}</span></a></li>'
         )
-    body = '<h1>Chapter videos</h1><p class="intro">Follow the commands, data and processes as they change during the original SpeechKit recording. Every chapter includes English captions and links to the source lessons.</p>'
+    body = '<h1>Chapter videos</h1><p class="intro">Watch the diagrams, original lesson figures and verified GNU Bash sessions. Each video includes SpeechKit narration, English captions and a timestamped transcript. Try a demonstration in the <a href="terminal/index.html">browser Bash lab</a> or <a href="command-index.html">find a command</a>.</p>'
     body += '<h2>Learn Bash</h2><ol class="film-index">' + "".join(items[:16]) + "</ol>"
     body += (
         '<h2>Spoken source index</h2><p>Find the lesson behind a mention. Times inside these videos refer to the original LinkedIn Learning lessons.</p><ol class="film-index" start="17">'
@@ -159,7 +172,8 @@ def publish(public):
     for name in ("videos.css", "videos.js"):
         shutil.copyfile(HERE / name, public / name)
     return (
-        ["videos.html", "videos.css", "videos.js"]
+        extra_files
+        + ["videos.html", "videos.css", "videos.js"]
         + [filename(c["number"]) for c in chapters]
         + [
             f"videos/{n:02}.{ext}"
