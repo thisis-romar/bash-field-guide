@@ -6,10 +6,11 @@ import os
 import subprocess
 from array import array
 from concurrent.futures import ThreadPoolExecutor
+from fractions import Fraction
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from edition import prepare
+from edition import prepare, stamp
 from PIL import Image, ImageChops, ImageStat
 from terminal_film import RATE, to_samples
 from terminal_media import figure_card, pcm
@@ -48,14 +49,14 @@ def parsed_vtt(data):
     return out
 
 
-def quiet_at(samples, ms):
+def quiet_at(samples, ms, radius_ms=1300):
     center = to_samples(ms)
     block = round(RATE * 0.01)
 
     # Measure silence around this edit. Unvoiced syllables remain audible to this low threshold.
     def length(direction):
         quiet = 0
-        for i in range(130):
+        for i in range(radius_ms // 10):
             a = center + i * block if direction == 1 else center - (i + 1) * block
             if max(map(abs, samples[max(0, a) : a + block]), default=0) > 180:
                 break
@@ -134,6 +135,111 @@ def check(ch, public):
     return gaps
 
 
+def audio_window(decoded, start_ms, duration_ms):
+    decoded.seek(2 * to_samples(start_ms))
+    return array("h", decoded.read(2 * to_samples(duration_ms)))
+
+
+def matches_recording(original, full):
+    ref = original[::12]
+    energy = sum(x * x for x in ref)
+    if energy < len(ref) * 300**2:
+        return False
+    for lag in range(to_samples(10) + 1):
+        part = full[lag : lag + len(original) : 12]
+        norm = (energy * sum(x * x for x in part)) ** 0.5
+        if norm and sum(a * b for a, b in zip(ref, part, strict=True)) > 0.92 * norm:
+            return True
+    return False
+
+
+def check_recording_clock(chapters, marks, folder, decoded):
+    offset = 0
+    cues = []
+    pauses = []
+    for ch, mark in zip(chapters, marks, strict=True):
+        fields = dict(line.split("=", 1) for line in mark.strip().splitlines())
+        scale = 1000 * Fraction(fields["TIMEBASE"])
+        if (
+            round(int(fields["START"]) * scale),
+            round(int(fields["END"]) * scale),
+            fields["title"],
+        ) != (
+            offset,
+            offset + ch["duration_ms"],
+            f"Chapter {ch['number']:02} · {ch['title']}",
+        ):
+            raise ValueError(
+                f"Incorrect complete-recording chapter mark for {ch['number']}"
+            )
+        if offset:
+            seam = audio_window(decoded, offset - 3000, 6000)
+            gap = quiet_at(seam, 3000, radius_ms=3000)
+            if not 100 <= gap <= 2500:
+                raise ValueError(
+                    f"Unexpected pause of {gap}ms before chapter {ch['number']}"
+                )
+            pauses.append(gap)
+        # Compare an audible passage against its own film, allowing for rounding of the millisecond clock.
+        sample_ms = next(a for a, b, _ in ch["captions"].values() if b - a > 1250) + 700
+        begin = to_samples(sample_ms)
+        original = array(
+            "h",
+            pcm(folder / f"{ch['number']:02}.mp4")[
+                2 * begin : 2 * (begin + to_samples(500))
+            ],
+        )
+        full = audio_window(decoded, offset + sample_ms - 5, 510)
+        if not matches_recording(original, full):
+            raise ValueError(
+                f"Full recording differs from the movie in chapter {ch['number']}"
+            )
+        cues.extend(
+            (offset + a, offset + b, html.unescape(s))
+            for a, b, s in ch["captions"].values()
+        )
+        offset += ch["duration_ms"]
+    if parsed_vtt((folder / "guide.vtt").read_text()) != cues:
+        raise ValueError("The complete captions differ from the chapter passages")
+    lines = set((folder / "guide.txt").read_text().splitlines())
+    if any(f"[{stamp(a)}] {words}" not in lines for a, _, words in cues):
+        raise ValueError("The full transcript differs from the spoken chapter passages")
+    if abs(os.fstat(decoded.fileno()).st_size // 2 - to_samples(offset)) > 1024:
+        raise ValueError(
+            "The complete recording and its chapter clocks differ in duration"
+        )
+    print(
+        f"Verified {len(marks)} chapter marks and voices, {len(cues)} full captions and {len(pauses)} chapter joins ({min(pauses)}–{max(pauses)}ms of quiet).",
+        flush=True,
+    )
+    return pauses
+
+
+def check_complete(chapters, public):
+    folder = public / "videos"
+    audio = folder / "guide.m4a"
+    marks = ff("-i", audio, "-f", "ffmetadata", "-").decode().split("[CHAPTER]")[1:]
+    # Decode once from the beginning. Per-seek AAC priming can shift a waveform by one packet.
+    with TemporaryDirectory() as tmp:
+        raw = Path(tmp) / "complete.pcm"
+        ff(
+            "-xerror",
+            "-i",
+            audio,
+            "-map",
+            "0:a:0",
+            "-ar",
+            RATE,
+            "-ac",
+            1,
+            "-f",
+            "s16le",
+            raw,
+        )
+        with raw.open("rb") as decoded:
+            return check_recording_clock(chapters, marks, folder, decoded)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("public", type=Path)
@@ -150,6 +256,7 @@ def main():
         f"Verified {len(gaps)} narration edits; measured quiet intervals {min(gaps)}–{max(gaps)}ms.",
         flush=True,
     )
+    check_complete(chapters, a.public)
 
 
 if __name__ == "__main__":

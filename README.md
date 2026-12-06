@@ -4,6 +4,8 @@ An original course from the first shell command to a tested reporting script. Th
 
 - [Read the guide and try the labs](https://thisis-romar.github.io/bash-field-guide/)
 - [Watch the 22 animated chapter videos](https://thisis-romar.github.io/bash-field-guide/videos.html)
+- [Listen to the complete video narration with synchronized figures](https://thisis-romar.github.io/bash-field-guide/videos.html#complete-recording)
+- [Read its full timestamped transcript with commands and output](https://thisis-romar.github.io/bash-field-guide/videos/guide.txt)
 - [Run the GNU Bash browser lab](https://thisis-romar.github.io/bash-field-guide/terminal/)
 - [Find a builtin or reserved word in the videos](https://thisis-romar.github.io/bash-field-guide/command-index.html)
 - [Play the 22 chapters individually](https://thisis-romar.github.io/bash-field-guide/chapters.html)

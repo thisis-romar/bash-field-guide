@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 
 from drawing import FONTDIR, PAPER
 from edition import prepare, write_captions
+from full_audio import build as build_complete_recording
 from scenes import draw
 from terminal_media import figure_card, mix
 
@@ -208,6 +209,8 @@ def main():
     rows = [c for c in prepare(public) if not a.chapters or c["number"] in a.chapters]
     with ThreadPoolExecutor(max_workers=a.jobs) as pool:
         list(pool.map(lambda c: render(c, public, dest, a.boards_only), rows))
+    if not a.boards_only and len(rows) == 22:
+        build_complete_recording(rows, public, dest, run)
 
 
 if __name__ == "__main__":

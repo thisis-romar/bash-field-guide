@@ -4,6 +4,8 @@ import json
 import shutil
 from html import escape
 
+from figures import figure_templates, playback_panel
+
 from .commands import render as render_command_pages
 from .edition import HERE, clock, prepare
 
@@ -24,10 +26,11 @@ def filename(n):
     return f"video-{n:02}.html"
 
 
-def shell(title, body):
+def shell(title, body, styles=()):
+    extra = "".join(f'<link rel="stylesheet" href="{text(name)}">' for name in styles)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{text(title)} · Bash field guide</title>
-<link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="videos.css"></head>
+<link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="videos.css">{extra}</head>
 <body><header><div class="wrap bar"><a class="brand" href="./"><span>$</span> Bash field guide</a>
 <nav aria-label="Guide views"><a href="videos.html">Videos</a><a href="chapters.html">Chapter audio</a>
 <a href="transcript.html">Transcript</a></nav></div></header><main class="wrap films">{body}</main></body></html>"""
@@ -147,6 +150,30 @@ def film_page(ch):
     )
 
 
+def complete_player(public, chapters):
+    originals = {f["id"]: f for f in json.loads((public / "figures.json").read_text())}
+    groups = {}
+    offset = 0
+    for ch in chapters:
+        groups[ch["number"]] = [
+            {
+                **originals[f["id"]],
+                "narration_start_ms": offset + f["screen_start"],
+                "narration_end_ms": offset + f["screen_end"],
+            }
+            for f in ch["figures"]
+        ]
+        offset += ch["duration_ms"]
+    return (
+        '<section class="transcript-player" id="recording"><h2 id="complete-recording">Complete video narration</h2>'
+        '<audio id="film-audio" controls preload="none" aria-label="Complete video narration" src="videos/guide.m4a"></audio>'
+        + playback_panel("film-audio")
+        + '<p class="links"><a href="videos/guide.m4a">Download audio</a> <a href="videos/guide.txt">Full timestamped transcript</a> <a href="videos/guide.vtt">English captions</a></p></section>'
+        + figure_templates(groups)
+        + '<script defer src="figure-player.js"></script>'
+    )
+
+
 def publish(public):
     chapters = prepare(public)
     extra_files = render_command_pages(public, chapters, shell, clock)
@@ -162,13 +189,16 @@ def publish(public):
             f'<li><a href="{filename(n)}"><span class="meta">{n:02}</span><strong>{text(ch["title"])}</strong><span class="runtime">{clock(ch["duration_ms"])}</span></a></li>'
         )
     body = '<h1>Chapter videos</h1><p class="intro">Watch the diagrams, original lesson figures and verified GNU Bash sessions. Each video includes SpeechKit narration, English captions and a timestamped transcript. Try a demonstration in the <a href="terminal/index.html">browser Bash lab</a> or <a href="command-index.html">find a command</a>.</p>'
+    body += complete_player(public, chapters)
     body += '<h2>Learn Bash</h2><ol class="film-index">' + "".join(items[:16]) + "</ol>"
     body += (
         '<h2>Spoken source index</h2><p>Find the lesson behind a mention. Times inside these videos refer to the original LinkedIn Learning lessons.</p><ol class="film-index" start="17">'
         + "".join(items[16:])
         + "</ol>"
     )
-    (public / "videos.html").write_text(shell("Chapter videos", body))
+    (public / "videos.html").write_text(
+        shell("Chapter videos", body, styles=("figures.css",))
+    )
     for name in ("videos.css", "videos.js"):
         shutil.copyfile(HERE / name, public / name)
     return (

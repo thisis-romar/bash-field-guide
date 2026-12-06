@@ -27,4 +27,4 @@ The comparison is based on the projects' documentation. The published films exer
 
 ## Rebuilding
 
-The Pages workflow prepares the pinned emulator and new SpeechKit narration, records the demonstrations in Chromium and renders the films. Its final media check verifies each source picture, caption track and audio splice. [Rebuild commands and runtime requirements](../terminal/README.md)
+The Pages workflow prepares the pinned emulator and new SpeechKit narration, records the demonstrations in Chromium and renders the films. It also assembles a continuous recording from the same source samples, with 22 embedded chapter marks, a full transcript and captions on its own clock. The media check verifies each source picture, caption track and audio splice, and compares each chapter’s voice against the corresponding passage in the continuous recording. [Rebuild commands and runtime requirements](../terminal/README.md)

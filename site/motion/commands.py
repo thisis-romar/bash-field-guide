@@ -47,6 +47,7 @@ PLACEMENT = {
 def render(public, chapters, shell, clock):
     refs = {}
     manifest = []
+    recording_offset = 0
     for ch in chapters:
         n = ch["number"]
         name = f"video-{n:02}.html"
@@ -117,6 +118,7 @@ def render(public, chapters, shell, clock):
                 "chapter": n,
                 "title": ch["title"],
                 "duration_ms": ch["duration_ms"],
+                "recording_start_ms": recording_offset,
                 "captions": ch["cue_count"],
                 "demonstrations": [
                     {k: d[k] for k in ("id", "title", "start", "end", "covers")}
@@ -128,6 +130,7 @@ def render(public, chapters, shell, clock):
                 ],
             }
         )
+        recording_offset += ch["duration_ms"]
     proof = json.loads((public / "terminal/validation.json").read_text())
     if set(refs) != set(proof["builtins"] + proof["keywords"]):
         raise ValueError("Incomplete command index")
@@ -153,13 +156,25 @@ def render(public, chapters, shell, clock):
     )
     (public / "video-edition.json").write_text(
         json.dumps(
-            {"bash": proof["bash"], "chapters": manifest}, ensure_ascii=False, indent=2
+            {
+                "bash": proof["bash"],
+                "recording": "videos/guide.m4a",
+                "transcript": "videos/guide.txt",
+                "captions": "videos/guide.vtt",
+                "duration_ms": recording_offset,
+                "chapters": manifest,
+            },
+            ensure_ascii=False,
+            indent=2,
         )
         + "\n"
     )
     return [
         "command-index.html",
         "video-edition.json",
+        "videos/guide.m4a",
+        "videos/guide.txt",
+        "videos/guide.vtt",
         *[f"video-text-{n:02}.html" for n in range(1, 23)],
         *[f"videos/{n:02}.txt" for n in range(1, 23)],
         *[

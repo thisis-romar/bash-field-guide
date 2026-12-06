@@ -3,6 +3,7 @@
 import hashlib
 import os
 import subprocess
+import wave
 from array import array
 from pathlib import Path
 
@@ -34,16 +35,14 @@ def pcm(path):
     )
 
 
-def mix(ch, public, tmp, run):
-    if not ch["terminal_demos"]:
-        return public / ch["audio"]
-    from wave import open as wave_open
-
+def narration_pcm(ch, public):
     original = pcm(public / ch["audio"])
     count = ch["original_samples"]
     if len(original) < 2 * count - 2:
         raise ValueError("Truncated source audio")
     original = original[: count * 2]
+    if not ch["terminal_demos"]:
+        return original
     voice = ch["voice_file"]
     folder = os.environ.get("BASH_NARRATION")
     if not folder:
@@ -72,8 +71,15 @@ def mix(ch, public, tmp, run):
     audio = b"".join(chunks)
     if abs(len(audio) / (2 * RATE) - ch["duration_ms"] / 1000) > 0.001:
         raise ValueError("Narration and film clocks diverge")
+    return audio
+
+
+def mix(ch, public, tmp, run):
+    if not ch["terminal_demos"]:
+        return public / ch["audio"]
+    audio = narration_pcm(ch, public)
     wav = tmp / "narration.wav"
-    with wave_open(str(wav), "wb") as out:
+    with wave.open(str(wav), "wb") as out:
         out.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
         out.writeframes(audio)
     # Encode the assembled continuous timeline once, with a single AAC priming interval.
