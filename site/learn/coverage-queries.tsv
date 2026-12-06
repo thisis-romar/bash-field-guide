@@ -52,3 +52,7 @@ staged publication	(mktemp OR "atomic rename" OR "temporary directory") AND (she
 scheduler environment	(crontab OR scheduler) AND ("environment variable" OR PATH OR "working directory")
 script interpreter	(shebang OR "hash bang" OR "first line") AND (bash OR "shell script")
 line continuation	("backslash" OR "back slash") AND ("new line" OR "next line") AND (command OR bash) AND (continu* OR split OR multi*)
+here-document	("here document" OR "here doc" OR heredoc OR "limit string" OR "leading tab" OR (delimiter AND lesson:"pipes and redirections")) AND (bash OR shell OR redirect* OR delimiter OR input)
+here-string	("here string" OR herestring OR "triple chevrons" OR "triple less than") AND (bash OR read OR redirect* OR input OR "en entrée")
+interactive read	(read AND (readline OR "read line" OR "inline prompt" OR "editable initial text" OR "typed characters" OR "response timeout" OR "dash s")) AND (bash OR lesson:("getting input" OR "ensuring a response"))
+printf timestamps	(printf OR "print f") AND (epoch OR strftime OR "formatted date" OR "followed by T")

@@ -1,12 +1,14 @@
 {
   "baseline": "d63dab2a9da9523e0ba0e340edbab9d15ff156a5",
-  "vaultCommit": "a5cc0c7ac9d740049aa6f4552b299e38132abfda",
+  "vaultCommit": "9f1cba61e29a4e1c4a7a47dd2465ed482abdc391",
   "scope": {
-    "courses": 1719,
-    "listedLessons": 46523,
+    "courses": 1721,
+    "listedLessons": 46586,
     "availableTranscripts": 46263,
     "timestampedCaptionBlocks": 146408,
-    "unavailableTranscripts": 260
+    "unavailableTranscripts": 323,
+    "lessonsWithStudyNotes": 11,
+    "timestampedStudyNotes": 15
   },
   "additions": [
     {
@@ -24,7 +26,7 @@
           "course": "Linux: Files and Permissions",
           "lesson": "Get help with commands",
           "timestamp": "0:00",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L136",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L136",
           "url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/get-help-with-commands?seekTo=0",
           "teaches": "Starts with the external command’s help option."
         },
@@ -32,7 +34,7 @@
           "course": "Linux: Files and Permissions",
           "lesson": "Get help with commands",
           "timestamp": "1:33",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L138",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L138",
           "url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/get-help-with-commands?seekTo=93",
           "teaches": "Opens the manual page for grep and explains how manual entries are organized."
         }
@@ -53,7 +55,7 @@
           "course": "Learning Linux Command Line",
           "lesson": "Helpful keyboard shortcuts in the terminal",
           "timestamp": "3:08",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Cybersecurity/Learning%20Linux%20Command%20Line%20%282023%29.md?plain=1#L340",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Cybersecurity/Learning%20Linux%20Command%20Line%20%282023%29.md?plain=1#L340",
           "url": "https://www.linkedin.com/learning/learning-linux-command-line-2023/helpful-keyboard-shortcuts-in-the-terminal?seekTo=188",
           "teaches": "Explains cursor movement and the difference between visual wrapping and a single command line."
         }
@@ -74,7 +76,7 @@
           "course": "Learning Linux Command Line",
           "lesson": "Helpful keyboard shortcuts in the terminal",
           "timestamp": "4:42",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Cybersecurity/Learning%20Linux%20Command%20Line%20%282023%29.md?plain=1#L342",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Cybersecurity/Learning%20Linux%20Command%20Line%20%282023%29.md?plain=1#L342",
           "url": "https://www.linkedin.com/learning/learning-linux-command-line-2023/helpful-keyboard-shortcuts-in-the-terminal?seekTo=282",
           "teaches": "Uses Control R to find and cycle through previous commands."
         },
@@ -82,7 +84,7 @@
           "course": "Lpic 1 Exam 101 Version 5 0 Cert Prep",
           "lesson": "Command history",
           "timestamp": "3:11",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1120",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1120",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-101-version-5-0-cert-prep/command-history?seekTo=191",
           "teaches": "Shows editing a matched history line and advancing to an earlier match."
         }
@@ -103,7 +105,7 @@
           "course": "Lpic 1 Exam 101 Version 5 0 Cert Prep",
           "lesson": "Command history",
           "timestamp": "1:38",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1118",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1118",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-101-version-5-0-cert-prep/command-history?seekTo=98",
           "teaches": "Demonstrates retrieving the previous command and argument words from Bash history."
         }
@@ -125,7 +127,7 @@
           "course": "Linux: Files and Permissions",
           "lesson": "Using character classes",
           "timestamp": "0:00",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L316",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L316",
           "url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/using-character-classes?seekTo=0",
           "teaches": "Introduces named character classes for Bash filename patterns."
         },
@@ -133,7 +135,7 @@
           "course": "Linux: Files and Permissions",
           "lesson": "Using character classes",
           "timestamp": "1:36",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L318",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L318",
           "url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/using-character-classes?seekTo=96",
           "teaches": "Shows how named classes sit inside a bracket expression and how a set can be negated."
         }
@@ -155,7 +157,7 @@
           "course": "Linux: Files and Permissions",
           "lesson": "Matching files with extended globs",
           "timestamp": "0:00",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L408",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L408",
           "url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/matching-files-with-extended-globs?seekTo=0",
           "teaches": "Shows checking and enabling the extglob option before matching files."
         },
@@ -163,7 +165,7 @@
           "course": "Linux: Files and Permissions",
           "lesson": "Matching files with extended globs",
           "timestamp": "1:36",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L410",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L410",
           "url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/matching-files-with-extended-globs?seekTo=96",
           "teaches": "Compares extended-glob repetition operators."
         }
@@ -185,7 +187,7 @@
           "course": "Learning Linux Command Line",
           "lesson": "Create hard and symbolic links",
           "timestamp": "1:34",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Cybersecurity/Learning%20Linux%20Command%20Line%20%282023%29.md?plain=1#L616",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Cybersecurity/Learning%20Linux%20Command%20Line%20%282023%29.md?plain=1#L616",
           "url": "https://www.linkedin.com/learning/learning-linux-command-line-2023/create-hard-and-symbolic-links?seekTo=94",
           "teaches": "Explains symbolic links, relative target paths, and what happens when a target moves."
         },
@@ -193,7 +195,7 @@
           "course": "Learning Linux Command Line",
           "lesson": "Create hard and symbolic links",
           "timestamp": "3:06",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Cybersecurity/Learning%20Linux%20Command%20Line%20%282023%29.md?plain=1#L618",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Cybersecurity/Learning%20Linux%20Command%20Line%20%282023%29.md?plain=1#L618",
           "url": "https://www.linkedin.com/learning/learning-linux-command-line-2023/create-hard-and-symbolic-links?seekTo=186",
           "teaches": "Explains how two hard links share the same file."
         }
@@ -214,7 +216,7 @@
           "course": "Red Hat Certified System Administrator Ex200 Cert Prep 1 Deploy Configure And Manage",
           "lesson": "File conditions",
           "timestamp": "0:34",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L1610",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L1610",
           "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/file-conditions?seekTo=34",
           "teaches": "Identifies a symbolic-link condition."
         },
@@ -222,7 +224,7 @@
           "course": "Red Hat Certified System Administrator Ex200 Cert Prep 1 Deploy Configure And Manage",
           "lesson": "File conditions",
           "timestamp": "0:38",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L1612",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L1612",
           "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/file-conditions?seekTo=38",
           "teaches": "Shows the predicate for a file with nonzero size."
         },
@@ -230,7 +232,7 @@
           "course": "Red Hat Certified System Administrator Ex200 Cert Prep 1 Deploy Configure And Manage",
           "lesson": "File conditions",
           "timestamp": "0:59",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L1620",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L1620",
           "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/file-conditions?seekTo=59",
           "teaches": "Explains tests for newer, older, and matching file identity."
         }
@@ -251,7 +253,7 @@
           "course": "Linux: Files and Permissions",
           "lesson": "Permissions using numeric notation",
           "timestamp": "1:34",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L692",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L692",
           "url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/permissions-using-numeric-notation?seekTo=94",
           "teaches": "Builds a numeric permission mode from the owner, group, and other permission bits."
         }
@@ -273,7 +275,7 @@
           "course": "LPIC-1 Exam 102 (Version 5.0) Cert Prep",
           "lesson": "Execute compound commands",
           "timestamp": "1:35",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L421",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L421",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/execute-compound-commands?seekTo=95",
           "teaches": "Shows running a second command after success or failure using shell list operators."
         },
@@ -281,7 +283,7 @@
           "course": "LPIC-1 Exam 102 (Version 5.0) Cert Prep",
           "lesson": "Execute compound commands",
           "timestamp": "2:30",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L423",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L423",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/execute-compound-commands?seekTo=150",
           "teaches": "Combines conditional command execution in one list."
         },
@@ -289,7 +291,7 @@
           "course": "Node.js: Securing RESTful APIs",
           "lesson": "Base project template intro",
           "timestamp": "1:58",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Web%20Development/Node.js-%20Securing%20RESTful%20APIs.md?plain=1#L201",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Web%20Development/Node.js-%20Securing%20RESTful%20APIs.md?plain=1#L201",
           "url": "https://www.linkedin.com/learning/node-js-securing-restful-apis-2/base-project-template-intro?seekTo=118",
           "teaches": "Uses double ampersand to join commands in a project script."
         }
@@ -312,7 +314,7 @@
           "course": "LPIC-1 Exam 102 (Version 5.0) Cert Prep",
           "lesson": "Execute compound commands",
           "timestamp": "4:02",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L425",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L425",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/execute-compound-commands?seekTo=242",
           "teaches": "Redirects a complete brace group with one operator."
         },
@@ -320,7 +322,7 @@
           "course": "LPIC-1 Exam 102 (Version 5.0) Cert Prep",
           "lesson": "Execute compound commands",
           "timestamp": "5:35",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L427",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L427",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/execute-compound-commands?seekTo=335",
           "teaches": "Compares the value inside a parenthesized subshell with its value in the calling shell."
         }
@@ -342,7 +344,7 @@
           "course": "LPIC-1 Exam 102 (Version 5.0) Cert Prep",
           "lesson": "Use Command and Variable substitution",
           "timestamp": "1:57",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L448",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L448",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/use-command-and-variable-substitution?seekTo=117",
           "teaches": "Shows an appended suffix mistakenly becoming part of a variable name."
         },
@@ -350,7 +352,7 @@
           "course": "LPIC-1 Exam 102 (Version 5.0) Cert Prep",
           "lesson": "Use Command and Variable substitution",
           "timestamp": "3:30",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L450",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L450",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/use-command-and-variable-substitution?seekTo=210",
           "teaches": "Uses braces to delimit a parameter when concatenating a literal suffix."
         }
@@ -371,7 +373,7 @@
           "course": "LPIC-1 Exam 102 (Version 5.0) Cert Prep",
           "lesson": "Use Command and Variable substitution",
           "timestamp": "3:30",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L450",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L450",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/use-command-and-variable-substitution?seekTo=210",
           "teaches": "Introduces backticks and dollar-parentheses as command substitution spellings."
         },
@@ -379,7 +381,7 @@
           "course": "LPIC-1 Exam 102 (Version 5.0) Cert Prep",
           "lesson": "Use Command and Variable substitution",
           "timestamp": "5:04",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L452",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L452",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/use-command-and-variable-substitution?seekTo=304",
           "teaches": "Demonstrates why paired dollar-parentheses delimiters make nested substitutions easier to read."
         }
@@ -400,7 +402,7 @@
           "course": "Learning Linux Command Line",
           "lesson": "Exploring environment variables and PATH",
           "timestamp": "0:00",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Cybersecurity/Learning%20Linux%20Command%20Line%20%282023%29.md?plain=1#L921",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Cybersecurity/Learning%20Linux%20Command%20Line%20%282023%29.md?plain=1#L921",
           "url": "https://www.linkedin.com/learning/learning-linux-command-line-2023/exploring-environment-variables-and-path?seekTo=0",
           "teaches": "Uses env to inspect the variables in the current command environment."
         }
@@ -422,7 +424,7 @@
           "course": "LPIC-1 Exam 102 (Version 5.0) Cert Prep",
           "lesson": "Set environment variables",
           "timestamp": "3:12",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L277",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L277",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/set-environment-variables?seekTo=192",
           "teaches": "Traces the system and per-user startup files used in the instructor's Bash login setup."
         },
@@ -430,7 +432,7 @@
           "course": "LPIC-1 Exam 102 (Version 5.0) Cert Prep",
           "lesson": "Set environment variables",
           "timestamp": "4:45",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L279",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L279",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/set-environment-variables?seekTo=285",
           "teaches": "Distinguishes login shell startup from the usual non-login Bash initialization."
         }
@@ -452,7 +454,7 @@
           "course": "Red Hat Certified System Administrator Ex200 Cert Prep 1 Deploy Configure And Manage",
           "lesson": "Use input-output redirection (>, >>, |, 2>, and more)",
           "timestamp": "4:44",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L750",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L750",
           "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/4523570?seekTo=284",
           "teaches": "Demonstrates the Bash combined pipe and routing only standard error down a pipe."
         }
@@ -474,7 +476,7 @@
           "course": "Red Hat Certified System Administrator Ex200 Cert Prep 1 Deploy Configure And Manage",
           "lesson": "Use input-output redirection (>, >>, |, 2>, and more)",
           "timestamp": "3:08",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L748",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L748",
           "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/4523570?seekTo=188",
           "teaches": "Splits an output stream between a file and the next consumer, then demonstrates the append flag."
         }
@@ -497,7 +499,7 @@
           "course": "Lpic 1 Exam 101 Version 5 0 Cert Prep",
           "lesson": "Named and unnamed pipes",
           "timestamp": "1:35",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1153",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1153",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-101-version-5-0-cert-prep/named-and-unnamed-pipes?seekTo=95",
           "teaches": "Explains what a named pipe is and how separate processes connect through its pathname."
         },
@@ -505,7 +507,7 @@
           "course": "Lpic 1 Exam 101 Version 5 0 Cert Prep",
           "lesson": "Named and unnamed pipes",
           "timestamp": "3:11",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1155",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1155",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-101-version-5-0-cert-prep/named-and-unnamed-pipes?seekTo=191",
           "teaches": "Shows the writer completing as the reader receives the data."
         }
@@ -527,7 +529,7 @@
           "course": "Red Hat Certified System Administrator Ex200 Cert Prep 1 Deploy Configure And Manage",
           "lesson": "Pipe data into a script",
           "timestamp": "0:00",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L1474",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L1474",
           "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/pipe-data-into-a-script?seekTo=0",
           "teaches": "Checks the kind of input connected to a Bash script before reading it."
         },
@@ -535,7 +537,7 @@
           "course": "Red Hat Certified System Administrator Ex200 Cert Prep 1 Deploy Configure And Manage",
           "lesson": "Pipe data into a script",
           "timestamp": "1:37",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L1476",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L1476",
           "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/pipe-data-into-a-script?seekTo=97",
           "teaches": "Passes pipe data to the script and collects each received line."
         }
@@ -557,7 +559,7 @@
           "course": "Lpic 1 Exam 101 Version 5 0 Cert Prep",
           "lesson": "Finding files with find",
           "timestamp": "1:35",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1243",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1243",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-101-version-5-0-cert-prep/finding-files-with-find?seekTo=95",
           "teaches": "Builds a find command and adds an exec action."
         },
@@ -565,7 +567,7 @@
           "course": "Lpic 1 Exam 101 Version 5 0 Cert Prep",
           "lesson": "Finding files with find",
           "timestamp": "3:10",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1245",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1245",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-101-version-5-0-cert-prep/finding-files-with-find?seekTo=190",
           "teaches": "Explains the filename placeholder and the escaped semicolon ending the action."
         }
@@ -587,7 +589,7 @@
           "course": "Learning Docker",
           "lesson": "Stopping and removing the container",
           "timestamp": "3:32",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/DevOps/Learning%20Docker.md?plain=1#L490",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/DevOps/Learning%20Docker.md?plain=1#L490",
           "url": "https://www.linkedin.com/learning/learning-docker-17236240/stopping-and-removing-the-container?seekTo=212",
           "teaches": "Uses xargs to turn identifiers from an upstream command into arguments to a second program."
         }
@@ -608,7 +610,7 @@
           "course": "Lpic 1 Exam 101 Version 5 0 Cert Prep",
           "lesson": "Use text filters",
           "timestamp": "3:07",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1199",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1199",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-101-version-5-0-cert-prep/use-text-filters?seekTo=187",
           "teaches": "Selects a column from a tab-separated file and demonstrates choosing a colon delimiter."
         }
@@ -629,7 +631,7 @@
           "course": "Lpic 1 Exam 101 Version 5 0 Cert Prep",
           "lesson": "Use text filters",
           "timestamp": "4:41",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1201",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1201",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-101-version-5-0-cert-prep/use-text-filters?seekTo=281",
           "teaches": "Shows character-by-character case translation."
         },
@@ -637,7 +639,7 @@
           "course": "Lpic 1 Exam 101 Version 5 0 Cert Prep",
           "lesson": "Use text filters",
           "timestamp": "6:16",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1203",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1203",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-101-version-5-0-cert-prep/use-text-filters?seekTo=376",
           "teaches": "Uses character classes with tr and distinguishes translation from deletion."
         }
@@ -659,7 +661,7 @@
           "course": "Learning Linux Command Line",
           "lesson": "Manipulate text with awk, sed, and sort",
           "timestamp": "4:14",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/DevOps/Learning%20Linux%20Command%20Line.md?plain=1#L772",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/DevOps/Learning%20Linux%20Command%20Line.md?plain=1#L772",
           "url": "https://www.linkedin.com/learning/learning-linux-command-line-26594217/manipulate-text-with-awk-sed-and-sort?seekTo=254",
           "teaches": "Explains how the sed substitution's global flag changes each match on a line."
         }
@@ -681,7 +683,7 @@
           "course": "Learning Linux Command Line",
           "lesson": "Search for text in files and streams with grep",
           "timestamp": "3:08",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Cybersecurity/Learning%20Linux%20Command%20Line%20%282023%29.md?plain=1#L756",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Cybersecurity/Learning%20Linux%20Command%20Line%20%282023%29.md?plain=1#L756",
           "url": "https://www.linkedin.com/learning/learning-linux-command-line-2023/search-for-text-in-files-and-streams-with-grep?seekTo=188",
           "teaches": "Selects extended regular expression mode and passes a quoted pattern to grep."
         }
@@ -702,7 +704,7 @@
           "course": "Lpic 1 Exam 101 Version 5 0 Cert Prep",
           "lesson": "Signal a program to continue running after logout",
           "timestamp": "0:00",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1410",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1410",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-101-version-5-0-cert-prep/signal-a-program-to-continue-running-after-logout?seekTo=0",
           "teaches": "Uses nohup with a background job and shows the default output file."
         },
@@ -710,7 +712,7 @@
           "course": "Lpic 1 Exam 101 Version 5 0 Cert Prep",
           "lesson": "Signal a program to continue running after logout",
           "timestamp": "1:33",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1412",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1412",
           "url": "https://www.linkedin.com/learning/lpic-1-exam-101-version-5-0-cert-prep/signal-a-program-to-continue-running-after-logout?seekTo=93",
           "teaches": "Redirects normal output and errors to explicit files for detached work."
         }
@@ -732,7 +734,7 @@
           "course": "Red Hat Certified System Administrator Ex200 Cert Prep 1 Deploy Configure And Manage",
           "lesson": "Manage reoccurring user jobs with cron",
           "timestamp": "0:00",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L625",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L625",
           "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/manage-reoccurring-user-jobs-with-cron?seekTo=0",
           "teaches": "Distinguishes user jobs and system cron entries."
         },
@@ -740,7 +742,7 @@
           "course": "Red Hat Certified System Administrator Ex200 Cert Prep 1 Deploy Configure And Manage",
           "lesson": "Manage reoccurring user jobs with cron",
           "timestamp": "1:37",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L627",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L627",
           "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/manage-reoccurring-user-jobs-with-cron?seekTo=97",
           "teaches": "Explains the crontab time fields and how stars define eligible values."
         }
@@ -761,7 +763,7 @@
           "course": "Red Hat Certified System Administrator Ex200 Cert Prep 1 Deploy Configure And Manage",
           "lesson": "Manage one-time jobs with at",
           "timestamp": "0:00",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L604",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L604",
           "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/manage-one-time-jobs-with-at?seekTo=0",
           "teaches": "Introduces a one-time at job and supported time expressions."
         },
@@ -769,7 +771,7 @@
           "course": "Red Hat Certified System Administrator Ex200 Cert Prep 1 Deploy Configure And Manage",
           "lesson": "Manage one-time jobs with at",
           "timestamp": "1:34",
-          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L606",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L606",
           "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/manage-one-time-jobs-with-at?seekTo=94",
           "teaches": "Lists the pending job and displays its saved shell environment and commands."
         }
@@ -782,9 +784,28 @@
     "topics": [
       "Here-document delimiters",
       "Here-string syntax"
-    ]
+    ],
+    "vaultCommit": "a5cc0c7ac9d740049aa6f4552b299e38132abfda"
   },
-  "supplemental": [
+  "courseReview": [
+    {
+      "course": "Learning Bash Scripting",
+      "slug": "learning-bash-scripting-26210777",
+      "lessonsReviewed": 40,
+      "captionsReviewed": 3040,
+      "linkedLessons": 8,
+      "linkedNotes": 11
+    },
+    {
+      "course": "Découvrir l’écriture de scripts en Bash",
+      "slug": "decouvrir-l-ecriture-de-scripts-en-bash",
+      "lessonsReviewed": 23,
+      "captionsReviewed": 2079,
+      "linkedLessons": 3,
+      "linkedNotes": 4
+    }
+  ],
+  "inlineInput": [
     {
       "id": "here-document",
       "title": "Read a block up to a delimiter",
@@ -802,9 +823,11 @@
           "lesson": "Pipes and redirections",
           "timestamp": "5:01",
           "url": "https://www.linkedin.com/learning/learning-bash-scripting-26210777/pipes-and-redirections?seekTo=301",
-          "teaches": "Introduces two less-than signs and the delimiter that bounds the input block.",
-          "manual": "https://www.gnu.org/software/bash/manual/bash.html#Here-Documents",
-          "verifiedBy": "Publisher WebVTT cue at 5:01.090 and lesson player seek at 5:01"
+          "teaches": "With `<<`, the shell passes the lines up to a delimiter to the command as standard input.",
+          "captionStartMs": 301090,
+          "kind": "study note",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Software%20Development/Learning%20Bash%20Scripting.md?plain=1#L32",
+          "manual": "https://www.gnu.org/software/bash/manual/bash.html#Here-Documents"
         }
       ]
     },
@@ -825,9 +848,11 @@
           "lesson": "Pipes and redirections",
           "timestamp": "5:44",
           "url": "https://www.linkedin.com/learning/learning-bash-scripting-26210777/pipes-and-redirections?seekTo=344",
-          "teaches": "Explains how the dash form strips leading tabs and preserves spaces. The GNU Bash manual specifies the delimiter quoting rules.",
-          "manual": "https://www.gnu.org/software/bash/manual/bash.html#Here-Documents",
-          "verifiedBy": "Publisher WebVTT cue at 5:44.470"
+          "teaches": "The `<<-` form removes leading tab characters from the supplied block. Space indentation stays in the input.",
+          "captionStartMs": 344470,
+          "kind": "study note",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Software%20Development/Learning%20Bash%20Scripting.md?plain=1#L33",
+          "manual": "https://www.gnu.org/software/bash/manual/bash.html#Here-Documents"
         }
       ]
     },
@@ -848,9 +873,73 @@
           "lesson": "Traiter une liste",
           "timestamp": "1:34",
           "url": "https://www.linkedin.com/learning/decouvrir-l-ecriture-de-scripts-en-bash/traiter-une-liste?seekTo=94",
-          "teaches": "The French-language lesson uses triple chevrons to pass a list to read. The GNU Bash manual specifies expansion and newline behavior.",
-          "manual": "https://www.gnu.org/software/bash/manual/bash.html#Here-Strings",
-          "verifiedBy": "Interactive caption jump and direct lesson link at 1:34"
+          "teaches": "The `<<<` here-string passes a shell value into `read`. The example uses one value holding a delimiter-separated list.",
+          "captionStartMs": 94457,
+          "kind": "study note",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Software%20Development/D%C3%A9couvrir%20l%E2%80%99%C3%A9criture%20de%20scripts%20en%20Bash.md?plain=1#L75",
+          "manual": "https://www.gnu.org/software/bash/manual/bash.html#Here-Strings"
+        }
+      ]
+    }
+  ],
+  "followUp": [
+    {
+      "id": "read-prompt",
+      "title": "Prompt for terminal input and hide typed characters",
+      "related": "c20-concept-4",
+      "addition": "On a terminal, `read -p` displays a prompt and `-s` suppresses keystroke echo. Enter a sample label. The command prints its length only.",
+      "code": "IFS= read -r -s -p 'Sample label: ' label && printf '\\nLength: %s\\n' \"${#label}\"",
+      "sources": [
+        {
+          "course": "Learning Bash Scripting",
+          "lesson": "Getting input during execution",
+          "timestamp": "1:06",
+          "url": "https://www.linkedin.com/learning/learning-bash-scripting-26210777/getting-input-during-execution?seekTo=66",
+          "teaches": "On a terminal, `read -s` hides typed characters. The next example adds an inline prompt with `read -p`.",
+          "captionStartMs": 66030,
+          "kind": "study note",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Software%20Development/Learning%20Bash%20Scripting.md?plain=1#L112",
+          "manual": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
+        }
+      ]
+    },
+    {
+      "id": "read-edit",
+      "title": "Offer an editable value at a terminal prompt",
+      "related": "c20-concept-4",
+      "addition": "Bash uses Readline with `read -e`. The `-i` option places an editable starting value in the input buffer. Press Enter to accept it or edit it before submitting.",
+      "code": "IFS= read -r -e -i 'draft' -p 'Label: ' label && printf '%s\\n' \"$label\"",
+      "sources": [
+        {
+          "course": "Learning Bash Scripting",
+          "lesson": "Ensuring a response",
+          "timestamp": "0:35",
+          "url": "https://www.linkedin.com/learning/learning-bash-scripting-26210777/ensuring-a-response?seekTo=35",
+          "teaches": "Combine `read -e`, `-p`, and `-i` to open a terminal prompt with editable initial text.",
+          "captionStartMs": 35520,
+          "kind": "study note",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Software%20Development/Learning%20Bash%20Scripting.md?plain=1#L119",
+          "manual": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
+        }
+      ]
+    },
+    {
+      "id": "printf-time",
+      "title": "Format an epoch timestamp with Bash printf",
+      "related": "c09-concept-2",
+      "addition": "The `%(format)T` conversion formats epoch seconds in the current time zone. Set `TZ` for predictable output. This example prints `1970-01-01T00:00:00Z`.",
+      "code": "TZ=UTC0 printf '%(%Y-%m-%dT%H:%M:%SZ)T\\n' 0",
+      "sources": [
+        {
+          "course": "Learning Bash Scripting",
+          "lesson": "Formatting output with printf",
+          "timestamp": "3:51",
+          "url": "https://www.linkedin.com/learning/learning-bash-scripting-26210777/formatting-output-with-printf?seekTo=231",
+          "teaches": "Bash `printf` uses `%(format)T` to turn an epoch-second argument into a formatted date or time.",
+          "captionStartMs": 231370,
+          "kind": "study note",
+          "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Software%20Development/Learning%20Bash%20Scripting.md?plain=1#L74",
+          "manual": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
         }
       ]
     }

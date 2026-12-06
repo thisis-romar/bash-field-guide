@@ -35,7 +35,7 @@ The retrieval output is a review queue. Inspect the candidate captions before ad
 
 ## Repeat the coverage audit
 
-The follow-up audit indexes every available caption and runs the query groups in `coverage-queries.tsv`.
+The follow-up audit indexes every available caption and the reviewed study notes. It runs the query groups in `coverage-queries.tsv`.
 Its findings connect each new teaching scene to a reproduced guest example, earlier related scenes,
 and the exact LinkedIn Learning caption anchor. `coverage.json` publishes the reviewed conclusions,
 and the retrieval queue is a local review file.
@@ -49,6 +49,8 @@ guest inputs, expected results, and demo narration. Supply `--reuse /path/to/pre
 narrator to preserve verified voice files whose chapter scripts still match. The combined recording
 appends the new chapters after the original course clock.
 
-Chapter 23 adds input redirection from inline blocks and values. The supplemental records in
-`coverage.json` use independently verified LinkedIn Learning lesson timestamps and GNU Bash
-manual anchors. The pinned-vault scan and its 28 findings use the original vault commit.
+Chapter 23 covers input redirection from inline blocks and values. Its sources are study notes
+in the pinned vault with LinkedIn Learning playback times and GNU Bash manual links.
+To recheck all of the study-note timestamps against the original lesson captions, add
+`--course-exports /path/to/extractor/output` to the audit command. The export directory
+contains the two course folders with `toc.json` and SRT files.
