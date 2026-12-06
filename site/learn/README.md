@@ -1,0 +1,34 @@
+# Bash Learning Path
+
+The course lives at `/learn/v2/`. It follows a reporting CLI from reading a single log to checking inputs, collecting bounded worker results, and publishing one complete file. The earlier videos and their timestamp links remain available at their original URLs. Anchors from the old front page open in `previous-guide.html`.
+
+## Author and verify a chapter
+
+- Edit the teaching scenes in `curriculum.toml`. Each scene links the narration, on-screen command, diagram state, and topics. `demo-narration.toml` contains the scripts for the browser demonstrations.
+- Run the terminal verification from the root of the repository. The GNU Bash guest captures the demonstrated commands' standard output, standard error, and status. It also runs the project tests.
+- Keep the source lesson clock separate from the chapter clock. `sources.json` connects reviewed transcript passages to teaching topics, and `figure-map.json` places source images from `site/figures.json` into specific scenes.
+- Render the voice pack with the pinned [SpeechKit adapter](https://github.com/EMBLEM-NLP/speechkit-voice-tts-offline-pipeline/tree/22fd8b99e4e3e5d787e9cdfe31b680684a98d9b2), its local runtime, and an environment that meets its documented requirements. Each clip is generated at its intended cadence, retains a quiet edge, and gets an exact sample range in the pack.
+
+```sh
+python site/learn/narrate.py --speechkit /path/to/speechkit \
+  --runtime /path/to/runtime --python /path/to/voice/python \
+  --cache /path/to/voice-cache --output /path/to/learning-voice
+```
+
+The Pages workflow checks the immutable voice pack and the guest inputs. The edition reuses the pinned GSAP easing samples and D3 path geometry from `site/motion`. The renderer composes diagrams and real terminal results, then packages captions and audio with FFmpeg. Install Pillow and the DejaVu fonts for rendering. `FFMPEG` and `MOTION_FONTS` can select local installations.
+
+```sh
+python site/learn/media.py public /path/to/learning-voice --jobs 2
+python site/learn/verify.py public /path/to/learning-voice --jobs 2
+python site/learn/build.py public
+```
+
+## Recheck the sources
+
+Run the portable-shell course query through the extractor's Graph Ask workflow. Use its `answer.json` and a clean checkout of the vault at the same pinned commit. The audit checks topic-shaped passages throughout the available transcripts and resolves the registry's citations at the corresponding caption lines.
+
+```sh
+python site/learn/audit.py /path/to/pinned-vault /path/to/answer.json /path/to/audit.json
+```
+
+The retrieval output is a review queue. Inspect the candidate captions before adding citations to `sources.json`. Update a lesson's concept map and keep its source-course title, lesson title, video offset, and pinned caption line together.

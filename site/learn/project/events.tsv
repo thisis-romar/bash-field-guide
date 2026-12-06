@@ -1,0 +1,3 @@
+api	ok	ready
+web	fail	timed out
+api	ok	retried
