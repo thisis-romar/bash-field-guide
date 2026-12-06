@@ -12,7 +12,7 @@ import threading
 from pathlib import Path
 
 from guest import guide_data
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 HERE = Path(__file__).resolve().parent
 
@@ -20,6 +20,55 @@ HERE = Path(__file__).resolve().parent
 class QuietServer(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+
+def verify_typing(browser, base_url, demos):
+    game = browser.new_page()
+    game.goto(base_url + "index.html?example=redirect")
+    demo = next(row for row in demos if row["id"] == "redirect")
+    first_code = demo["steps"][0]["code"]
+    editor = game.get_by_role("textbox", name="Your command")
+    expect(game.get_by_role("heading", name=demo["title"])).to_be_visible()
+    expect(game.get_by_role("link", name="Open Bash lab")).to_have_attribute(
+        "href", "lab.html?example=redirect"
+    )
+    editor.press("x")
+    expect(editor).to_have_attribute("aria-invalid", "true")
+    editor.press("Backspace")
+    editor.press_sequentially(first_code)
+    expect(editor).to_have_attribute("readonly", "")
+    expect(game.locator("#feedback")).to_have_text("Exact match. Round cleared.")
+    expect(game.locator("#result-output")).to_contain_text("warning")
+    editor.press("Enter")
+    expect(game.locator("#round-index")).to_have_text("Round 2 of 2")
+    game.get_by_role("button", name="Recall", exact=True).click()
+    expect(game.locator("#sample-code")).to_be_hidden()
+    game.get_by_role("button", name="Show example").click()
+    expect(game.locator("#sample-code")).to_be_visible()
+    game.reload()
+    expect(game.locator("#round-count")).to_contain_text("1 /")
+    expect(game.locator("#sample-code")).to_be_hidden()
+    game.goto(base_url + "index.html?term=caller")
+    game.get_by_role("button", name="Copy", exact=True).click()
+    expect(game.locator("#target")).to_contain_text("caller 0")
+    game.goto(base_url + "index.html?example=lab-01")
+    expect(game.locator("#examples")).to_have_value("lab-01")
+    game.close()
+
+    campaign = browser.new_page()
+    campaign.goto(base_url + "index.html?example=" + demos[0]["id"])
+    data = json.loads(campaign.locator("#typing-data").text_content())
+    rounds = [step for lesson in data["lessons"] for step in lesson["rounds"]]
+    assert len(rounds) == sum(len(demo["steps"]) for demo in demos)
+    editor = campaign.get_by_role("textbox", name="Your command")
+    for step in rounds:
+        editor.fill(step["code"])
+        expect(editor).to_have_attribute("readonly", "")
+        editor.press("Enter")
+    expect(campaign.locator("#round-count")).to_have_text(f"{len(rounds)} / {len(rounds)}")
+    expect(campaign.locator("#term-count")).to_have_text(f'{len(data["terms"])} / {len(data["terms"])}')
+    campaign.close()
+    print(f"Typing game: all {len(rounds)} rounds cleared in Chromium.")
 
 
 def verify(public):
@@ -42,10 +91,10 @@ def verify(public):
             browser = pw.chromium.launch(
                 executable_path=os.getenv("CHROME_BIN") or None
             )
+            base_url = f"http://127.0.0.1:{server.server_port}/terminal/"
+            verify_typing(browser, base_url, demos)
             tab = browser.new_page()
-            tab.goto(
-                f"http://127.0.0.1:{server.server_port}/terminal/index.html?example=resolution"
-            )
+            tab.goto(base_url + "lab.html?example=resolution")
             tab.get_by_role("button", name="Start Bash").click()
             tab.wait_for_function(
                 "window.bashLab && bashLab.read().includes('bash$ ')", timeout=130000

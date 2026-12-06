@@ -140,7 +140,7 @@ def film_page(ch):
 <source src="{stem}.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="{stem}.vtt">
 {link(stem + ".mp4", "Open the chapter video")}</video>
 <div class="links video-links">{link(stem + ".mp4", "MP4 video")} {link(stem + ".vtt", "English captions")}
-{link(f"video-text-{n:02}.html", "Video transcript")} {link("terminal/index.html", "Browser Bash lab")} {link("command-index.html", "Command index")} {link("videos.html", "All 22 videos")}</div>
+{link(f"video-text-{n:02}.html", "Video transcript")} {link("terminal/index.html", "Bash typing game")} {link("terminal/lab.html", "Browser Bash lab")} {link("command-index.html", "Command index")} {link("videos.html", "All 22 videos")}</div>
 <div id="demo-now" hidden></div><div id="source-now" hidden></div><div id="figure-now" hidden></div>
 <h2>{"Jump to a course" if ch["courses"] else "Jump to a concept"}</h2><ol class="film-chapters">{contents}</ol>
 <details><summary>{source_heading}</summary><ul>{sources}</ul></details>
@@ -188,7 +188,7 @@ def publish(public):
         items.append(
             f'<li><a href="{filename(n)}"><span class="meta">{n:02}</span><strong>{text(ch["title"])}</strong><span class="runtime">{clock(ch["duration_ms"])}</span></a></li>'
         )
-    body = '<h1>Chapter videos</h1><p class="intro">Watch the diagrams, original lesson figures and verified GNU Bash sessions. Each video includes SpeechKit narration, English captions and a timestamped transcript. Try a demonstration in the <a href="terminal/index.html">browser Bash lab</a> or <a href="command-index.html">find a command</a>.</p>'
+    body = '<h1>Chapter videos</h1><p class="intro">Watch the diagrams, original lesson figures and verified GNU Bash sessions. Each video includes SpeechKit narration, English captions and a timestamped transcript. Practice a command in the <a href="terminal/index.html">Bash typing game</a> or run it in the <a href="terminal/lab.html">browser Bash lab</a>.</p>'
     body += complete_player(public, chapters)
     body += '<h2>Learn Bash</h2><ol class="film-index">' + "".join(items[:16]) + "</ol>"
     body += (

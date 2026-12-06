@@ -2,7 +2,11 @@
 
 This edition supports the Bash command set exposed by the shipped interpreter. The guest runs GNU Bash 5.3.3 on Alpine Linux 6.18.60 in v86. xterm.js supplies the terminal and forwards keys to a real serial TTY. The VM uses memory on the visitor’s device. The public pages serve the JavaScript, WebAssembly, firmware, kernel and guest filesystem from the same origin. [v86 and its serial examples](https://github.com/copy/v86#examples) · [xterm.js](https://xtermjs.org/)
 
-The 36 video demonstrations cover the 61 builtins and 22 reserved words returned by the guest’s own `compgen -b` and `compgen -k`. Standard utilities used in the examples, including awk, grep, sort and uniq, come from the guest. The same terminal can run each of the 16 original labs and five advanced experiments. [Command index](https://thisis-romar.github.io/bash-field-guide/command-index.html) · [Run Bash](https://thisis-romar.github.io/bash-field-guide/terminal/)
+The 36 video demonstrations cover the 61 builtins and 22 reserved words returned by the guest’s own `compgen -b` and `compgen -k`. Standard utilities used in the examples, including awk, grep, sort and uniq, come from the guest. The same terminal can run each of the 16 original labs and five advanced experiments. [Command index](https://thisis-romar.github.io/bash-field-guide/command-index.html) · [Run Bash](https://thisis-romar.github.io/bash-field-guide/terminal/lab.html)
+
+## Bash typing game
+
+The 36 demonstrations supply 79 typing rounds. Copy mode shows the example and Recall mode starts with a clue. The game checks spaces, punctuation and line breaks, then shows the example’s expected output. The practice library lists every builtin and reserved word from the guest. Progress stays in the browser. To execute a demonstration with its setup and fixtures, use **Open Bash lab**. [Play the typing game](https://thisis-romar.github.io/bash-field-guide/terminal/)
 
 ## How the recordings are validated
 

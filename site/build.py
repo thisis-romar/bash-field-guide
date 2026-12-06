@@ -140,9 +140,12 @@ def build(public):
             raise ValueError(f"Expected one guide link matching {original}")
         guide = guide.replace(original, published)
 
-    video_nav = '<a href="videos.html">Chapter videos</a><a href="terminal/index.html">Browser Bash lab</a>'
+    video_nav = '<a href="videos.html">Chapter videos</a><a href="terminal/index.html">Bash typing game</a><a href="terminal/lab.html">Browser Bash lab</a>'
+    original_video_nav = '<a href="videos.html">Chapter videos</a><a href="terminal/index.html">Browser Bash lab</a>'
     former_video_nav = '<a href="videos.html">Chapter videos</a>'
-    if video_nav not in guide and former_video_nav in guide:
+    if original_video_nav in guide:
+        guide = guide.replace(original_video_nav, video_nav, 1)
+    elif video_nav not in guide and former_video_nav in guide:
         guide = guide.replace(former_video_nav,video_nav,1)
     if video_nav not in guide:
         anchor = '<a href="chapters.html">Chapter audio</a>'

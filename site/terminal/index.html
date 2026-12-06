@@ -3,43 +3,120 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Browser Bash lab · Bash field guide</title>
-    <link rel="stylesheet" href="../reader.css" />
-    <link rel="stylesheet" href="xterm.css" />
-    <link rel="stylesheet" href="terminal.css" />
-    <script defer src="libv86.js"></script>
-    <script defer src="xterm.js"></script>
-    <script defer src="terminal.js"></script>
+    <meta name="description" content="Learn Bash through interactive typing rounds from the Bash field guide." />
+    <title>Bash typing game · Bash field guide</title>
+    <link rel="stylesheet" href="typing.css" />
+    <script id="typing-data" type="application/json">null</script>
+    <script defer src="typing.js"></script>
   </head>
   <body>
-    <header>
-      <div class="wrap bar">
-        <a class="brand" href="../"><span>$</span> Bash field guide</a>
-        <nav>
-          <a href="../videos.html">Chapter videos</a
-          ><a href="../command-index.html">Command index</a>
+    <a class="skip-link" href="#practice">Skip to practice</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="../">
+          <span class="brand-icon" aria-hidden="true">&gt;_</span>Bash field guide
+        </a>
+        <nav aria-label="Guide views">
+          <a href="../videos.html">Videos</a>
+          <a href="../command-index.html">Command index</a>
+          <a class="lab-link" id="lab-link" href="lab.html">Open Bash lab</a>
         </nav>
       </div>
     </header>
-    <main class="wrap">
-      <h1>Browser Bash lab</h1>
-      <p>
-        Run GNU Bash 5.3.3 in a Linux guest on this device. Start the terminal
-        to use the exercises from the videos or type your own commands. Its
-        files last for this session.
-      </p>
-      <div class="lab-actions">
-        <button id="start">Start Bash</button
-        ><label for="examples">Example</label
-        ><select id="examples"></select>
-        <button id="run" disabled>Run example</button>
+    <main class="shell">
+      <div class="intro">
+        <h1>Bash typing game</h1>
+        <p>Learn Bash one command at a time. Copy real examples, then try typing them from memory.</p>
       </div>
-      <p id="status" role="status">Ready to start.</p>
-      <div id="terminal" aria-label="Interactive GNU Bash terminal"></div>
-      <p class="links">
-        <a href="validation.json">Browser validation results</a>
-        <a href="NOTICE.txt">Runtime sources</a>
-      </p>
+      <noscript><p>Enable JavaScript to play the typing game.</p></noscript>
+      <p id="load-error" role="alert" hidden>The typing lessons could not be loaded. <a href="lab.html">Open the Bash lab</a>.</p>
+      <div id="game" hidden>
+        <section class="stats" aria-label="Game progress">
+          <div class="stat">
+            <span class="stat-label" id="rounds-label">Rounds cleared</span>
+            <strong id="round-count"></strong>
+            <progress id="course-progress" aria-labelledby="rounds-label"></progress>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Bash terms practiced</span>
+            <strong id="term-count"></strong>
+            <span class="stat-detail">Builtins and reserved words</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Clean streak</span>
+            <strong id="streak"></strong>
+            <span class="stat-detail" id="best-streak"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Round accuracy</span>
+            <strong id="accuracy">—</strong>
+            <span class="stat-detail">Correct characters typed</span>
+          </div>
+        </section>
+        <div class="layout">
+          <section id="practice" class="panel practice" aria-labelledby="lesson-title" tabindex="-1">
+            <div class="practice-top">
+              <p class="round-index" id="round-index"></p>
+              <div class="segmented" role="group" aria-label="Typing mode">
+                <button type="button" id="copy-mode" aria-pressed="true">Copy</button>
+                <button type="button" id="recall-mode" aria-pressed="false">Recall</button>
+              </div>
+            </div>
+            <h2 id="lesson-title"></h2>
+            <p id="clue" class="clue"></p>
+            <div class="sample">
+              <div class="sample-header">
+                <span id="sample-label">Example</span>
+                <button class="quiet-button" type="button" id="hint" hidden>Show example</button>
+              </div>
+              <div class="sample-body">
+                <span class="prompt" aria-hidden="true">$</span>
+                <pre id="sample-code" aria-labelledby="sample-label"><code id="target"></code></pre>
+                <p id="recall-clue" hidden>Use the clue to recall the command.</p>
+              </div>
+            </div>
+            <label class="command-label" for="command">Your command</label>
+            <textarea id="command" rows="2" spellcheck="false" autocomplete="off" autocorrect="off"
+              autocapitalize="off" aria-describedby="typing-instructions"></textarea>
+            <div class="feedback-line">
+              <p id="feedback" role="status" aria-atomic="true"></p>
+              <output id="characters" aria-label="Characters matched" aria-live="off"></output>
+            </div>
+            <p class="typing-instructions" id="typing-instructions"></p>
+            <div class="actions">
+              <button type="button" id="previous" class="secondary">Previous</button>
+              <button type="button" id="retry" class="secondary">Retry</button>
+              <button type="button" id="next" class="primary">Skip round</button>
+            </div>
+            <section id="result" class="result" aria-labelledby="result-title" hidden>
+              <h3 id="result-title">Expected output</h3>
+              <pre id="result-output"></pre>
+              <p id="no-output">This example produces no output.</p>
+            </section>
+            <details id="reference" class="reference" hidden>
+              <summary>Commands in this round</summary>
+              <dl id="definitions"></dl>
+            </details>
+            <details id="setup" class="reference" hidden>
+              <summary>Example setup</summary>
+              <pre id="setup-code"></pre>
+            </details>
+          </section>
+          <aside class="panel library" aria-labelledby="library-title">
+            <div class="library-header">
+              <h2 id="library-title">Practice library</h2>
+              <div class="segmented library-tabs" role="group" aria-label="Practice library view">
+                <button type="button" id="lessons-view" aria-pressed="true">Lessons</button>
+                <button type="button" id="commands-view" aria-pressed="false">Bash terms</button>
+              </div>
+              <label class="visually-hidden" for="search">Search the practice library</label>
+              <input id="search" type="search" placeholder="Find a lesson or command" autocomplete="off" />
+              <p id="library-count" class="library-count" aria-live="polite"></p>
+            </div>
+            <ul id="library-list" class="library-list"></ul>
+          </aside>
+        </div>
+      </div>
     </main>
   </body>
 </html>

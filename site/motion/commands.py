@@ -2,6 +2,7 @@
 
 import json
 from html import escape, unescape
+from urllib.parse import quote
 
 # Step numbers select the spoken explanation for the term, even for punctuation.
 PLACEMENT = {
@@ -67,7 +68,9 @@ def render(public, chapters, shell, clock):
                 d, s = steps[a]
                 if s is d["steps"][0]:
                     body.append(
-                        f'<h2 id="demo-{d["id"]}">{escape(d["title"])}</h2><p><a href="terminal/index.html?example={d["id"]}">Run this example in Bash</a></p>'
+                        f'<h2 id="demo-{d["id"]}">{escape(d["title"])}</h2><p class="links">'
+                        f'<a href="terminal/index.html?example={d["id"]}">Type this example</a>'
+                        f'<a href="terminal/lab.html?example={d["id"]}">Run this example in Bash</a></p>'
                     )
                     if d["setup"]:
                         body.append(
@@ -135,7 +138,9 @@ def render(public, chapters, shell, clock):
     if set(refs) != set(proof["builtins"] + proof["keywords"]):
         raise ValueError("Incomplete command index")
     body = [
-        '<h1>Bash command index</h1><p>Jump to a command’s spoken explanation or run the corresponding demonstration in the <a href="terminal/index.html">browser Bash lab</a>.</p>'
+        '<h1>Bash command index</h1><p>Practice a builtin or reserved word in the '
+        '<a href="terminal/index.html">Bash typing game</a>, listen to its spoken explanation, '
+        'or run the demonstration in the <a href="terminal/lab.html">browser Bash lab</a>.</p>'
     ]
     for title, field in [
         ("61 builtins", "builtins"),
@@ -145,7 +150,9 @@ def render(public, chapters, shell, clock):
         for term in proof[field]:
             n, title_, ident, url, stamp = refs[term][0]
             body.append(
-                f'<li><code>{escape(term)}</code><span><a href="{url}">Chapter {n:02} · {stamp}</a> · {escape(title_)}</span><a href="terminal/index.html?example={ident}">Run example</a></li>'
+                f'<li><code>{escape(term)}</code><span><a href="{url}">Chapter {n:02} · {stamp}</a> · {escape(title_)}</span>'
+                f'<span class="links"><a href="terminal/index.html?term={quote(term, safe="")}">Practice</a>'
+                f'<a href="terminal/lab.html?example={ident}">Run example</a></span></li>'
             )
         body.append("</ul>")
     body.append(

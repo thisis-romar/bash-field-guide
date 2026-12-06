@@ -8,6 +8,7 @@ import tarfile
 from pathlib import Path
 
 from guest import build, guide_data
+from typing_game import publish_game
 
 HERE = Path(__file__).resolve().parent
 
@@ -53,7 +54,7 @@ def install(inputs, public):
         dest / "root.cpio.gz",
     )
     for name in (
-        "index.html",
+        "lab.html",
         "terminal.js",
         "terminal.css",
         "NOTICE.txt",
@@ -69,19 +70,23 @@ def install(inputs, public):
         }
         for d in exercises
     ]
+    shell_only = []
     for code, label, field in (
         ("lab", "Chapter labs", "labs"),
         ("extra", "Advanced experiments", "experiments"),
     ):
         for n, l in enumerate(source[field], 1):
+            ident = f"{code}-{n:02}"
+            shell_only.append(ident)
             choices.append(
                 {
-                    "id": f"{code}-{n:02}",
+                    "id": ident,
                     "title": l.get("labTitle", l["title"]),
                     "group": label,
                 }
             )
     (dest / "examples.json").write_text(json.dumps(choices, ensure_ascii=False))
+    publish_game(exercises, source, shell_only, dest)
 
 
 if __name__ == "__main__":
