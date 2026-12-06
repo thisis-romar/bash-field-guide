@@ -8,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RATE = 22_050
-VAULT = "a5cc0c7ac9d740049aa6f4552b299e38132abfda"
+VAULT = "9f1cba61e29a4e1c4a7a47dd2465ed482abdc391"
 SPEECHKIT = "22fd8b99e4e3e5d787e9cdfe31b680684a98d9b2"
 PRONUNCIATION = {
     "awk": "awk",

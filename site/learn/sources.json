@@ -1,11 +1,11 @@
 {
-  "vaultCommit": "a5cc0c7ac9d740049aa6f4552b299e38132abfda",
+  "vaultCommit": "9f1cba61e29a4e1c4a7a47dd2465ed482abdc391",
   "counts": {
-    "courses": 1719,
-    "lessons": 46523,
+    "courses": 1721,
+    "lessons": 46586,
     "transcribed": 46263,
     "captionBlocks": 146408,
-    "transcriptsUnavailable": 260
+    "transcriptsUnavailable": 323
   },
   "graphRun": "https://github.com/thisis-romar/linkedin-learning-extractor/actions/runs/47612927164",
   "graphCourses": 39,
@@ -16,7 +16,7 @@
       "lesson": "Using TMUX on Linux",
       "timestamp": "0:05",
       "url": "https://www.linkedin.com/learning/ai-orchestration-designing-the-prototype-architecture-and-data-strategy/using-tmux-on-linux?seekTo=5",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Artificial%20Intelligence%20%28AI%29/AI%20Orchestration-%20Designing%20the%20Prototype%20Architecture%20and%20Data%20Strategy.md?plain=1#L505",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Artificial%20Intelligence%20%28AI%29/AI%20Orchestration-%20Designing%20the%20Prototype%20Architecture%20and%20Data%20Strategy.md?plain=1#L505",
       "teaches": "Shows how to keep terminal work running across a disconnect and reattach to the session."
     },
     {
@@ -25,7 +25,7 @@
       "lesson": "Troubleshooting AWS CLI issues",
       "timestamp": "3:09",
       "url": "https://www.linkedin.com/learning/aws-for-developers-cli-tips/troubleshooting-aws-cli-issues?seekTo=189",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Artificial%20Intelligence%20%28AI%29/AWS%20for%20Developers-%20CLI%20Tips.md?plain=1#L580",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Artificial%20Intelligence%20%28AI%29/AWS%20for%20Developers-%20CLI%20Tips.md?plain=1#L580",
       "teaches": "Diagnoses why an installed executable cannot be launched and demonstrates checking or adding execute permission."
     },
     {
@@ -34,7 +34,7 @@
       "lesson": "Configuring Google’s Speech library",
       "timestamp": "0:53",
       "url": "https://www.linkedin.com/learning/building-a-video-transcriber-with-node-js-and-google-ai-speech-to-text-api/configuring-google-s-speech-library?seekTo=53",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Artificial%20Intelligence%20%28AI%29/Building%20a%20Video%20Transcriber%20with%20Node.js%20and%20Google%20AI%20Speech-To-Text%20API.md?plain=1#L367",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Artificial%20Intelligence%20%28AI%29/Building%20a%20Video%20Transcriber%20with%20Node.js%20and%20Google%20AI%20Speech-To-Text%20API.md?plain=1#L367",
       "teaches": "Uses export to supply a configuration path through the environment to the program using the speech library."
     },
     {
@@ -43,7 +43,7 @@
       "lesson": "Introduction to the tracking UI",
       "timestamp": "1:35",
       "url": "https://www.linkedin.com/learning/mlops-tools-mlflow-and-hugging-face/introduction-to-the-tracking-ui?seekTo=95",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Artificial%20Intelligence%20%28AI%29/MLOps%20Tools-%20MLflow%20and%20Hugging%20Face.md?plain=1#L196",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Artificial%20Intelligence%20%28AI%29/MLOps%20Tools-%20MLflow%20and%20Hugging%20Face.md?plain=1#L196",
       "teaches": "Sets an MLflow experiment through an exported variable, then launches the Python job from that shell."
     },
     {
@@ -52,7 +52,7 @@
       "lesson": "Test ride with the text-to-speech API",
       "timestamp": "0:00",
       "url": "https://www.linkedin.com/learning/openai-api-speech/test-ride-with-the-text-to-speech-api?seekTo=0",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Artificial%20Intelligence%20%28AI%29/OpenAI%20API-%20Speech.md?plain=1#L178",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Artificial%20Intelligence%20%28AI%29/OpenAI%20API-%20Speech.md?plain=1#L178",
       "teaches": "Explains why an independent terminal session still needs its own exported setting."
     },
     {
@@ -61,7 +61,7 @@
       "lesson": "EC2 user data",
       "timestamp": "0:01",
       "url": "https://www.linkedin.com/learning/amazon-ec2-essential-training/ec2-user-data?seekTo=1",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Cloud%20Computing/Amazon%20EC2%20Essential%20Training.md?plain=1#L556",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Cloud%20Computing/Amazon%20EC2%20Essential%20Training.md?plain=1#L556",
       "teaches": "Explains how EC2 runs Linux shell startup scripts at launch with a separate execution context and elevated user."
     },
     {
@@ -70,7 +70,7 @@
       "lesson": "Connect to the EC2 instance",
       "timestamp": "1:37",
       "url": "https://www.linkedin.com/learning/aws-essential-training-for-administrators-2022/connect-to-the-ec2-instance?seekTo=97",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Cloud%20Computing/Aws%20Essential%20Training%20For%20Administrators.md?plain=1#L409",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Cloud%20Computing/Aws%20Essential%20Training%20For%20Administrators.md?plain=1#L409",
       "teaches": "Uses an octal mode to make a locally held identity file readable only by its owner."
     },
     {
@@ -79,7 +79,7 @@
       "lesson": "Tool: Keeping secrets with git-secrets",
       "timestamp": "1:35",
       "url": "https://www.linkedin.com/learning/devsecops-building-a-secure-continuous-delivery-pipeline/tool-keeping-secrets-with-git-secrets?seekTo=95",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Cybersecurity/DevSecOps-%20Building%20a%20Secure%20Continuous%20Delivery%20Pipeline.md?plain=1#L228",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Cybersecurity/DevSecOps-%20Building%20a%20Secure%20Continuous%20Delivery%20Pipeline.md?plain=1#L228",
       "teaches": "Uses echo $? to read the previous command’s status and explains why CI stops on a failed defensive check."
     },
     {
@@ -88,7 +88,7 @@
       "lesson": "Firewall logs",
       "timestamp": "2:44",
       "url": "https://www.linkedin.com/learning/network-forensics-23931106/firewall-logs?seekTo=164",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Cybersecurity/Network%20Forensics.md?plain=1#L509",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Cybersecurity/Network%20Forensics.md?plain=1#L509",
       "teaches": "Pipes a live tail stream into grep to watch only matching firewall log entries."
     },
     {
@@ -97,7 +97,7 @@
       "lesson": "Process management hands-on",
       "timestamp": "0:36",
       "url": "https://www.linkedin.com/learning/operating-system-forensics-24652677/process-management-hands-on?seekTo=36",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Cybersecurity/Operating%20System%20Forensics.md?plain=1#L206",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Cybersecurity/Operating%20System%20Forensics.md?plain=1#L206",
       "teaches": "Pipes a Linux process listing into a case-insensitive grep filter for Apache."
     },
     {
@@ -106,7 +106,7 @@
       "lesson": "Setting up the project database",
       "timestamp": "1:35",
       "url": "https://www.linkedin.com/learning/php-techniques-pagination/setting-up-the-project-database?seekTo=95",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Cybersecurity/PHP%20Techniques-%20Pagination.md?plain=1#L197",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Cybersecurity/PHP%20Techniques-%20Pagination.md?plain=1#L197",
       "teaches": "Uses < and a filename to load a SQL file through the MySQL client."
     },
     {
@@ -115,7 +115,7 @@
       "lesson": "File permissions",
       "timestamp": "1:35",
       "url": "https://www.linkedin.com/learning/php-techniques-working-with-files-and-directories/file-permissions?seekTo=95",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Cybersecurity/PHP%20Techniques-%20Working%20with%20Files%20and%20Directories.md?plain=1#L252",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Cybersecurity/PHP%20Techniques-%20Working%20with%20Files%20and%20Directories.md?plain=1#L252",
       "teaches": "Explains the owner, group, and other permission triplets and how symbolic chmod changes them."
     },
     {
@@ -124,7 +124,7 @@
       "lesson": "Creating the database table",
       "timestamp": "1:35",
       "url": "https://www.linkedin.com/learning/php-user-authentication/creating-the-database-table?seekTo=95",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Cybersecurity/PHP-%20User%20Authentication.md?plain=1#L172",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Cybersecurity/PHP-%20User%20Authentication.md?plain=1#L172",
       "teaches": "Uses < to feed a schema file into the MySQL command’s standard input."
     },
     {
@@ -133,7 +133,7 @@
       "lesson": "Building the data pipeline",
       "timestamp": "3:13",
       "url": "https://www.linkedin.com/learning/advanced-sql-project-design-and-manage-a-database/building-the-data-pipeline?seekTo=193",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Data%20Science/Advanced%20SQL%20Project-%20Design%20and%20Manage%20a%20Database.md?plain=1#L426",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Data%20Science/Advanced%20SQL%20Project-%20Design%20and%20Manage%20a%20Database.md?plain=1#L426",
       "teaches": "Makes an ETL shell script executable with chmod +x. The next caption runs it by relative path."
     },
     {
@@ -142,7 +142,7 @@
       "lesson": "Basic setup for the transformation pipeline",
       "timestamp": "0:01",
       "url": "https://www.linkedin.com/learning/data-engineering-pipeline-management-with-apache-airflow/basic-setup-for-the-transformation-pipeline?seekTo=1",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Data%20Science/Data%20Engineering%20Pipeline%20Management%20with%20Apache%20Airflow.md?plain=1#L686",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Data%20Science/Data%20Engineering%20Pipeline%20Management%20with%20Apache%20Airflow.md?plain=1#L686",
       "teaches": "Pipes airflow info through grep to check whether the Celery provider is installed."
     },
     {
@@ -151,7 +151,7 @@
       "lesson": "Loading CSV files",
       "timestamp": "1:32",
       "url": "https://www.linkedin.com/learning/data-science-foundations-python-scientific-stack-coderpad/loading-csv-files?seekTo=92",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Data%20Science/Data%20Science%20Foundations-%20Python%20Scientific%20Stack%20-CoderPad-.md?plain=1#L421",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Data%20Science/Data%20Science%20Foundations-%20Python%20Scientific%20Stack%20-CoderPad-.md?plain=1#L421",
       "teaches": "Uses head to inspect the first few lines and wc -l to count all lines from an interactive notebook."
     },
     {
@@ -160,7 +160,7 @@
       "lesson": "Reducing file size",
       "timestamp": "3:05",
       "url": "https://www.linkedin.com/learning/data-science-for-java-developers/reducing-file-size?seekTo=185",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Data%20Science/Data%20Science%20for%20Java%20Developers.md?plain=1#L436",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Data%20Science/Data%20Science%20for%20Java%20Developers.md?plain=1#L436",
       "teaches": "Uses the output redirect operator to write the first 100 lines of a dataset to a sample file."
     },
     {
@@ -169,7 +169,7 @@
       "lesson": "Scaffolding Java applications with Docker",
       "timestamp": "0:00",
       "url": "https://www.linkedin.com/learning/introduction-to-docker-for-java-developers/scaffolding-java-applications-with-docker?seekTo=0",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Data%20Science/Introduction%20to%20Docker%20for%20Java%20Developers.md?plain=1#L198",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Data%20Science/Introduction%20to%20Docker%20for%20Java%20Developers.md?plain=1#L198",
       "teaches": "Opens an interactive /bin/sh in a container and checks its files and working directory."
     },
     {
@@ -178,7 +178,7 @@
       "lesson": "Try it: Table and column description SQL commands",
       "timestamp": "0:02",
       "url": "https://www.linkedin.com/learning/practice-it-sql-joins/try-it-table-and-column-description-sql-commands?seekTo=2",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Data%20Science/Practice%20It-%20SQL%20Joins.md?plain=1#L241",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Data%20Science/Practice%20It-%20SQL%20Joins.md?plain=1#L241",
       "teaches": "Explains putting repeated setup commands into a reusable shell script for reruns."
     },
     {
@@ -187,7 +187,7 @@
       "lesson": "Node modules",
       "timestamp": "8:00",
       "url": "https://www.linkedin.com/learning/learning-full-stack-javascript-development-mongodb-node-and-react-15581237/node-modules?seekTo=480",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Database%20Management/Learning%20Full-Stack%20JavaScript%20Development-%20MongoDB%2C%20Node%2C%20and%20React.md?plain=1#L229",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Database%20Management/Learning%20Full-Stack%20JavaScript%20Development-%20MongoDB%2C%20Node%2C%20and%20React.md?plain=1#L229",
       "teaches": "Compares a variable assignment on a single server launch with exporting the value for subsequent commands in the shell."
     },
     {
@@ -196,7 +196,7 @@
       "lesson": "Set up a replica set with config files",
       "timestamp": "1:35",
       "url": "https://www.linkedin.com/learning/mongodb-essential-training/set-up-a-replica-set-with-config-files?seekTo=95",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Database%20Management/MongoDB%20Essential%20Training.md?plain=1#L338",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Database%20Management/MongoDB%20Essential%20Training.md?plain=1#L338",
       "teaches": "Describes using one shell expansion to supply several directory names to mkdir."
     },
     {
@@ -205,7 +205,7 @@
       "lesson": "Run scripts from the pipeline",
       "timestamp": "1:36",
       "url": "https://www.linkedin.com/learning/jenkins-essential-training-17420152/run-scripts-from-the-pipeline?seekTo=96",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/DevOps/Jenkins%20Essential%20Training.md?plain=1#L431",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/DevOps/Jenkins%20Essential%20Training.md?plain=1#L431",
       "teaches": "Shows how executable permissions and the working directory affect whether Jenkins can launch a script."
     },
     {
@@ -214,7 +214,7 @@
       "lesson": "kubie",
       "timestamp": "1:35",
       "url": "https://www.linkedin.com/learning/kubernetes-essential-tools/kubie?seekTo=95",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/DevOps/Kubernetes-%20Essential%20Tools.md?plain=1#L151",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/DevOps/Kubernetes-%20Essential%20Tools.md?plain=1#L151",
       "teaches": "Shows separate interactive shells retaining their own context and namespace."
     },
     {
@@ -223,7 +223,7 @@
       "lesson": "Using single character I/O",
       "timestamp": "1:34",
       "url": "https://www.linkedin.com/learning/complete-guide-to-c-programming-foundations/using-single-character-i-o?seekTo=94",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Hardware/Complete%20Guide%20to%20C%20Programming%20Foundations.md?plain=1#L1671",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Hardware/Complete%20Guide%20to%20C%20Programming%20Foundations.md?plain=1#L1671",
       "teaches": "Presses Ctrl+D to deliver end-of-input to a program reading from a Unix terminal."
     },
     {
@@ -232,7 +232,7 @@
       "lesson": "Create a MySQL database",
       "timestamp": "0:00",
       "url": "https://www.linkedin.com/learning/advanced-python-practical-database-examples/create-a-mysql-database?seekTo=0",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Software%20Development/Advanced%20Python-%20Practical%20Database%20Examples.md?plain=1#L194",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Software%20Development/Advanced%20Python-%20Practical%20Database%20Examples.md?plain=1#L194",
       "teaches": "Identifies the active shell and adds the MySQL binary directory to PATH so the executable can be found by name. The demo uses zsh."
     },
     {
@@ -241,7 +241,7 @@
       "lesson": "Basic ESLint configuration",
       "timestamp": "2:09",
       "url": "https://www.linkedin.com/learning/angular-testing-and-debugging-10201318/basic-eslint-configuration?seekTo=129",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Software%20Development/Angular-%20Testing%20and%20Debugging.md?plain=1#L934",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Software%20Development/Angular-%20Testing%20and%20Debugging.md?plain=1#L934",
       "teaches": "Explains how a nonzero process exit status stops a build and how a warning with a zero status allows it to continue."
     },
     {
@@ -250,7 +250,7 @@
       "lesson": "Setting environment variables",
       "timestamp": "1:34",
       "url": "https://www.linkedin.com/learning/end-to-end-javascript-testing-with-cypress-io-23936013/setting-environment-variables?seekTo=94",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Software%20Development/End-to-End%20JavaScript%20Testing%20with%20Cypress.io.md?plain=1#L521",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Software%20Development/End-to-End%20JavaScript%20Testing%20with%20Cypress.io.md?plain=1#L521",
       "teaches": "Exports a variable, checks it in the current shell, and launches Cypress with the setting inherited by the child process."
     },
     {
@@ -259,7 +259,7 @@
       "lesson": "Exploring the test runner command line interface",
       "timestamp": "1:34",
       "url": "https://www.linkedin.com/learning/learning-playwright/exploring-the-test-runner-command-line-interface?seekTo=94",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Software%20Development/Learning%20Playwright.md?plain=1#L223",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Software%20Development/Learning%20Playwright.md?plain=1#L223",
       "teaches": "Quotes pass the wildcard pattern to Playwright so its project matcher can interpret it."
     },
     {
@@ -268,7 +268,7 @@
       "lesson": "Set up the database",
       "timestamp": "1:41",
       "url": "https://www.linkedin.com/learning/php-with-mysql-essential-training-2-build-a-cms/set-up-the-database-14247739?seekTo=101",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Software%20Development/PHP%20with%20MySQL%20Essential%20Training-%202%20Build%20a%20CMS.md?plain=1#L179",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Software%20Development/PHP%20with%20MySQL%20Essential%20Training-%202%20Build%20a%20CMS.md?plain=1#L179",
       "teaches": "Explains how the shell reads a file and passes it to MySQL when the command uses <."
     },
     {
@@ -277,7 +277,7 @@
       "lesson": "How to use the exercise files",
       "timestamp": "1:32",
       "url": "https://www.linkedin.com/learning/php-object-oriented-programming-with-databases/how-to-use-the-exercise-files?seekTo=92",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Software%20Development/PHP-%20Object-Oriented%20Programming%20with%20Databases.md?plain=1#L124",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Software%20Development/PHP-%20Object-Oriented%20Programming%20with%20Databases.md?plain=1#L124",
       "teaches": "Shows the file path on the right of < when importing a dataset through MySQL."
     },
     {
@@ -286,7 +286,7 @@
       "lesson": "Command-line arguments",
       "timestamp": "4:45",
       "url": "https://www.linkedin.com/learning/python-essential-training-18764650/command-line-arguments?seekTo=285",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Software%20Development/Python%20Essential%20Training.md?plain=1#L1325",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Software%20Development/Python%20Essential%20Training.md?plain=1#L1325",
       "teaches": "Quotes preserve a value with spaces as one shell argument. Python receives the value without the quote delimiters."
     },
     {
@@ -295,7 +295,7 @@
       "lesson": "Drag and drop",
       "timestamp": "3:09",
       "url": "https://www.linkedin.com/learning/selenium-essential-training/drag-and-drop-2?seekTo=189",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Software%20Development/Selenium%20Essential%20Training.md?plain=1#L390",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Software%20Development/Selenium%20Essential%20Training.md?plain=1#L390",
       "teaches": "Reads a zero test-process exit status in the terminal as a successful run."
     },
     {
@@ -304,7 +304,7 @@
       "lesson": "Transform streams",
       "timestamp": "3:01",
       "url": "https://www.linkedin.com/learning/advanced-node-js/transform-streams?seekTo=181",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Web%20Development/Advanced%20Node.js.md?plain=1#L512",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Web%20Development/Advanced%20Node.js.md?plain=1#L512",
       "teaches": "Builds a command-line program that reads stdin, transforms the text, and writes the result to stdout."
     },
     {
@@ -313,7 +313,7 @@
       "lesson": "Creating a Django app in a project",
       "timestamp": "3:08",
       "url": "https://www.linkedin.com/learning/building-a-personal-portfolio-with-django/creating-a-django-app-in-a-project?seekTo=188",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Web%20Development/Building%20a%20Personal%20Portfolio%20with%20Django.md?plain=1#L166",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Web%20Development/Building%20a%20Personal%20Portfolio%20with%20Django.md?plain=1#L166",
       "teaches": "Recalls the previous server command with the up arrow to restart the development server."
     },
     {
@@ -322,7 +322,7 @@
       "lesson": "Inspecting the global object",
       "timestamp": "0:00",
       "url": "https://www.linkedin.com/learning/node-js-essential-training-14888164/inspecting-the-global-object?seekTo=0",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Web%20Development/Node%20Js%20Essential%20Training.md?plain=1#L172",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Web%20Development/Node%20Js%20Essential%20Training.md?plain=1#L172",
       "teaches": "Uses the up arrow to recall and edit the last Node launch command in the terminal."
     },
     {
@@ -331,7 +331,7 @@
       "lesson": "Problems with Node.js console",
       "timestamp": "1:34",
       "url": "https://www.linkedin.com/learning/node-js-debugging-and-performance-tuning/problems-with-node-js-console?seekTo=94",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Web%20Development/Node.js-%20Debugging%20and%20Performance%20Tuning.md?plain=1#L399",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Web%20Development/Node.js-%20Debugging%20and%20Performance%20Tuning.md?plain=1#L399",
       "teaches": "Distinguishes stdout and stderr for Node console output and explains why redirection is needed to save terminal logs."
     },
     {
@@ -340,7 +340,7 @@
       "lesson": "Adding heartbeat and unregistering on shutdown",
       "timestamp": "3:10",
       "url": "https://www.linkedin.com/learning/node-js-microservices-22685072/adding-heartbeat-and-unregistering-on-shutdown?seekTo=190",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Web%20Development/Node.js-%20Microservices.md?plain=1#L695",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Web%20Development/Node.js-%20Microservices.md?plain=1#L695",
       "teaches": "Handles SIGINT and SIGTERM for a graceful shutdown and demonstrates the interrupt with Ctrl+C."
     },
     {
@@ -349,7 +349,7 @@
       "lesson": "Configuring ESLint",
       "timestamp": "1:33",
       "url": "https://www.linkedin.com/learning/node-js-testing-and-code-quality-14003857/configuring-eslint?seekTo=93",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Web%20Development/Node.js-%20Testing%20and%20Code%20Quality.md?plain=1#L518",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Web%20Development/Node.js-%20Testing%20and%20Code%20Quality.md?plain=1#L518",
       "teaches": "Shows how ESLint warning and error severities affect a process exit code used by automation."
     },
     {
@@ -358,7 +358,7 @@
       "lesson": "Set up ESLint",
       "timestamp": "1:33",
       "url": "https://www.linkedin.com/learning/react-securing-applications-2/set-up-eslint?seekTo=93",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Web%20Development/React-%20Securing%20Applications.md?plain=1#L170",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Web%20Development/React-%20Securing%20Applications.md?plain=1#L170",
       "teaches": "Uses && to chain two package installations and continue after the first succeeds."
     }
   ],
@@ -368,7 +368,7 @@
       "lesson": "Numeric conditions",
       "timestamp": "0:00",
       "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/numeric-conditions?seekTo=0",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L1549",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L1549",
       "topic": "arithmetic",
       "beat": "c06-concept-3",
       "teaches": "Compares numeric tests and the double-parentheses arithmetic command in Bash."
@@ -378,7 +378,7 @@
       "lesson": "Iterate with for loops",
       "timestamp": "1:34",
       "url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/iterate-with-for-loops?seekTo=94",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L507",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L507",
       "topic": "arrays",
       "beat": "c07-concept-3",
       "teaches": "Iterates over an indexed Bash array and explains why the indexes can matter."
@@ -388,7 +388,7 @@
       "lesson": "Introduction to Bash",
       "timestamp": "1:35",
       "url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/introduction-to-bash?seekTo=95",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L382",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L382",
       "topic": "concurrency",
       "beat": "c14-concept-3",
       "teaches": "Describes launching multiple asynchronous processes and waiting for their completion."
@@ -398,7 +398,7 @@
       "lesson": "Bash functions for frequent tasks",
       "timestamp": "4:39",
       "url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/bash-functions-for-frequent-tasks?seekTo=279",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L303",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L303",
       "topic": "functions",
       "beat": "c08-concept-1",
       "teaches": "Uses a function argument to create a directory and change to it."
@@ -408,7 +408,7 @@
       "lesson": "Iterate with for loops",
       "timestamp": "0:00",
       "url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/iterate-with-for-loops?seekTo=0",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L505",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L505",
       "topic": "loops",
       "beat": "c07-concept-1",
       "teaches": "Introduces a shell loop over a finite list of words."
@@ -418,7 +418,7 @@
       "lesson": "Use looping constructs: The while loop",
       "timestamp": "1:32",
       "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/use-looping-constructs-the-while-loop?seekTo=92",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L1655",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L1655",
       "topic": "loops",
       "beat": "c07-concept-2",
       "teaches": "Demonstrates a while-read loop that handles input words with spaces."
@@ -428,7 +428,7 @@
       "lesson": "Positional arguments",
       "timestamp": "4:42",
       "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/positional-arguments?seekTo=282",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L1457",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L1457",
       "topic": "options",
       "beat": "c08-concept-2",
       "teaches": "Compares the shell positional-parameter expansions used to forward arguments."
@@ -438,7 +438,7 @@
       "lesson": "Use input-output redirection (>, >>, |, 2>, and more)",
       "timestamp": "3:08",
       "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/4523570?seekTo=188",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L748",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L748",
       "topic": "streams",
       "beat": "c04-concept-1",
       "teaches": "Uses tee to send an output stream to a file and continue it on standard output."
@@ -448,7 +448,7 @@
       "lesson": "Use input-output redirection (>, >>, |, 2>, and more)",
       "timestamp": "4:44",
       "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/4523570?seekTo=284",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L750",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L750",
       "topic": "process-substitution",
       "beat": "c14-concept-1",
       "teaches": "Shows a Bash redirection form that sends output through tee."
@@ -458,7 +458,7 @@
       "lesson": "Iterate with for loops",
       "timestamp": "0:00",
       "url": "https://www.linkedin.com/learning/lpic-1-exam-102-version-5-0-cert-prep/iterate-with-for-loops?seekTo=0",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L505",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/LPIC-1%20Exam%20102%20%28Version%205.0%29%20Cert%20Prep.md?plain=1#L505",
       "topic": "subshell",
       "beat": "c03-concept-3",
       "teaches": "Compares command substitution and Bash expansion as ways to produce loop input."
@@ -468,7 +468,7 @@
       "lesson": "Run jobs in the foreground and background",
       "timestamp": "1:38",
       "url": "https://www.linkedin.com/learning/lpic-1-exam-101-version-5-0-cert-prep/run-jobs-in-the-foreground-and-background?seekTo=98",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1393",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Lpic%201%20Exam%20101%20Version%205%200%20Cert%20Prep.md?plain=1#L1393",
       "topic": "jobs",
       "beat": "c11-concept-2",
       "teaches": "Resumes a stopped job and uses a shell job number to select it."
@@ -478,7 +478,7 @@
       "lesson": "Creating bind mounts",
       "timestamp": "6:14",
       "url": "https://www.linkedin.com/learning/docker-essential-training/creating-bind-mounts?seekTo=374",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/DevOps/Docker%20Essential%20Training.md?plain=1#L1466",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/DevOps/Docker%20Essential%20Training.md?plain=1#L1466",
       "topic": "paths",
       "beat": "c02-concept-1",
       "teaches": "Uses an absolute container path and explains why the relative path depends on the working directory."
@@ -488,7 +488,7 @@
       "lesson": "Introduction to ad-hoc commands",
       "timestamp": "2:42",
       "url": "https://www.linkedin.com/learning/red-hat-certified-engineer-ex294-cert-prep-1-foundations-of-ansible/introduction-to-ad-hoc-commands?seekTo=162",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20Engineer%20Ex294%20Cert%20Prep%201%20Foundations%20Of%20Ansible.md?plain=1#L663",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20Engineer%20Ex294%20Cert%20Prep%201%20Foundations%20Of%20Ansible.md?plain=1#L663",
       "topic": "portability",
       "beat": "c12-concept-3",
       "teaches": "Identifies the default shell for Ansible ad-hoc commands and explains why shell-specific syntax needs an explicit contract."
@@ -498,7 +498,7 @@
       "lesson": "The Magic of extended globs",
       "timestamp": "1:33",
       "url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/the-magic-of-extended-globs?seekTo=93",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L385",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L385",
       "topic": "regex",
       "beat": "c13-concept-2",
       "teaches": "Contrasts an extended shell pattern with the matching rules in tools such as grep."
@@ -508,7 +508,7 @@
       "lesson": "Matching files with extended globs",
       "timestamp": "0:00",
       "url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/matching-files-with-extended-globs?seekTo=0",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L408",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L408",
       "topic": "shell-options",
       "beat": "c15-concept-2",
       "teaches": "Checks the extglob feature with shopt before using the extended patterns."
@@ -518,7 +518,7 @@
       "lesson": "Challenge: Create artifacts and reports",
       "timestamp": "0:00",
       "url": "https://www.linkedin.com/learning/jenkins-essential-training-17420152/challenge-create-artifacts-and-reports?seekTo=0",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/DevOps/Jenkins%20Essential%20Training.md?plain=1#L696",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/DevOps/Jenkins%20Essential%20Training.md?plain=1#L696",
       "topic": "testing",
       "beat": "c15-concept-1",
       "teaches": "Uses a script inside a repeatable build and test pipeline that produces artifacts."
@@ -528,7 +528,7 @@
       "lesson": "Matching with brace expansion",
       "timestamp": "0:00",
       "url": "https://www.linkedin.com/learning/linux-files-and-permissions-14025387/matching-with-brace-expansion?seekTo=0",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L360",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Linux-%20Files%20and%20Permissions.md?plain=1#L360",
       "topic": "expansion",
       "beat": "c03-concept-3",
       "teaches": "Shows brace expansion constructing alternatives before a command runs."
@@ -538,7 +538,7 @@
       "lesson": "Use input-output redirection (>, >>, |, 2>, and more)",
       "timestamp": "0:00",
       "url": "https://www.linkedin.com/learning/red-hat-certified-system-administrator-ex200-cert-prep-1-deploy-configure-and-manage-23465745/4523570?seekTo=0",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L744",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Network%20and%20System%20Administration/Red%20Hat%20Certified%20System%20Administrator%20Ex200%20Cert%20Prep%201%20Deploy%20Configure%20And%20Manage.md?plain=1#L744",
       "topic": "redirection",
       "beat": "c04-concept-2",
       "teaches": "Introduces Unix shell redirection and the destinations of standard streams."
@@ -548,10 +548,11 @@
       "lesson": "View text files with cat, head, tail, and less",
       "timestamp": "1:35",
       "url": "https://www.linkedin.com/learning/learning-linux-command-line-2023/view-text-files-with-cat-head-tail-and-less?seekTo=95",
-      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/a5cc0c7ac9d740049aa6f4552b299e38132abfda/Courses/Cybersecurity/Learning%20Linux%20Command%20Line%20%282023%29.md?plain=1#L731",
+      "source": "https://github.com/thisis-romar/linkedin-learning-vault/blob/9f1cba61e29a4e1c4a7a47dd2465ed482abdc391/Courses/Cybersecurity/Learning%20Linux%20Command%20Line%20%282023%29.md?plain=1#L731",
       "topic": "pipelines",
       "beat": "c04-concept-3",
       "teaches": "Shows how connecting text utilities and changing command order changes the result."
     }
-  ]
+  ],
+  "graphVaultCommit": "a5cc0c7ac9d740049aa6f4552b299e38132abfda"
 }

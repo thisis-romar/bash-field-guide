@@ -104,8 +104,9 @@ def read_note(path):
     lessons = set()
     transcripts = set()
     captions = {}
+    reviewed = {}
     lesson = None
-    in_transcript = False
+    block = None
     for line, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if raw.startswith("# "):
             title = visible(raw[2:])
@@ -114,17 +115,28 @@ def read_note(path):
             lessons.add(lesson[1])
         elif raw.startswith(("# ", "## ", "### ", "#### ")):
             lesson = None
-        if raw == TRANSCRIPT:
-            in_transcript = True
-        elif in_transcript and raw.startswith(">") and not raw.startswith("> [!") and lesson:
-            if raw[1:].strip():
+        if raw in (TRANSCRIPT, "> [!note] Reviewed lesson evidence"):
+            block = raw
+        elif block and raw.startswith(">") and not raw.startswith("> [!") and lesson:
+            if block == TRANSCRIPT and raw[1:].strip():
                 transcripts.add(lesson[1])
             if (cap := CAPTION.match(raw)):
                 text = visible(cap[3])
-                captions[line] = (lesson, cap[1], caption_url(cap[2], cap[1]), text)
+                stamp, url = cap[1], cap[2]
+                if block == TRANSCRIPT:
+                    captions[line] = (lesson, stamp, caption_url(url, stamp), text)
+                else:
+                    seconds = 0
+                    for unit in stamp.split(":"):
+                        seconds = seconds * 60 + int(unit)
+                    if url != f"https://www.linkedin.com{lesson[1]}?seekTo={seconds}" or not text:
+                        raise ValueError(f"Reviewed note has an invalid lesson timestamp at {path}:{line}")
+                    reviewed[line] = (lesson, stamp, url, text)
+            elif block != TRANSCRIPT and raw[1:].strip():
+                raise ValueError(f"Reviewed note needs a timestamp at {path}:{line}")
         else:
-            in_transcript = False
-    return title, lessons, transcripts, captions
+            block = None
+    return title, lessons, transcripts, captions, reviewed
 
 
 def graph_records(graph):
@@ -172,7 +184,7 @@ def main():
     coverage = collections.Counter()
     title_hits = collections.defaultdict(set)
     for rel in relative:
-        title, lessons, transcripts, captions = read_note(a.vault / rel)
+        title, lessons, transcripts, captions, _ = read_note(a.vault / rel)
         coverage.update(courses=1, lessons=len(lessons), transcribed=len(transcripts), captionBlocks=len(captions))
         prefix = BASE + quote(rel, safe="/") + "?plain=1#L"
         for number, ((lesson, lesson_path), stamp, video, text) in captions.items():
