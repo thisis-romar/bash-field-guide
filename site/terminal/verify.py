@@ -113,6 +113,24 @@ def verify_typing(browser, base_url, demos):
     data = json.loads(campaign.locator("#typing-data").text_content())
     rounds = [step for lesson in data["lessons"] for step in lesson["rounds"]]
     assert len(rounds) == sum(len(demo["steps"]) for demo in demos)
+    unmapped = campaign.evaluate(
+        """characters => {
+          const keyboard = document.createElement('div');
+          const fingers = document.createElement('div');
+          const next = document.createElement('p');
+          const coach = window.bashTypingKeyboard.guide(keyboard, fingers, next);
+          const layouts = [...document.querySelectorAll('[name=layout] option')].map(option => option.value);
+          return layouts.flatMap(layout => {
+            coach.draw(window.bashTypingProgress.settings({layout}));
+            return characters.filter(character => {
+              coach.suggest(character, true);
+              return !keyboard.querySelector('.keycap.next');
+            }).map(character => [layout, character]);
+          });
+        }""",
+        arg=sorted({character for step in rounds for character in step["code"]}),
+    )
+    assert not unmapped, f"Keyboard hints missing: {unmapped!r}"
     editor = campaign.get_by_role("textbox", name="Your command")
     for step in rounds:
         editor.fill(step["code"])

@@ -35,7 +35,7 @@
     KeyE: ['.', '>'], BracketLeft: ['/', '?'], BracketRight: ['=', '+'],
     Quote: ['-', '_'], KeyZ: [';', ':'],
   };
-  const colemak = {KeyP: [';', ':']};
+  const colemak = {KeyP: [';', ':'], KeyN: ['k', 'K']};
   for (const [layout, from, to] of [
     [dvorak, 'rtyuiop', 'pyfgcrl'], [dvorak, 'sdfghjkl', 'oeuidhtn'],
     [dvorak, 'xcvbnm', 'qjkxbm'],
