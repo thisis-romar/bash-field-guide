@@ -6,7 +6,13 @@ The 36 video demonstrations cover the 61 builtins and 22 reserved words returned
 
 ## Bash typing game
 
-The 36 demonstrations supply 79 typing rounds. Copy mode shows the example and Recall mode starts with a clue. The game checks spaces, punctuation and line breaks, then shows the example’s expected output. The practice library lists every builtin and reserved word from the guest. Progress stays in the browser. To execute a demonstration with its setup and fixtures, use **Open Bash lab**. [Play the typing game](https://thisis-romar.github.io/bash-field-guide/terminal/)
+The 36 demonstrations supply 79 typing rounds. Copy mode shows the example and Recall mode starts with a clue. The game checks spaces, punctuation and line breaks, then shows the expected output, active time, speed and accuracy. Each round earns up to three stars. Two stars require 90% accuracy, and three require 95%. A new star earns 20 XP towards the next level.
+
+The keyboard coach shows the next key, Shift combinations and finger placement. Its layouts include US and Canadian English, British ISO, Dvorak and Colemak. Settings control the keyboard, one-hand cues, animation, live scores, key sounds, read-aloud and the daily practice goal. **Warm up** introduces symbols from the current command. **Problem keys** opens a focused drill based on missed keystrokes.
+
+The practice library lists every builtin and reserved word from the guest. Progress, settings, best scores and daily practice time stay in the browser. To execute a demonstration with its setup and fixtures, use **Open Bash lab**. [Play the typing game](https://thisis-romar.github.io/bash-field-guide/terminal/)
+
+The typing loop uses the public Typing.com lesson as a behavior reference. The Chromium checks follow the same observable sequence from opening a round through a mistake, practice, a score summary and the next round. [Reference lesson](https://www.typing.com/student/lesson/33075/j-f-and-space) · [REA browser scenario format](https://github.com/morluto/rea/blob/cff9edbfbcf4bc859a0e17e847ef05b960271c61/docs/guides/web/browser-scenario-contract.md)
 
 ## How the recordings are validated
 

@@ -7,6 +7,8 @@
     <title>Bash typing game · Bash field guide</title>
     <link rel="stylesheet" href="typing.css" />
     <script id="typing-data" type="application/json">null</script>
+    <script defer src="typing-keyboard.js"></script>
+    <script defer src="typing-progress.js"></script>
     <script defer src="typing.js"></script>
   </head>
   <body>
@@ -48,22 +50,32 @@
             <span class="stat-detail" id="best-streak"></span>
           </div>
           <div class="stat">
-            <span class="stat-label">Round accuracy</span>
-            <strong id="accuracy">—</strong>
-            <span class="stat-detail">Correct characters typed</span>
+            <span class="stat-label" id="daily-label">Daily practice</span>
+            <strong id="daily-time"></strong>
+            <progress id="daily-progress" aria-labelledby="daily-label"></progress>
+            <span class="stat-detail" id="daily-goal"></span>
           </div>
         </section>
         <div class="layout">
           <section id="practice" class="panel practice" aria-labelledby="lesson-title" tabindex="-1">
             <div class="practice-top">
               <p class="round-index" id="round-index"></p>
-              <div class="segmented" role="group" aria-label="Typing mode">
-                <button type="button" id="copy-mode" aria-pressed="true">Copy</button>
-                <button type="button" id="recall-mode" aria-pressed="false">Recall</button>
+              <div class="practice-tools">
+                <div class="segmented" role="group" aria-label="Typing mode">
+                  <button type="button" id="copy-mode" aria-pressed="true">Copy</button>
+                  <button type="button" id="recall-mode" aria-pressed="false">Recall</button>
+                </div>
+                <button type="button" id="open-settings" class="secondary">Settings</button>
               </div>
             </div>
             <h2 id="lesson-title"></h2>
+            <ol id="round-nav" class="round-nav" aria-label="Lesson rounds"></ol>
             <p id="clue" class="clue"></p>
+            <div class="live-score" id="live-score" aria-label="Live typing score">
+              <span><strong id="speed">—</strong> WPM</span>
+              <span><strong id="accuracy">—</strong> accuracy</span>
+              <span><strong id="elapsed">0:00</strong> active</span>
+            </div>
             <div class="sample">
               <div class="sample-header">
                 <span id="sample-label">Example</span>
@@ -75,7 +87,10 @@
                 <p id="recall-clue" hidden>Use the clue to recall the command.</p>
               </div>
             </div>
-            <label class="command-label" for="command">Your command</label>
+            <div class="entry-heading">
+              <label class="command-label" for="command">Your command</label>
+              <p class="next-key" id="next-key"></p>
+            </div>
             <textarea id="command" rows="2" spellcheck="false" autocomplete="off" autocorrect="off"
               autocapitalize="off" aria-describedby="typing-instructions"></textarea>
             <div class="feedback-line">
@@ -88,6 +103,25 @@
               <button type="button" id="retry" class="secondary">Retry</button>
               <button type="button" id="next" class="primary">Skip round</button>
             </div>
+            <section id="completion" class="completion" aria-labelledby="completion-title" hidden>
+              <div class="completion-top">
+                <h3 id="completion-title">Round complete</h3>
+                <p id="stars"></p>
+              </div>
+              <dl class="result-stats" id="result-stats"></dl>
+              <p id="result-progress"></p>
+              <button type="button" id="review-keys" class="secondary">Review problem keys</button>
+            </section>
+            <section id="coach" class="keyboard-coach" aria-label="Keyboard coach">
+              <div class="coach-top">
+                <div class="coach-actions">
+                  <button type="button" id="warm-up" class="quiet-button">Warm up</button>
+                  <button type="button" id="speak" class="quiet-button" aria-pressed="false">Read aloud</button>
+                </div>
+              </div>
+              <div id="keyboard" aria-hidden="true"></div>
+              <div id="fingers"></div>
+            </section>
             <section id="result" class="result" aria-labelledby="result-title" hidden>
               <h3 id="result-title">Expected output</h3>
               <pre id="result-output"></pre>
@@ -105,9 +139,15 @@
           <aside class="panel library" aria-labelledby="library-title">
             <div class="library-header">
               <h2 id="library-title">Practice library</h2>
+              <div class="library-level" aria-label="Experience">
+                <strong id="level"></strong>
+                <span id="xp"></span>
+                <progress id="xp-progress" aria-label="XP to next level"></progress>
+              </div>
               <div class="segmented library-tabs" role="group" aria-label="Practice library view">
                 <button type="button" id="lessons-view" aria-pressed="true">Lessons</button>
                 <button type="button" id="commands-view" aria-pressed="false">Bash terms</button>
+                <button type="button" id="keys-view" aria-pressed="false">Problem keys</button>
               </div>
               <label class="visually-hidden" for="search">Search the practice library</label>
               <input id="search" type="search" placeholder="Find a lesson or command" autocomplete="off" />
@@ -118,5 +158,64 @@
         </div>
       </div>
     </main>
+    <dialog id="settings" aria-labelledby="settings-title">
+      <form id="settings-form" method="dialog">
+        <h2 id="settings-title">Practice settings</h2>
+        <div class="settings-grid">
+          <fieldset>
+            <legend>Keyboard coach</legend>
+            <label><input name="keyboard" type="checkbox" /> Show keyboard</label>
+            <label><input name="animate" type="checkbox" /> Animate the key and finger cues</label>
+            <label class="setting-select">Finger cues
+              <select name="hands">
+                <option value="both">Both hands</option>
+                <option value="left">Left hand only</option>
+                <option value="right">Right hand only</option>
+                <option value="off">Hidden</option>
+              </select>
+            </label>
+            <label class="setting-select">Keyboard layout
+              <select name="layout">
+                <option value="us">US / Canadian English</option>
+                <option value="uk">British (ISO)</option>
+                <option value="dvorak">Dvorak</option>
+                <option value="colemak">Colemak</option>
+              </select>
+            </label>
+            <label class="setting-select">Letter labels
+              <select name="letterCase">
+                <option value="upper">Uppercase</option>
+                <option value="lower">Lowercase</option>
+              </select>
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>Feedback and goals</legend>
+            <label><input name="live" type="checkbox" /> Live speed and accuracy</label>
+            <label><input name="keysSound" type="checkbox" /> Correct key sound</label>
+            <label><input name="errorsSound" type="checkbox" /> Error sound</label>
+            <label><input name="readAloud" type="checkbox" /> Read each exercise aloud</label>
+            <label class="setting-select">Mistake handling
+              <select name="correction">
+                <option value="stop">Retype the missed key</option>
+                <option value="edit">Edit the typed command</option>
+              </select>
+            </label>
+            <label class="setting-select">Daily practice goal
+              <select name="dailyGoal">
+                <option value="5">5 minutes</option>
+                <option value="10">10 minutes</option>
+                <option value="15">15 minutes</option>
+                <option value="30">30 minutes</option>
+              </select>
+            </label>
+          </fieldset>
+        </div>
+        <div class="actions">
+          <button value="cancel" class="secondary">Cancel</button>
+          <button value="save" class="primary">Save settings</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>

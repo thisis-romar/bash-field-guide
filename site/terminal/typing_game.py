@@ -58,5 +58,5 @@ def publish_game(exercises, guide, shell_only, dest):
     (dest / "index.html").write_text(
         template.replace(tag + "null</script>", tag + data + "</script>", 1)
     )
-    for name in ("typing.css", "typing.js"):
+    for name in ("typing.css", "typing.js", "typing-keyboard.js", "typing-progress.js"):
         shutil.copyfile(HERE / name, dest / name)
