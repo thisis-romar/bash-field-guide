@@ -1,0 +1,366 @@
+[
+  {
+    "id": "cov-help",
+    "title": "Choose the right command help",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "code": "help printf | head -n 1\ngrep --help 2>&1 | grep '^Usage:' | sed 's/^Usage:.*/External usage found/'",
+        "expected": "printf: printf [-v var] format [arguments]\nExternal usage found\n",
+        "narration": "Print the first line of Bash help for printf. Then look for the usage marker in the external grep help. The two outputs answer different implementation questions."
+      }
+    ]
+  },
+  {
+    "id": "cov-cursor",
+    "title": "Edit a command before execution",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "code": "bind -q beginning-of-line | grep -Fq '\\C-a' && printf 'Control A moves to start\\n'\nbind -q end-of-line | grep -Fq '\\C-e' && printf 'Control E moves to end\\n'",
+        "expected": "Control A moves to start\nControl E moves to end\n",
+        "narration": "Query the active key map and check its movement bindings. The course verification also edits a real command using these keys in the browser terminal."
+      }
+    ]
+  },
+  {
+    "id": "cov-reverse-search",
+    "title": "Recover a command with reverse search",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "code": "bind -q reverse-search-history | grep -Fq '\\C-r' && printf 'Control R searches history\\n'",
+        "expected": "Control R searches history\n",
+        "narration": "Check the reverse search binding. The browser verification also adds a known history entry and retrieves it by sending a real Control R to the terminal."
+      }
+    ]
+  },
+  {
+    "id": "cov-history-designators",
+    "title": "Preview history event and argument expansion",
+    "covers": [],
+    "setup": "history -c\nhistory -s \"printf '%s\\n' ready\" ",
+    "steps": [
+      {
+        "code": "history -p '!!' '!$'",
+        "expected": "printf '%s\\n' ready\nready\n",
+        "narration": "The first preview expands to the entire saved command. The second is its last word. History prints both expansions."
+      }
+    ]
+  },
+  {
+    "id": "cov-character-classes",
+    "title": "Match one character with a bracket expression",
+    "covers": [],
+    "setup": "touch -- log1.tsv logA.tsv log12.tsv",
+    "steps": [
+      {
+        "code": "printf '%s\\n' log[[:digit:]].tsv",
+        "expected": "log1.tsv\n",
+        "narration": "The shell finds one filename with a digit in the single character slot. Print F sees the matched filename."
+      }
+    ]
+  },
+  {
+    "id": "cov-extended-globs",
+    "title": "Enable and apply an extended glob",
+    "covers": [],
+    "setup": "shopt -s extglob\ntouch -- api.log worker.log web.log api.tsv",
+    "steps": [
+      {
+        "code": "printf '%s\\n' @(api|worker).log",
+        "expected": "api.log\nworker.log\n",
+        "narration": "The group selects API and worker logs. The file with a different extension and the other service stay outside the argument list."
+      }
+    ]
+  },
+  {
+    "id": "cov-links",
+    "title": "Distinguish symbolic links from hard links",
+    "covers": [],
+    "setup": "printf 'saved report\\n' > report.tsv\nln report.tsv hard.tsv\nln -s report.tsv live.tsv\nmv report.tsv archived.tsv",
+    "steps": [
+      {
+        "code": "[[ -L live.tsv && ! -e live.tsv ]] && printf 'dangling symbolic link\\n'\ncat hard.tsv",
+        "expected": "dangling symbolic link\nsaved report\n",
+        "narration": "The symbol still exists as a link entry, and its target path is absent. Reading the hard link reaches the saved report after the move."
+      }
+    ]
+  },
+  {
+    "id": "cov-file-tests",
+    "title": "Test file type, size, and age",
+    "covers": [],
+    "setup": "printf 'api\\tok\\tready\\n' > events.tsv\nprintf 'api\\t1\\n' > summary.tsv\ntouch -t 202301010001 events.tsv\ntouch -t 202301010002 summary.tsv\nln -s summary.tsv live.tsv",
+    "steps": [
+      {
+        "code": "[[ -L live.tsv && -s live.tsv && summary.tsv -nt events.tsv ]] &&\n    printf 'link to newer, nonempty report\\n'",
+        "expected": "link to newer, nonempty report\n",
+        "narration": "Each predicate succeeds on our fixture. The link test examines the directory entry and the size test follows the link to its target."
+      }
+    ]
+  },
+  {
+    "id": "cov-octal-modes",
+    "title": "Read and apply an octal permission mode",
+    "covers": [],
+    "setup": "touch summary.tsv",
+    "steps": [
+      {
+        "code": "chmod 640 summary.tsv\nstat -c '%a' summary.tsv",
+        "expected": "640\n",
+        "narration": "Give the sample report the requested mode. Stat prints the permissions as an octal number."
+      }
+    ]
+  },
+  {
+    "id": "cov-and-or-lists",
+    "title": "Trace an AND and OR command list",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "code": "true && false || printf 'fallback\\n'",
+        "expected": "fallback\n",
+        "narration": "Trace each status in order. The second command returns one, which triggers the fallback even though the first command succeeded."
+      }
+    ]
+  },
+  {
+    "id": "cov-group-scope",
+    "title": "Compare a brace group with a subshell",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "code": "state=old\n(state=preview); printf '%s\\n' \"$state\"\n{ state=ready; }; printf '%s\\n' \"$state\"",
+        "expected": "old\nready\n",
+        "narration": "The parent prints old after the subshell exits. After a standalone brace group it prints ready."
+      }
+    ]
+  },
+  {
+    "id": "cov-braced-names",
+    "title": "Separate a variable name from a suffix",
+    "covers": [],
+    "setup": "job='May logs'",
+    "steps": [
+      {
+        "code": "printf '<%s>\\n' \"${job}_summary.tsv\"",
+        "expected": "<May logs_summary.tsv>\n",
+        "narration": "Use the braced name to attach the suffix, then check the printed argument boundary."
+      }
+    ]
+  },
+  {
+    "id": "cov-nested-capture",
+    "title": "Nest command substitutions deliberately",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "code": "tag=$(printf 'run-%s' \"$(printf '%s\\n\\n' api)\")\nprintf '<%s>\\n' \"$tag\"",
+        "expected": "<run-api>\n",
+        "narration": "Read the brackets around the final value. The outer formatter received the inner value as one argument."
+      }
+    ]
+  },
+  {
+    "id": "cov-inspect-env",
+    "title": "Inspect the environment of a child",
+    "covers": [],
+    "setup": "export REPORT_REGION=west\nnote='shell only'",
+    "steps": [
+      {
+        "code": "env | grep '^REPORT_REGION='\nif env | grep -q '^note='; then printf 'exported\\n'; else printf 'note stays in the shell\\n'; fi",
+        "expected": "REPORT_REGION=west\nnote stays in the shell\n",
+        "narration": "The exported region appears in env. The other variable stays available in the invoking shell."
+      }
+    ]
+  },
+  {
+    "id": "cov-startup-order",
+    "title": "Choose the startup file for the shell mode",
+    "covers": [],
+    "setup": "printf 'mode=practice\\n' > startup",
+    "steps": [
+      {
+        "code": "bash --noprofile --rcfile ./startup -ic 'printf \"%s\\n\" \"$mode\"' 2>/dev/null",
+        "expected": "practice\n",
+        "narration": "The new shell reads the explicitly selected file. The printed value comes from that child, and the caller's configuration remains separate."
+      }
+    ]
+  },
+  {
+    "id": "cov-pipe-errors",
+    "title": "Route diagnostics into a pipeline",
+    "covers": [],
+    "setup": "emit() { printf 'data\\n'; printf 'warning\\n' >&2; }",
+    "steps": [
+      {
+        "code": "emit |& sort\nemit 2>&1 >/dev/null | sort",
+        "expected": "data\nwarning\nwarning\n",
+        "narration": "The first pipeline displays the data and warning. In the second, the warning alone reaches sort."
+      }
+    ]
+  },
+  {
+    "id": "cov-tee-append",
+    "title": "Duplicate output and append a copy",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "code": "printf 'api\\n' | tee events.txt\nprintf 'web\\n' | tee -a events.txt >/dev/null\ncat events.txt",
+        "expected": "api\napi\nweb\n",
+        "narration": "The first row appears immediately, then both rows appear when the file is read. The second tee call appended."
+      }
+    ]
+  },
+  {
+    "id": "cov-fifo",
+    "title": "Connect independent commands with a named pipe",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "code": "mkfifo rows\nprintf 'api\\n' > rows & writer=$!\nIFS= read -r service < rows\nwait \"$writer\"\nprintf 'received %s\\n' \"$service\"",
+        "expected": "received api\n",
+        "narration": "The background writer and the reader open the same FIFO. Wait collects the writer's outcome, and the caller prints the record it read."
+      }
+    ]
+  },
+  {
+    "id": "cov-stream-test",
+    "title": "Check what is connected to standard input",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "code": "printf 'api\\n' | bash -c '\n  if [[ -t 0 ]]; then printf \"terminal\\n\"; else\n    IFS= read -r row; printf \"stream: %s\\n\" \"$row\"\n  fi'",
+        "expected": "stream: api\n",
+        "narration": "The child reads from a pipe. The terminal test selects the stream branch and the reader retrieves the fixture row."
+      }
+    ]
+  },
+  {
+    "id": "cov-find-exec",
+    "title": "Pass matched paths directly to a command",
+    "covers": [],
+    "setup": "touch -- 'May log.tsv' cli.tsv skip.txt",
+    "steps": [
+      {
+        "code": "find . -type f -name '*.tsv' -exec printf '<%s>\\n' {} + | sort",
+        "expected": "<./May log.tsv>\n<./cli.tsv>\n",
+        "narration": "Find expands the two matches for its action. Each path reaches the formatter as its own argument."
+      }
+    ]
+  },
+  {
+    "id": "cov-xargs",
+    "title": "Turn an input stream into arguments",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "code": "printf '%s\\0' 'May log.tsv' '-audit.tsv' | xargs -0 printf '<%s>\\n'",
+        "expected": "<May log.tsv>\n<-audit.tsv>\n",
+        "narration": "Two names travel into the formatter as two arguments. The first contains a space and the second begins with a dash."
+      }
+    ]
+  },
+  {
+    "id": "cov-cut",
+    "title": "Select a delimited field with cut",
+    "covers": [],
+    "setup": "printf 'api\\tok\\tready\\ncli\\tfail\\tinvalid\\n' > events.tsv",
+    "steps": [
+      {
+        "code": "cut -f 1 events.tsv",
+        "expected": "api\ncli\n",
+        "narration": "Cut emits the first tab-separated field on each line. The state and message remain in the input file."
+      }
+    ]
+  },
+  {
+    "id": "cov-translate",
+    "title": "Translate characters with tr",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "code": "printf 'API\\n' | tr '[:upper:]' '[:lower:]'",
+        "expected": "api\n",
+        "narration": "The transformer maps each uppercase letter to its lowercase counterpart. The original producer has no knowledge of that transformation."
+      }
+    ]
+  },
+  {
+    "id": "cov-sed",
+    "title": "Substitute a pattern in a stream",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "code": "printf 'ok;ok\\n' | sed 's/ok/pass/'\nprintf 'ok;ok\\n' | sed 's/ok/pass/g'",
+        "expected": "pass;ok\npass;pass\n",
+        "narration": "The first result changes one occurrence. The second result changes both occurrences on the line."
+      }
+    ]
+  },
+  {
+    "id": "cov-grep-modes",
+    "title": "Choose literal or regular-expression search",
+    "covers": [],
+    "setup": "printf 'api.ok\\napiXok\\n' > events.txt",
+    "steps": [
+      {
+        "code": "grep -F 'api.ok' events.txt\ngrep -E '^api.ok$' events.txt",
+        "expected": "api.ok\napi.ok\napiXok\n",
+        "narration": "The fixed-string search returns the literal dot line. The regex then returns both lines."
+      }
+    ]
+  },
+  {
+    "id": "cov-nohup",
+    "title": "Detach a command and choose its log",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "code": "nohup bash -c 'printf \"worker ready\\n\"' </dev/null >worker.log 2>&1 & worker=$!\nwait \"$worker\"; cat worker.log",
+        "expected": "worker ready\n",
+        "narration": "Save the background process identifier, wait for that child, and read the explicit log destination."
+      }
+    ]
+  },
+  {
+    "id": "cov-cron",
+    "title": "Read a crontab and test its environment",
+    "covers": [],
+    "setup": "",
+    "steps": [
+      {
+        "code": "export REPORT_REGION=west\nenv -i PATH=/bin:/usr/bin bash --noprofile --norc -c '\n  printf \"path=%s\\n\" \"$PATH\"\n  printf \"region=%s\\n\" \"${REPORT_REGION-unset}\"'",
+        "expected": "path=/bin:/usr/bin\nregion=unset\n",
+        "narration": "Rehearse the environment boundary with a child shell. The command receives the explicit path, and the exported region from the caller is absent from that environment."
+      }
+    ]
+  },
+  {
+    "id": "cov-at-once",
+    "title": "Plan a one-time shell job",
+    "covers": [],
+    "setup": "printf '%s\\n' 'printf \"report command ready\\n\"' > job.bash",
+    "steps": [
+      {
+        "code": "bash -n job.bash && bash job.bash",
+        "expected": "report command ready\n",
+        "narration": "Parse and run the one-line script you would submit, using only the local fixture. Queue operations belong on the host running the scheduler."
+      }
+    ]
+  }
+]

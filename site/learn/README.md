@@ -32,3 +32,19 @@ python site/learn/audit.py /path/to/pinned-vault /path/to/answer.json /path/to/a
 ```
 
 The retrieval output is a review queue. Inspect the candidate captions before adding citations to `sources.json`. Update a lesson's concept map and keep its source-course title, lesson title, video offset, and pinned caption line together.
+
+## Repeat the coverage audit
+
+The follow-up audit indexes every available caption and runs the query groups in `coverage-queries.tsv`.
+Its findings connect each new teaching scene to a reproduced guest example, earlier related scenes,
+and the exact LinkedIn Learning caption anchor. `coverage.json` publishes the reviewed conclusions,
+and the retrieval queue is a local review file.
+
+```sh
+python site/learn/vault_coverage.py /path/to/pinned-vault /path/to/work/review-queue.json
+```
+
+The new lessons are authored in `curriculum-extensions.toml`, and `extension-exercises.json` stores the
+guest inputs, expected results, and demo narration. Supply `--reuse /path/to/previous-voice` to the
+narrator to preserve verified voice files whose chapter scripts still match. The combined recording
+appends the new chapters after the original course clock.

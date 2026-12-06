@@ -52,6 +52,11 @@ def chapters():
     catalog = tomllib.loads((HERE / "curriculum.toml").read_text(encoding="utf-8"))
     voices = tomllib.loads((HERE / "demo-narration.toml").read_text(encoding="utf-8"))
     demos = {row["id"]: row for row in load(HERE.parent / "terminal/exercises.json")}
+    extensions = tomllib.loads((HERE / "curriculum-extensions.toml").read_text(encoding="utf-8"))
+    catalog["chapter"].extend(extensions["chapter"])
+    for demo in load(HERE / "extension-exercises.json"):
+        demos[demo["id"]] = demo
+        voices[demo["id"]] = [step["narration"] for step in demo["steps"]]
     used = [key for chapter in catalog["chapter"] for key in chapter["demos"]]
     if len(used) != len(demos) or set(used) != set(demos) or set(voices) != set(demos):
         raise ValueError("The chapter plan must present every verified guest demonstration once")

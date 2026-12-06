@@ -4,6 +4,7 @@ import argparse
 import concurrent.futures
 import json
 import os
+import shutil
 import subprocess
 import wave
 from pathlib import Path
@@ -17,6 +18,14 @@ def render(chapter, args):
     name = filename(chapter["number"])
     request = packed(script(chapter))
     request_sha = digest(request)
+    if prior := args.previous.get(name):
+        source = args.reuse / prior["file"]
+        if prior["scriptSha256"] == request_sha and digest(source.read_bytes()) == prior["sha256"]:
+            target = args.output / prior["file"]
+            if source.resolve() != target.resolve():
+                shutil.copyfile(source, target)
+            print(f"{name}: copied the verified original voice", flush=True)
+            return name, prior
     folder = args.cache / name / request_sha
     folder.mkdir(parents=True, exist_ok=True)
     request_path = folder / "request.json"
@@ -92,7 +101,14 @@ def main():
     for param in ("speechkit", "runtime", "cache", "python", "output"):
         ap.add_argument("--" + param, type=Path, required=True)
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--reuse", type=Path, help="Keep matching chapters from a verified voice pack")
     a = ap.parse_args()
+    a.previous = {}
+    if a.reuse:
+        previous = load(a.reuse / "manifest.json")
+        if (previous["speechkit"], previous["sampleRate"]) != (SPEECHKIT, RATE):
+            raise ValueError("Previous voice pack uses a different SpeechKit version or sample rate")
+        a.previous = previous["chapters"]
     revision = subprocess.check_output(
         ["git", "-C", a.speechkit, "rev-parse", "HEAD"], text=True
     ).strip()

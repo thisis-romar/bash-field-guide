@@ -54,6 +54,11 @@ def guide_data(public):
     )
 
 
+def extension_exercises():
+    path = Path(__file__).resolve().parent.parent / "learn/extension-exercises.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def build(apks, public, exercises, out):
     entries = {}
 
@@ -112,7 +117,7 @@ def build(apks, public, exercises, out):
     add("lab/runner.bash", stat.S_IFREG | 0o755, (here / "runner.bash").read_bytes())
     start_script = """#!/bin/bash
 case $2 in
-  foreground|editing) exec bash --noprofile --norc -ic 'source /lab/runner.bash "$@"' guide "$@" ;;
+  foreground|editing|cov-cursor|cov-reverse-search|cov-history-designators) exec bash --noprofile --norc -ic 'source /lab/runner.bash "$@"' guide "$@" ;;
   *) exec bash --noprofile --norc /lab/runner.bash "$@" ;;
 esac
 """
