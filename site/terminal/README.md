@@ -23,6 +23,7 @@ python3 site/terminal/prepare.py terminal-assets/inputs public
 python3 site/terminal/verify.py public
 BASH_NARRATION=terminal-assets/narration python3 site/motion/render.py public public/videos
 python3 site/motion/verify_media.py public
+python3 site/motion/verify_motion.py public
 python3 site/build.py public
 ```
 

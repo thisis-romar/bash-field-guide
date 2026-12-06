@@ -164,6 +164,6 @@ def update_edition(public, edition, groups, videos):
         path = public / name
         existing[name] = {"file": name, "bytes": path.stat().st_size, "sha256": checksum(path)}
     edition["files"] = list(existing.values())
-    edition["chapter_videos"] = {"count": 22, "index": "videos.html", "captions": "English", "edition": "video-edition.json", "command_index": "command-index.html", "browser_lab": "terminal/index.html"}
+    edition["chapter_videos"] = {"count": 22, "index": "videos.html", "captions": "English", "edition": "video-edition.json", "command_index": "command-index.html", "browser_lab": "terminal/lab.html", "motion_checks": "motion-checks.json"}
     edition["chapter_figures"] = {"count": len(images), "index": "figures.json"}
     (public / "bash-edition.json").write_text(json.dumps(edition, ensure_ascii=False, indent=2) + "\n")

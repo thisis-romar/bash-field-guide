@@ -7,8 +7,22 @@ import wave
 from array import array
 from pathlib import Path
 
-from drawing import DARK, GOLD, INK, MUTED, PAPER, TEAL, WHITE, bgr, fit, font, literal
+from drawing import (
+    DARK,
+    GOLD,
+    INK,
+    MUTED,
+    PAPER,
+    TEAL,
+    WHITE,
+    bgr,
+    fit,
+    font,
+    literal,
+    movement,
+)
 from edition import clock
+from motion_design import MINT, band
 from PIL import Image, ImageDraw, ImageOps
 from terminal_film import RATE
 
@@ -163,16 +177,27 @@ def figure_card(fig, source, path):
     page.save(path)
 
 
-def terminal_text(d, a, b, x, y, line, size, color, z=24):
+def terminal_text(d, a, b, x, y, line, size, color, z=24, enter=0):
     # Preserve shell indentation, empty fields and repeated spaces in the visible terminal.
-    tags = rf"\an7\pos({x},{y})\fnDejaVu Sans Mono\fs{size}\1c&H{bgr(color)}&"
-    d.event(a, b, z, tags, literal(line).replace(" ", r"\h"))
+    tags = rf"\an7\fnDejaVu Sans Mono\fs{size}\1c&H{bgr(color)}&"
+    value = literal(line).replace(" ", r"\h")
+    if enter:
+        end = min(b, a + 320)
+        d.frames(a, end)
+        for t0, t1, (x0, y0), (x1, y1) in movement(
+            a, end, (x - enter, y), (x, y), "enter"
+        ):
+            d.event(t0, t1, z, tags + rf"\move({x0},{y0},{x1},{y1},0,{t1 - t0})", value)
+        a = end
+    d.event(a, b, z, tags + rf"\pos({x},{y})", value)
 
 
 def replay(d, ch):
     for demo in ch["terminal_demos"]:
         a, b = demo["start"], demo["end"]
         d.rect(a, b, 0, 0, 1280, 720, PAPER, 20)
+        d.rect(a, b, 0, 0, 1280, 82, DARK, 21)
+        d.rect(a, b, 0, 0, 1280, 5, TEAL, 22)
         d.text(
             a,
             b,
@@ -181,7 +206,7 @@ def replay(d, ch):
             "GNU Bash 5.3   /   Browser terminal",
             28,
             "bold",
-            TEAL,
+            MINT,
             880,
             z=22,
         )
@@ -193,13 +218,13 @@ def replay(d, ch):
             f"Chapter {ch['number']:02}",
             24,
             "sans",
-            MUTED,
+            MINT,
             240,
             z=22,
             align=9,
         )
-        d.text(a, b, 64, 97, demo["title"], 48, "serif", INK, 1150, z=22)
-        d.rect(a, b, 64, 181, 1152, 454, DARK, 21)
+        d.text(a, b, 64, 102, demo["title"], 49, "serif", INK, 1150, z=22, enter=11)
+        d.rounded(a, b, 64, 181, 1152, 454, DARK, 21, radius=13)
         steps = demo["steps"]
         for j, s in enumerate(steps):
             start = a if not j else s["start"]
@@ -212,7 +237,8 @@ def replay(d, ch):
             if size < 18:
                 raise ValueError(f"Command too long to show: {demo['id']}")
             # All commands are actual guest input; the reveal is retimed for reading alongside narration.
-            typing = min(2100, round(span * 0.30))
+            typing = min(2450, round(span * 0.31))
+            d.frames(start, start + typing)
             total = sum(len(t) + 1 for t in commands)
             old = 0
             for k, line in enumerate(commands):
@@ -222,16 +248,16 @@ def replay(d, ch):
                 t0 = start + round(typing * old / total)
                 old += len(line) + 1
                 t1 = start + round(typing * old / total)
-                segments = min(12, max(2, len(line)))
+                segments = min(24, max(2, len(line)))
                 for i in range(segments):
                     l = t0 + round((t1 - t0) * i / segments)
                     r = t0 + round((t1 - t0) * (i + 1) / segments)
                     prefix = line[: round(len(line) * (i + 1) / segments)]
-                    terminal_text(d, l, r, x, y, lead + prefix + "▌", size, WHITE)
+                    terminal_text(d, l, r, x, y, lead + prefix + "▌", size, MINT)
                 terminal_text(d, t1, end, x, y, lead + line, size, WHITE)
             y_out = 248 + 43 * len(commands)
             show = start + typing + min(320, span * 0.06)
-            d.rect(show, end, 91, y_out - 10, 1090, 2, "548077", 23)
+            band(d, show, end, 91, y_out - 10, 1090, 3, "548077", duration=520, z=23)
             if not lines:
                 d.text(
                     show,
@@ -248,13 +274,14 @@ def replay(d, ch):
             for k, line in enumerate(lines):
                 terminal_text(
                     d,
-                    show + min(k * 160, span * 0.06),
+                    show + min(k * 260, span * 0.1),
                     end,
                     94,
                     y_out + 7 + k * 37,
                     line,
                     min(31, size),
                     GOLD,
+                    enter=11,
                 )
             if j == 0 and demo["setup"] and y_out + len(lines) * 37 < 552:
                 fixture = "Setup   " + demo["setup"].replace("\n", "; ")
@@ -285,4 +312,5 @@ def replay(d, ch):
                 280,
                 z=24,
                 align=9,
+                enter=9,
             )

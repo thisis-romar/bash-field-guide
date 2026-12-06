@@ -188,7 +188,7 @@ def publish(public):
         items.append(
             f'<li><a href="{filename(n)}"><span class="meta">{n:02}</span><strong>{text(ch["title"])}</strong><span class="runtime">{clock(ch["duration_ms"])}</span></a></li>'
         )
-    body = '<h1>Chapter videos</h1><p class="intro">Watch the diagrams, original lesson figures and verified GNU Bash sessions. Each video includes SpeechKit narration, English captions and a timestamped transcript. Practice a command in the <a href="terminal/index.html">Bash typing game</a> or run it in the <a href="terminal/lab.html">browser Bash lab</a>.</p>'
+    body = '<h1>Chapter videos</h1><p class="intro">Follow arguments as they split, streams as they change destination, and jobs as they move through a worker pool. Each video includes SpeechKit narration, English captions and a timestamped transcript. Practice a command in the <a href="terminal/index.html">Bash typing game</a> or run the demonstration in the <a href="terminal/lab.html">browser Bash lab</a>.</p>'
     body += complete_player(public, chapters)
     body += '<h2>Learn Bash</h2><ol class="film-index">' + "".join(items[:16]) + "</ol>"
     body += (
@@ -203,7 +203,7 @@ def publish(public):
         shutil.copyfile(HERE / name, public / name)
     return (
         extra_files
-        + ["videos.html", "videos.css", "videos.js"]
+        + ["videos.html", "videos.css", "videos.js", "motion-checks.json"]
         + [filename(c["number"]) for c in chapters]
         + [
             f"videos/{n:02}.{ext}"

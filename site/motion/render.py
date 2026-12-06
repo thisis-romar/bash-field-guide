@@ -14,43 +14,21 @@ from full_audio import build as build_complete_recording
 from scenes import draw
 from terminal_media import figure_card, mix
 
-FPS = 16
+FPS = 30
 
 
-def motion_frames(ch):
-    # Keep the complete frame rate during actual motion and a one-second held
-    # frame elsewhere. Variable frame rate preserves the recording's timestamps.
-    ticks = {0}
-    for scene in ch["scenes"]:
-        ticks.update(scene["ticks"])
-    for course in ch["courses"]:
-        ticks.add(course["start"])
-        for lesson in course["lessons"]:
-            ticks.update([lesson["start"], lesson["at"]])
-    for fig in ch["figures"]:
-        ticks.update([fig["start"], fig["end"]])
-    for demo in ch["terminal_demos"]:
-        ticks.update([demo["start"], demo["end"]])
-        for step in demo["steps"]:
-            ticks.update(
-                [
-                    step["start"],
-                    step["start"] + 950,
-                    step["start"] + 1900,
-                    step["start"] + 2500,
-                ]
-            )
-    for fig in ch["figures"]:
-        ticks.update([fig["screen_start"], fig["screen_end"]])
+def motion_frames(duration, spans):
+    # Keep each authored animation and cut at the full frame rate. Hold stills
+    # sparsely so the original audio clock and browser seeking stay inexpensive.
     ranges = []
-    for t in sorted(ticks):
-        first = math.floor(t * FPS / 1000)
-        last = first + math.ceil(1.3 * FPS)
+    for a, b in sorted(spans):
+        first = max(0, math.floor(a * FPS / 1000))
+        last = math.ceil(b * FPS / 1000)
         if ranges and first <= ranges[-1][1] + 1:
             ranges[-1][1] = max(ranges[-1][1], last)
         else:
             ranges.append([first, last])
-    last_frame = math.ceil(ch["duration_ms"] * FPS / 1000) - 1
+    last_frame = math.ceil(duration * FPS / 1000) - 1
     terms = [
         f"not(mod(n,{FPS}))",
         f"gte(n,{last_frame})",
@@ -90,14 +68,17 @@ def render(ch, public, dest, boards_only=False):
         tmp = Path(tmp)
         (tmp / "fonts").symlink_to(FONTDIR.resolve(), target_is_directory=True)
         board = dest / (key + ".ass") if boards_only else tmp / "board.ass"
-        draw(ch, board)
+        spans = draw(ch, board)
         if boards_only:
             return
         audio = mix(ch, public, tmp, run)
         images = []
+        for fig in ch["figures"]:
+            start, end = fig["screen_start"], fig["screen_end"]
+            spans.extend(((start, min(end, start + 380)), (end, end)))
         filters = [
             "[0:v]select='"
-            + motion_frames(ch)
+            + motion_frames(ch["duration_ms"], spans)
             + "',ass=filename=board.ass:fontsdir=fonts[board]"
         ]
         before = "board"
@@ -108,7 +89,8 @@ def render(ch, public, dest, boards_only=False):
             after = f"fig{i}"
             start, end = fig["screen_start"] / 1000, fig["screen_end"] / 1000
             filters.append(
-                f"[{before}][{3 + i}:v]overlay=0:0:enable='gte(t,{start:.3f})*lt(t,{end:.3f})'[{after}]"
+                f"[{before}][{3 + i}:v]overlay=x=0:y='34*pow(max(0,1-(t-{start:.3f})/0.38),3)'"
+                f":enable='gte(t,{start:.3f})*lt(t,{end:.3f})'[{after}]"
             )
             before = after
         args = [
@@ -142,7 +124,7 @@ def render(ch, public, dest, boards_only=False):
             "-crf",
             "20",
             "-g",
-            "48",
+            "72",
             "-pix_fmt",
             "yuv420p",
             "-fps_mode",

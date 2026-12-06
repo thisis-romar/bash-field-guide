@@ -56,6 +56,11 @@ jobs:
             "$RUNNER_TEMP/guest-check/bin/playwright" install --with-deps chromium
           fi
           "$RUNNER_TEMP/guest-check/bin/python" site/terminal/verify.py public
+      - name: Verify the pinned GSAP and D3 motion primitives
+        working-directory: site/motion
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run check:primitives
       - name: Render diagrams, recorded terminals, figures and narration
         env:
           BASH_NARRATION: ${{ runner.temp }}/terminal-assets/narration
@@ -67,6 +72,8 @@ jobs:
           /usr/bin/python3 site/motion/render.py public public/videos --jobs 2
       - name: Check the exported audio edits, captions and source images
         run: /usr/bin/python3 site/motion/verify_media.py public --jobs 2
+      - name: Check visible motion in all 22 exported videos
+        run: /usr/bin/python3 site/motion/verify_motion.py public --jobs 2
       - name: Build the chapter players and transcripts
         run: python3 site/build.py public
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

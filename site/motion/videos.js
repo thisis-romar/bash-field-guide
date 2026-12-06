@@ -27,7 +27,7 @@
       demoBox.replaceChildren();
       demoBox.hidden = !demo;
       if (demo) {
-        const run = link('terminal/index.html?example=' + demo.id, 'Run this example in Bash');
+        const run = link('terminal/lab.html?example=' + demo.id, 'Run this example in Bash');
         demoBox.append(node('strong', demo.title), node('p',''), run);
       }
     }

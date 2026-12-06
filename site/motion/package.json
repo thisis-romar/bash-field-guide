@@ -1,0 +1,13 @@
+{
+  "name": "bash-field-guide-motion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:primitives": "node compile-motion.mjs",
+    "check:primitives": "node compile-motion.mjs --check"
+  },
+  "dependencies": {
+    "d3-shape": "3.2.1",
+    "gsap": "3.15.1"
+  }
+}
