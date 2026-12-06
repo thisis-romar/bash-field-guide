@@ -460,7 +460,7 @@ def coverage_page(coverage, edition, count):
             items.append(link(row["url"], f"{row['lesson']} · {row['timestamp']}") + citation_backing(row))
         followups.append(f"""<li class="passage" id="{e(gap['id'])}">
 <h3>{e(gap['title'])}</h3><p>{inline_code(gap['addition'])}</p>
-<pre><code>{e(gap['code'])}</code></pre>
+<pre class="code"><code>{e(gap['code'])}</code></pre>
 <div class="source-links">{link(filename(n) + ".html#" + gap["related"], related["title"])}{"".join(items)}</div></li>""")
     return page("What the vault audit added", f"""<section class="chapter-intro">
 <h1>What the vault audit added</h1>
