@@ -72,7 +72,11 @@ def install(inputs, public):
         for d in exercises
     ]
     choices.extend(
-        {"id": case["id"], "title": case["title"], "group": "Vault audit lessons"}
+        {
+            "id": case["id"],
+            "title": case["title"],
+            "group": "Supplemental lessons" if case["id"].startswith("supp-") else "Vault audit lessons",
+        }
         for case in extensions
     )
     shell_only = []

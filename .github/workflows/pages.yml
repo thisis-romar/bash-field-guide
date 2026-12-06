@@ -79,13 +79,13 @@ jobs:
       - name: Fetch the Learning Path voice pack
         env:
           GH_TOKEN: ${{ github.token }}
-          VOICE_TAG: bash-learning-assets-v2-audit
-          VOICE_SHA256: 0d29d6617f9d5c9127ae5cad3f2ca01fd5d06b789dd851b52ce4163b62f702e2
+          VOICE_TAG: bash-learning-assets-v2-inline-input
+          VOICE_SHA256: 0d107c5163547144ccf7fb5a1a59253710afcbc4c0737b8713df85741ff014db
         working-directory: ${{ runner.temp }}
         run: |
-          gh release download "$VOICE_TAG" --repo "$GITHUB_REPOSITORY" --pattern bash-learning-voice-v2-audit.zip
-          printf '%s  %s\n' "$VOICE_SHA256" bash-learning-voice-v2-audit.zip | sha256sum --check
-          unzip -q bash-learning-voice-v2-audit.zip -d learning-voice
+          gh release download "$VOICE_TAG" --repo "$GITHUB_REPOSITORY" --pattern bash-learning-voice-v2-inline-input.zip
+          printf '%s  %s\n' "$VOICE_SHA256" bash-learning-voice-v2-inline-input.zip | sha256sum --check
+          unzip -q bash-learning-voice-v2-inline-input.zip -d learning-voice
       - name: Render the Learning Path films and continuous recording
         run: /usr/bin/python3 site/learn/media.py public "$RUNNER_TEMP/learning-voice" --jobs 2
       - name: Verify Learning Path motion, audio, and captions

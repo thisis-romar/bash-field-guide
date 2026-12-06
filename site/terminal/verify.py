@@ -155,6 +155,8 @@ def verify(public):
             ]
     cases["report-project"] = ["Report project: seven checks passed.\n"]
     extensions = extension_exercises()
+    audit_labs = sum(demo["id"].startswith("cov-") for demo in extensions)
+    supplemental_labs = sum(demo["id"].startswith("supp-") for demo in extensions)
     cases.update({demo["id"]: [step["expected"] for step in demo["steps"]] for demo in extensions})
     received = {}
     server = http.server.ThreadingHTTPServer(
@@ -253,13 +255,15 @@ def verify(public):
         "keywords": keywords,
         "interactive_completion": "check",
         "interactive_editing": {"cursor": "Control-A and Control-E", "history": "Control-R"},
-        "audit_labs": len(extensions),
+        "audit_labs": audit_labs,
+        "supplemental_labs": supplemental_labs,
         "results": received,
     }
     (public / "terminal/validation.json").write_text(json.dumps(info, indent=2) + "\n")
     print(
         f"GNU Bash {version}, Linux {kernel}: {len(demos)} original demonstrations, "
-        f"{len(extensions)} audit demonstrations, {len(guide['labs'])} labs, "
+        f"{audit_labs} audit demonstrations, {supplemental_labs} supplemental demonstrations, "
+        f"{len(guide['labs'])} labs, "
         f"{len(guide['experiments'])} advanced experiments and interactive Readline checks passed."
     )
 

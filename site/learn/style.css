@@ -117,7 +117,7 @@ footer { border-top: 1px solid var(--line); margin-top: 3rem; padding: 1.15rem 0
 .audit-scope { padding: 1.15rem 1.25rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); margin-bottom: 2.2rem; }
 .audit-scope details p { margin: .65rem 0 .45rem; }
 .audit-group { margin-top: 2.1rem; }
-.audit-findings, .audit-sources { margin: .7rem 0; padding: 0; list-style: none; }
+.audit-findings, .supplemental-findings, .audit-sources { margin: .7rem 0; padding: 0; list-style: none; }
 .audit-sources li { border-top: 1px solid var(--line); padding: .63rem 0; }
 .audit-sources li:last-child { padding-bottom: 0; }
 .audit-sources li p { color: var(--muted); margin: .15rem 0 .4rem; }

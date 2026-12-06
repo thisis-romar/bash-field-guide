@@ -1,12 +1,13 @@
 # A field guide to Bash
 
-The Bash Learning Path follows one reporting CLI from the first log line to validated concurrent processing. The sixteen main chapters and six vault-audit chapters use SpeechKit narration, timestamped transcripts, animated diagrams, and Bash browser labs.
+The Bash Learning Path follows one reporting CLI from the first log line to validated concurrent processing. The sixteen main chapters, six vault-audit chapters, and a supplemental inline-input chapter use SpeechKit narration, timestamped transcripts, animated diagrams, and Bash browser labs.
 
 - [Start the Bash Learning Path](https://thisis-romar.github.io/bash-field-guide/learn/v2/)
 - [Listen to the complete recording or read the transcript](https://thisis-romar.github.io/bash-field-guide/learn/v2/recording.html)
 - [Find a Bash command or reserved word](https://thisis-romar.github.io/bash-field-guide/learn/v2/commands.html)
 - [Download and test the reporting CLI](https://thisis-romar.github.io/bash-field-guide/learn/v2/project.html)
 - [See the 28 additions from the full-vault audit](https://thisis-romar.github.io/bash-field-guide/learn/v2/coverage.html)
+- [Practice here-documents and here-strings](https://thisis-romar.github.io/bash-field-guide/learn/v2/chapter-23.html)
 - [Review the timestamped lesson sources](https://thisis-romar.github.io/bash-field-guide/learn/v2/sources.html)
 
 ## Earlier edition
