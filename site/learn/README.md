@@ -2,6 +2,10 @@
 
 The course lives at `/learn/v2/`. It follows a reporting CLI from reading a single log to checking inputs, collecting bounded worker results, and publishing one complete file. The earlier videos and their timestamp links remain available at their original URLs. Anchors from the old front page open in `previous-guide.html`.
 
+The Watch page plays all chapter films in one video using the same narration clock as the
+Listen page. Both pages offer a chapter timeline, a timestamped chapter list, and shareable
+chapter links. The video includes the chapter metadata and English captions.
+
 ## Author and verify a chapter
 
 - Edit the teaching scenes in `curriculum.toml`. Each scene links the narration, on-screen command, diagram state, and topics. `demo-narration.toml` contains the scripts for the browser demonstrations.

@@ -9,7 +9,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from course import HERE, VAULT, filename, load
+from course import HERE, VAULT, chapter_ranges, filename, load
 
 MANUAL = "https://www.gnu.org/software/bash/manual/html_node/"
 MANUAL_TOPICS = {
@@ -98,7 +98,7 @@ def citation_backing(row, pinned_label="Pinned transcript"):
 
 def page(title, contents, current=""):
     links = [
-        ("Course", "./"), ("Recording", "recording.html"), ("Commands", "commands.html"),
+        ("Course", "./"), ("Watch", "watch.html"), ("Listen", "recording.html"), ("Commands", "commands.html"),
         ("Project", "project.html"), ("Vault audit", "coverage.html"),
         ("Previous edition", "../../previous-guide.html"),
     ]
@@ -141,8 +141,8 @@ def index(edition):
     return page("Learn Bash by building a reporting CLI", f"""<section class="hero">
 <div><h1>From your first command to a Bash reporting CLI</h1>
 <p>Read one log, turn it into a report, then make the tool hold up under bad input and parallel work.</p>
-<div class="actions"><a class="primary" href="chapter-01.html">Start chapter 1</a>
-<a class="secondary" href="project.html">See the project</a></div>
+<div class="actions"><a class="primary" href="watch.html">Watch the full course</a>
+{link('chapter-01.html', 'Open chapter 1')}{link('project.html', 'See the project')}</div>
 <p class="course-facts">{len(chapters)} chapters · {time(edition['durationMs'])} of narrated teaching · GNU Bash 5.3.3</p>
 </div><a class="hero-player" href="chapter-01.html">
 <img width="1280" height="720" src="media/chapter-01.jpg" alt="Bash diagram tracing a command from the terminal through the shell to a program">
@@ -218,6 +218,7 @@ def chapter_page(ch, all_chapters, refs, followups):
 <p class="tag">{n:02} / {e(ch['level'])} · {time(ch['durationMs'])}</p>
 <h1>{e(ch['title'])}</h1><p>{e(ch['outcome'])}</p>
 <div class="actions">{link('../../terminal/lab.html?example=' + ch['lab'], 'Open the chapter lab')}
+{link('watch.html#chapter-' + str(n), 'Watch from this chapter')}
 {link('recording.html#chapter-' + str(n), 'Listen in the full recording')}</div>
 </section>
 <div class="lesson-layout"><div><video controls playsinline preload="metadata" data-player
@@ -225,7 +226,7 @@ poster="media/{name}.jpg" src="media/{name}.mp4" aria-label="{e(ch['title'])}">
 <track kind="captions" label="English" srclang="en" src="media/{name}.vtt">
 </video></div><nav class="outline" aria-label="Chapter contents"><h2>In this chapter</h2>
 <ol>{''.join(outline)}</ol></nav></div>
-<section class="transcript"><h2>Chapter transcript</h2>{''.join(passages)}</section>
+<section class="transcript" id="chapter-transcript"><h2>Chapter transcript</h2>{''.join(passages)}</section>
 <nav class="next" aria-label="Adjacent chapters">{''.join(nav)}</nav>""", "Course")
 
 
@@ -236,6 +237,59 @@ def timeline_figure(fig, offset):
         "source": fig["source_url"],
         "label": f"{fig['course']} · {fig['lesson']} · {time(fig['source_second'] * 1000)}",
     }
+
+
+def course_player(edition, audio_only=False, figures=""):
+    chapters = edition["chapters"]
+    duration = edition["durationMs"]
+    markers, outline = [], []
+    for ch, start, end in chapter_ranges(chapters, duration):
+        n = ch["number"]
+        chapter_id = f"chapter-{n}"
+        label = f"Chapter {n} · {ch['title']}"
+        stamp = time(start)
+        current = ' aria-current="true"' if n == 1 else ""
+        anchor = "" if audio_only else f' id="{chapter_id}"'
+        markers.append(
+            f'<a{anchor} href="#{chapter_id}" data-seek="{start}" data-chapter-marker{current} '
+            f'style="--chapter-length:{end - start}" aria-label="{e(stamp + " · " + label)}" '
+            f'title="{e(stamp + " · " + label)}"></a>'
+        )
+        outline.append(
+            f'<li><a href="#{chapter_id}" data-seek="{start}" data-chapter-choice="{n}"{current}>'
+            f'<span class="chapter-time">{stamp}</span><strong data-chapter-name>{e(ch["title"])}</strong></a></li>'
+        )
+    marks = '<track kind="chapters" label="Course chapters" srclang="en" src="media/chapters.vtt">'
+    if audio_only:
+        media = f'<audio src="media/recording.m4a" controls preload="metadata" data-player aria-label="Full course audio">{marks}</audio>'
+        alternate, mode = "watch.html", "Watch the course"
+        download = link("media/recording.m4a", "Download audio")
+    else:
+        media = f"""<video src="media/course.mp4" poster="media/chapter-01.jpg" controls playsinline
+preload="metadata" data-player aria-label="Full Bash course">
+<track kind="captions" label="English" srclang="en" src="media/recording.vtt">{marks}
+</video>"""
+        alternate, mode = "recording.html", "Listen to the course"
+        download = link("media/course.mp4", "Download video")
+    return f"""<div class="lesson-layout course-player" data-course-player="{duration}">
+<div class="course-stage">{media}
+<p class="course-now" data-current-chapter role="status">Chapter 1 · {e(chapters[0]['title'])}</p>
+<nav class="chapter-rail" aria-label="Chapter markers">{"".join(markers)}</nav>
+<div class="source-links">
+<a href="{alternate}#chapter-1" data-alternate-player>{mode}</a>
+<a href="chapter-01.html#chapter-transcript" data-chapter-transcript>Chapter transcript</a>
+{download}{link('media/transcript.txt', 'Download transcript')}{link('media/recording.vtt', 'Download captions')}
+</div>
+{figures}</div>
+<nav class="outline course-outline" aria-label="Course chapters"><h2>Chapters</h2>
+<ol>{"".join(outline)}</ol></nav></div>"""
+
+
+def watch(edition):
+    return page("Watch the full Bash course", f"""<section class="chapter-intro">
+<h1>Watch the full Bash course</h1>
+<p>{time(edition['durationMs'])} · {len(edition['chapters'])} chapters · English captions</p>
+</section>{course_player(edition)}""", "Watch")
 
 
 def recording(edition, refs):
@@ -260,16 +314,13 @@ def recording(edition, refs):
             f'<a href="#chapter-{n}" data-seek="{offset}">Play from {time(offset)}</a>'
             + "".join(passages) + "</details>"
         )
+    figures = f"""<figure class="now-figure" hidden><img width="1280" height="720" alt=""><figcaption><strong></strong> <a></a></figcaption></figure>
+<script type="application/json" id="sync-figures">{json_script(synced)}</script>"""
     return page("Complete recording and transcript", f"""<section class="chapter-intro">
 <h1>Complete recording and transcript</h1>
 <p>{time(edition['durationMs'])} · {len(edition['chapters'])} chapters · SpeechKit narration</p>
-</section><div class="recording-panel">
-<h2>Listen to the course</h2><audio src="media/recording.m4a" controls preload="metadata" data-player></audio>
-<div class="source-links">{link('media/recording.m4a', 'Download audio')}
-{link('media/transcript.txt', 'Download transcript')}{link('media/recording.vtt', 'Download captions')}</div>
-<figure class="now-figure" hidden><img width="1280" height="720" alt=""><figcaption><strong></strong> <a></a></figcaption></figure>
-<script type="application/json" id="sync-figures">{json_script(synced)}</script></div>
-<section class="transcript"><h2>Recording chapters</h2>{''.join(contents)}</section>""", "Recording")
+</section>{course_player(edition, audio_only=True, figures=figures)}
+<section class="transcript"><h2>Recording chapters</h2>{''.join(contents)}</section>""", "Listen")
 
 
 def command_index(edition, guest):
@@ -527,6 +578,7 @@ def publish(public):
     shutil.make_archive(str(dest / "project"), "zip", dest, "project")
     write(dest / "media", "transcript.txt", plain_transcript(edition, refs))
     write(dest, "index.html", index(edition))
+    write(dest, "watch.html", watch(edition))
     write(dest, "recording.html", recording(edition, refs))
     write(dest, "commands.html", command_index(edition, guest))
     write(dest, "project.html", project_page())

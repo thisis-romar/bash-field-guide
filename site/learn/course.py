@@ -48,6 +48,12 @@ def filename(number):
     return f"chapter-{number:02d}"
 
 
+def chapter_ranges(chapters, duration):
+    ends = [chapter["recordingStartMs"] for chapter in chapters[1:]] + [duration]
+    for chapter, end in zip(chapters, ends, strict=True):
+        yield chapter, chapter["recordingStartMs"], end
+
+
 def chapters():
     catalog = tomllib.loads((HERE / "curriculum.toml").read_text(encoding="utf-8"))
     voices = tomllib.loads((HERE / "demo-narration.toml").read_text(encoding="utf-8"))

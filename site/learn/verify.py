@@ -12,7 +12,7 @@ from pathlib import Path
 
 from PIL import Image, ImageChops
 
-from course import RATE, digest, filename, load
+from course import RATE, chapter_ranges, digest, filename, load
 
 FFMPEG = os.getenv("FFMPEG", "ffmpeg")
 
@@ -78,6 +78,41 @@ def voice_receipt(chapter, voice):
     return len(gaps)
 
 
+def verify_course_movie(edition, media):
+    movie = media / "course.mp4"
+    probe = json.loads(subprocess.check_output([
+        os.getenv("FFPROBE", "ffprobe"), "-v", "error", "-select_streams", "v:0",
+        "-show_packets", "-show_chapters",
+        "-show_entries", "format=duration:packet=pts_time,flags:chapter=start_time,end_time:chapter_tags=title",
+        "-of", "json", movie,
+    ]))
+    duration = edition["durationMs"]
+    if abs(float(probe["format"]["duration"]) * 1000 - duration) > 34:
+        raise ValueError("Full-course video duration differs from the recording clock")
+    starts = [float(packet["pts_time"]) * 1000 for packet in probe["packets"] if "K" in packet["flags"]]
+    for (chapter, start, end), mark in zip(chapter_ranges(edition["chapters"], duration), probe["chapters"], strict=True):
+        name = filename(chapter["number"])
+        title = f"{chapter['number']:02} · {chapter['title']}"
+        if (round(float(mark["start_time"]) * 1000) != start
+                or round(float(mark["end_time"]) * 1000) != end
+                or mark["tags"]["title"] != title
+                or min(abs(frame - start) for frame in starts) > 2):
+            raise ValueError(f"Full-course chapter boundary mismatch at {name}")
+        at = 1207
+        if difference(pixels(movie, start + at), pixels(media / f"{name}.mp4", at)):
+            raise ValueError(f"Full-course video does not show {name} at its chapter boundary")
+
+    def encoded_audio(path):
+        return run("-i", path, "-map", "0:a:0", "-c:a", "copy", "-f", "hash", "pipe:1")
+
+    if encoded_audio(movie) != encoded_audio(media / "recording.m4a"):
+        raise ValueError("Full-course video audio differs from the continuous recording")
+    captions = run("-i", movie, "-map", "0:s:0", "-f", "webvtt", "pipe:1").decode()
+    if lines(captions) != lines((media / "recording.vtt").read_text(encoding="utf-8")):
+        raise ValueError("Full-course video caption track differs from the recording captions")
+    print(f"Verified the continuous video and all {len(probe['chapters'])} chapter markers.", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("public", type=Path)
@@ -96,6 +131,7 @@ def main():
                      "-ac", 1, "-ar", RATE, "-f", "s16le", "pipe:1")
     if abs(len(continuous) // 2 - sum(ch["samples"] for ch in chapters)) > 1024:
         raise ValueError("Combined recording length drifted from its chapter markers")
+    verify_course_movie(edition, media)
 
     for chapter_no, beat_id, offsets in [
         (3, "c03-concept-1", (1200, 3100)),
