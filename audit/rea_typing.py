@@ -151,7 +151,7 @@ def run_scenario(audit_root, chrome, name, url, viewport, actions):
     for command in ("validate-browser-scenario", "capture-browser-scenario"):
         args = [*cli, command, str(source), "--json"]
         if name == "hand-placement" and command == "capture-browser-scenario":
-            args.extend(["--detail", "full"])
+            args.extend(["--detail", "complete"])
         process = subprocess.run(
             args,
             text=True,
