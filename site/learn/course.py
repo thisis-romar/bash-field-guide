@@ -100,6 +100,12 @@ def chapters():
     return built
 
 
+def spoken_text(text):
+    for word, phonetic in PRONUNCIATION.items():
+        text = re.sub(r"\b" + re.escape(word) + r"\b", phonetic, text)
+    return text
+
+
 def script(chapter):
     segments = []
     for beat in chapter["beats"]:
@@ -109,8 +115,5 @@ def script(chapter):
         if len(sentences) < 4:
             passages = [beat["voice"]]
         for index, text in enumerate(passages, 1):
-            spoken = text
-            for word, phonetic in PRONUNCIATION.items():
-                spoken = re.sub(r"\b" + re.escape(word) + r"\b", phonetic, spoken)
-            segments.append({"id": beat["id"] + f"-v{index}", "text": text, "spokenText": spoken})
+            segments.append({"id": beat["id"] + f"-v{index}", "text": text, "spokenText": spoken_text(text)})
     return {"schemaVersion": "1.0.0", "segments": segments}

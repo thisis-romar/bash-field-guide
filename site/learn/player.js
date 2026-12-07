@@ -87,6 +87,17 @@ if (player) {
     syncChapters();
   }
 
+  const narration = player.querySelector("[data-word-track]")?.track;
+  const readAlong = document.querySelector("[data-read-along]");
+  if (narration && readAlong) {
+    narration.addEventListener("cuechange", () => {
+      const cue = narration.activeCues?.[0];
+      if (cue) readAlong.replaceChildren(cue.getCueAsHTML());
+      else readAlong.replaceChildren();
+    });
+    narration.mode = "hidden";
+  }
+
   const source = document.querySelector("#sync-figures");
   const frame = document.querySelector(".now-figure");
   if (source && frame) {

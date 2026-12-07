@@ -104,6 +104,11 @@ summary { cursor: pointer; font-weight: 750; color: var(--accent); }
 .course-outline a[aria-current] { border-radius: .3rem; background: #e4eee2; box-shadow: inset 3px 0 var(--accent); }
 .course-outline a[aria-current] strong { text-decoration: underline; text-underline-offset: .18em; }
 .chapter-time { padding-inline-start: .34rem; }
+.read-along {
+  min-height: 4.4rem; margin-block: .8rem; padding: .7rem .9rem; border-radius: .4rem;
+  background: var(--dark); color: #fff; white-space: pre-line;
+}
+.read-along .spoken { background: #c5f1a8; color: #162d21; text-decoration: underline; }
 .now-figure { margin: .9rem 0 0; }
 .now-figure img { width: 100%; border-radius: .4rem; }
 .recording-chapter { padding: .9rem 0; border-top: 1px solid var(--line); }
