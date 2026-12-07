@@ -190,6 +190,11 @@ def observed(beat):
 <p>{link('../../terminal/lab.html?example=' + beat['example'], 'Run this example in Bash')}</p>"""
 
 
+def caption_tracks(name):
+    return f"""<track kind="captions" label="English word highlighting" srclang="en" src="media/{name}.words.vtt" default>
+<track kind="captions" label="English" srclang="en" src="media/{name}.vtt">"""
+
+
 def chapter_page(ch, all_chapters, refs, followups):
     n = ch["number"]
     name = filename(n)
@@ -223,7 +228,7 @@ def chapter_page(ch, all_chapters, refs, followups):
 </section>
 <div class="lesson-layout"><div><video controls playsinline preload="metadata" data-player
 poster="media/{name}.jpg" src="media/{name}.mp4" aria-label="{e(ch['title'])}">
-<track kind="captions" label="English" srclang="en" src="media/{name}.vtt">
+{caption_tracks(name)}
 </video></div><nav class="outline" aria-label="Chapter contents"><h2>In this chapter</h2>
 <ol>{''.join(outline)}</ol></nav></div>
 <section class="transcript" id="chapter-transcript"><h2>Chapter transcript</h2>{''.join(passages)}</section>
@@ -260,14 +265,17 @@ def course_player(edition, audio_only=False, figures=""):
             f'<span class="chapter-time">{stamp}</span><strong data-chapter-name>{e(ch["title"])}</strong></a></li>'
         )
     marks = '<track kind="chapters" label="Course chapters" srclang="en" src="media/chapters.vtt">'
+    read_along = ""
     if audio_only:
-        media = f'<audio src="media/recording.m4a" controls preload="metadata" data-player aria-label="Full course audio">{marks}</audio>'
+        media = f"""<audio src="media/recording.m4a" controls preload="metadata" data-player aria-label="Full course audio">
+<track kind="metadata" label="Read along" src="media/recording.words.vtt" data-word-track>{marks}</audio>"""
+        read_along = '<div class="read-along" data-read-along role="region" aria-label="Read-along captions"></div>'
         alternate, mode = "watch.html", "Watch the course"
         download = link("media/recording.m4a", "Download audio")
     else:
         media = f"""<video src="media/course.mp4" poster="media/chapter-01.jpg" controls playsinline
 preload="metadata" data-player aria-label="Full Bash course">
-<track kind="captions" label="English" srclang="en" src="media/recording.vtt">{marks}
+{caption_tracks("recording")}{marks}
 </video>"""
         alternate, mode = "recording.html", "Listen to the course"
         download = link("media/course.mp4", "Download video")
@@ -280,7 +288,7 @@ preload="metadata" data-player aria-label="Full Bash course">
 <a href="chapter-01.html#chapter-transcript" data-chapter-transcript>Chapter transcript</a>
 {download}{link('media/transcript.txt', 'Download transcript')}{link('media/recording.vtt', 'Download captions')}
 </div>
-{figures}</div>
+{read_along}{figures}</div>
 <nav class="outline course-outline" aria-label="Course chapters"><h2>Chapters</h2>
 <ol>{"".join(outline)}</ol></nav></div>"""
 

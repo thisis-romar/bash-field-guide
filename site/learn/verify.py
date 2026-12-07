@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 from array import array
+from html import unescape
 from pathlib import Path
 
 from PIL import Image, ImageChops
@@ -113,6 +114,33 @@ def verify_course_movie(edition, media):
     print(f"Verified the continuous video and all {len(probe['chapters'])} chapter markers.", flush=True)
 
 
+def verify_word_tracks(edition, media):
+    active = re.compile(
+        r"^(\d+:\d\d:\d\d\.\d{3}) --> [^\n]+\n[^\n]*<c\.spoken><u>([^<]+)</u></c>", re.M
+    )
+
+    def marked(path, offset=0):
+        cues = []
+        for timecode, word in active.findall(path.read_text(encoding="utf-8")):
+            hours, minutes, seconds = timecode.split(":")
+            millis = int(hours) * 3_600_000 + int(minutes) * 60_000 + round(float(seconds) * 1000)
+            cues.append((offset + millis, unescape(word)))
+        return cues
+
+    expected = []
+    for ch in edition["chapters"]:
+        name = filename(ch["number"])
+        words = [word for beat in ch["beats"] for clip in beat["clips"] for word in clip["text"].split()]
+        chapter = marked(media / f"{name}.words.vtt", ch["recordingStartMs"])
+        if [word for _, word in chapter] != words:
+            raise ValueError(f"Word highlighting is incomplete in {name}")
+        expected.extend(chapter)
+    if marked(media / "recording.words.vtt") != expected:
+        raise ValueError("Continuous word highlights differ from the chapter tracks")
+    print(f"Verified {len(expected):,} word highlights on the chapter and continuous clocks.", flush=True)
+    return len(expected)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("public", type=Path)
@@ -124,6 +152,7 @@ def main():
     media = version / "media"
     edition = load(version / "edition.json")
     chapters = edition["chapters"]
+    timed_words = verify_word_tracks(edition, media)
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:
         checks = list(pool.map(lambda ch: verify_film(ch, media, public), chapters))
         joins = sum(pool.map(lambda ch: voice_receipt(ch, a.voice), chapters))
@@ -144,7 +173,7 @@ def main():
         a_ms, b_ms = [scene["startMs"] + offset for offset in offsets]
         if difference(pixels(film, a_ms), pixels(film, b_ms)) < 85:
             raise ValueError(f"Teaching transition absent in {beat_id}")
-    status = {"durationMs": edition["durationMs"], "quietVoiceJoins": joins,
+    status = {"durationMs": edition["durationMs"], "quietVoiceJoins": joins, "timedWords": timed_words,
               "chapters": checks, "figures": sum(ch["sourceFigures"] for ch in checks)}
     (version / "checks.json").write_text(json.dumps(status, indent=2) + "\n")
     print(f"Verified {len(checks)} films, {status['figures']} placed source figures, and {joins} quiet voice joins.")

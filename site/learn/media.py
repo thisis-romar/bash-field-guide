@@ -16,6 +16,7 @@ from draw import BG, board
 from drawing import FONTDIR
 from render import FPS, motion_frames, run
 from terminal_media import figure_card
+from word_captions import STYLE as WORD_STYLE, chapter_cues
 
 
 def ms(samples):
@@ -29,8 +30,10 @@ def stamp(value):
     return f"{hour:02}:{minute:02}:{second:02}.{remainder:03}"
 
 
-def vtt(path, rows):
+def vtt(path, rows, style=None):
     lines = ["WEBVTT", ""]
+    if style:
+        lines.extend(("STYLE", style, ""))
     for start, end, text in rows:
         lines.extend([f"{stamp(start)} --> {stamp(end)}", text, ""])
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -224,6 +227,15 @@ def course_movie(chapters, duration, dest):
         (tmp / "course.mp4").replace(dest / "course.mp4")
 
 
+def word_tracks(chapters, voice, dest):
+    combined = []
+    for chapter, (name, cues) in zip(chapters, chapter_cues(chapters, voice), strict=True):
+        vtt(dest / f"{name}.words.vtt", cues, WORD_STYLE)
+        offset = chapter["recordingStartMs"]
+        combined.extend((offset + start, offset + end, text) for start, end, text in cues)
+    vtt(dest / "recording.words.vtt", combined, WORD_STYLE)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     for key in ("public", "voice"):
@@ -237,6 +249,7 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
         list(pool.map(lambda chapter: render(chapter, dest), ready))
     duration = complete(ready, dest)
+    word_tracks(ready, load(voice / "manifest.json"), dest)
     course_movie(ready, duration, dest)
     for ch in ready:
         del ch["audio"]

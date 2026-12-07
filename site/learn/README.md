@@ -6,6 +6,9 @@ The Watch page plays all chapter films in one video using the same narration clo
 Listen page. Both pages offer a chapter timeline, a timestamped chapter list, and shareable
 chapter links. The video includes the chapter metadata and English captions.
 
+The **English word highlighting** caption track highlights and underlines the current word
+on the Watch page and on every chapter video. The Listen page shows the same timed captions.
+
 ## Author and verify a chapter
 
 - Edit the teaching scenes in `curriculum.toml`. Each scene links the narration, on-screen command, diagram state, and topics. `demo-narration.toml` contains the scripts for the browser demonstrations.
@@ -25,6 +28,16 @@ The Pages workflow checks the immutable voice pack and the guest inputs. The edi
 python site/learn/media.py public /path/to/learning-voice --jobs 2
 python site/learn/verify.py public /path/to/learning-voice --jobs 2
 python site/learn/build.py public
+```
+
+The word timings in `word-timings.json` come from forced alignment against the existing
+SpeechKit audio. Rebuild them when changing the narration or scripts. The alignment tool uses
+NumPy and ONNX Runtime and verifies the model and vocabulary before processing audio locally.
+Use the quantized ONNX model and `vocab.json` from this revision. [Pinned Wav2Vec2 model files](https://huggingface.co/Xenova/wav2vec2-base-960h/tree/a19f851b3d42865797e410752b4c570c871e4825)
+
+```sh
+python site/learn/align_words.py /path/to/learning-voice \
+  /path/to/model_quantized.onnx /path/to/vocab.json site/learn/word-timings.json
 ```
 
 ## Recheck the sources
