@@ -1,0 +1,58 @@
+name: Verify the Bash typing game with REA
+
+on:
+  push:
+    branches: [rea-typing-audit]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - name: Clone and compile REA at the 7.0.0 release
+        env:
+          REA_TAG: rea-agents-7.0.0
+          REA_REVISION: fc6867c5145d81031fe7637a56b75e4b720f20c9
+        run: |
+          audit_root="$RUNNER_TEMP/rea-typing-audit"
+          mkdir -p "$audit_root/evidence"
+          git clone --depth 1 --single-branch --branch "$REA_TAG" https://github.com/morluto/rea.git "$audit_root/rea"
+          git -C "$audit_root/rea" rev-parse HEAD | tee "$audit_root/evidence/rea-revision.txt"
+          test "$(cat "$audit_root/evidence/rea-revision.txt")" = "$REA_REVISION"
+          npm --prefix "$audit_root/rea" ci --ignore-scripts --no-audit --no-fund
+          npm --prefix "$audit_root/rea" run compile
+          node "$audit_root/rea/scripts/rea.mjs" --version
+      - name: Get the published curriculum and check its digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KIT_TAG: bash-study-kit-v1
+          KIT_SHA256: 0eaacb39156009673b53a4668eecb7b9b76276357f76a0d2d31b3eb83bb5e1b4
+        run: |
+          audit_root="$RUNNER_TEMP/rea-typing-audit"
+          cd "$audit_root"
+          gh release download "$KIT_TAG" --repo "$GITHUB_REPOSITORY" --pattern bash-study-kit.zip
+          printf '%s  %s\n' "$KIT_SHA256" bash-study-kit.zip | sha256sum --check
+          unzip -p bash-study-kit.zip bash-guide.html > bash-guide.html
+      - name: Replay the lesson and the full course with REA
+        run: |
+          audit_root="$RUNNER_TEMP/rea-typing-audit"
+          python3 audit/rea_typing.py "$audit_root" "$(command -v google-chrome)"
+      - name: Upload scenario inputs and REA captures
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: rea-typing-evidence
+          path: ${{ runner.temp }}/rea-typing-audit/evidence
+          if-no-files-found: ignore
+          retention-days: 14
