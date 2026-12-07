@@ -297,22 +297,50 @@ textarea[readonly] { border-color: var(--green); }
   box-shadow: 0 0 .6rem #a5e6a344;
 }
 .keycap.pressed { outline: 1px solid var(--amber); outline-offset: -2px; }
-#fingers { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.3rem; margin-top: .5rem; }
-.hand-guide { display: flex; align-items: center; gap: .26rem; color: var(--muted); font-size: .83rem; }
-.hand-guide > span:first-child { margin-inline-end: .25rem; }
-.finger {
-  display: grid;
-  place-items: center;
-  min-width: 1.5rem;
-  height: 1.6rem;
-  border: 1px solid var(--line);
-  border-radius: .5rem .5rem .25rem .25rem;
-  font: .75rem var(--mono);
+/* Home keys stay marked while the hand diagram cues the next reach. */
+.keycap.home-key { box-shadow: inset 0 -2px #6e8d7a; }
+.keycap.next.modifier { background: #f5cc8b; border-color: #f5cc8b; color: #321d0d; }
+#fingers { display: flex; justify-content: center; gap: clamp(.65rem, 4vw, 2rem); margin: .7rem 0 .15rem; }
+.hand-guide { width: min(40%, 8.25rem); text-align: center; }
+.hand-label { display: block; margin-top: .25rem; color: var(--muted); font-size: .78rem; }
+.hand-anatomy { position: relative; isolation: isolate; aspect-ratio: 15 / 11; }
+.hand-anatomy::before {
+  content: '';
+  position: absolute;
+  inset: 42% 19% 1% 8%;
+  border: 1px solid #567466;
+  border-radius: 23% 34% 34% 37%;
+  background: linear-gradient(155deg, #344b45, #1a312a);
 }
-.finger.next { border-color: var(--green); color: var(--green); background: #243a2d; }
+[data-side=right] .hand-anatomy::before { inset-inline: 19% 8%; }
+.finger {
+  position: absolute;
+  z-index: 1;
+  left: var(--x);
+  bottom: var(--bottom, 44%);
+  width: var(--width, 18%);
+  height: var(--height);
+  display: grid;
+  justify-items: center;
+  padding-top: .22rem;
+  border: 1px solid #567466;
+  border-radius: .68rem .68rem .36rem .36rem;
+  color: #d3e6df;
+  background: linear-gradient(#405b50, #2d453c);
+  font: 600 clamp(.48rem, 1.45vw, .68rem) var(--mono);
+}
+.finger-pinky { --x: 6%; --height: 34%; }
+.finger-ring { --x: 24%; --height: 47%; }
+.finger-middle { --x: 42%; --height: 54%; }
+.finger-index { --x: 60%; --height: 45%; }
+.finger-thumb { --x: 75%; --bottom: 12%; --height: 41%; --width: 22%; rotate: 33deg; }
+[data-side=right] .finger { left: auto; right: var(--x); }
+[data-side=right] .finger-thumb { rotate: -33deg; }
+.finger.next { border-color: #a7e3bb; color: #102619; background: #a7e3bb; }
+.finger.next.modifier { border-color: #f5cc8b; color: #321d0d; background: #f5cc8b; }
 @media (prefers-reduced-motion: no-preference) {
-  .animated .keycap, .animated .finger { transition: background-color 130ms, border-color 130ms, color 130ms; }
-  .animated .finger.next { transform: translateY(-.14rem); }
+  .animated .keycap, .animated .finger { transition: background-color 130ms, color 130ms, transform 130ms; }
+  .animated .finger.next { transform: translateY(-.18rem); }
 }
 
 .library { min-width: 0; overflow: hidden; }
