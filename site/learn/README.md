@@ -8,6 +8,8 @@ chapter links. The video includes the chapter metadata and English captions.
 
 The **English word highlighting** caption track highlights and underlines the current word
 on the Watch page and on every chapter video. The Listen page shows the same timed captions.
+The transcript paragraphs use the same word timings. Watch and Listen open the current
+chapter's transcript as playback moves through the course.
 
 ## Author and verify a chapter
 

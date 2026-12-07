@@ -9,8 +9,11 @@ from html import escape
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from course import HERE, VAULT, chapter_ranges, filename, load
+from course import HERE, VAULT, chapter_ranges, digest, filename, load
+from word_captions import clip_words, word_timings
 
+PLAYER_ASSETS = ("style.css", "player.js")
+PLAYER_VERSION = digest(b"".join((HERE / name).read_bytes() for name in PLAYER_ASSETS))[:12]
 MANUAL = "https://www.gnu.org/software/bash/manual/html_node/"
 MANUAL_TOPICS = {
     "terminal": ("What-is-Bash_003f", "What is Bash?"),
@@ -106,8 +109,8 @@ def page(title, contents, current=""):
                   for label, url in links)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} · Bash Learning Path</title><link rel="stylesheet" href="style.css">
-<script src="player.js" defer></script></head>
+<title>{e(title)} · Bash Learning Path</title><link rel="stylesheet" href="style.css?v={PLAYER_VERSION}">
+<script src="player.js?v={PLAYER_VERSION}" defer></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="shell bar">
@@ -195,7 +198,20 @@ def caption_tracks(name):
 <track kind="captions" label="English" srclang="en" src="media/{name}.vtt">"""
 
 
-def chapter_page(ch, all_chapters, refs, followups):
+def narration_text(beat, timing, offset=0):
+    aligned = [
+        word for clip in beat["clips"] for word in clip_words(clip, timing[clip["id"]])
+    ]
+    if [word for word, _, _ in aligned] != beat["voice"].split():
+        raise ValueError(f"Word timings differ from the transcript at {beat['id']}")
+    words = " ".join(
+        f'<span data-word-start="{offset + start}" data-word-end="{offset + end}">{e(word)}</span>'
+        for word, start, end in aligned
+    )
+    return f'<p tabindex="-1">{words}</p>'
+
+
+def chapter_page(ch, all_chapters, refs, followups, timing):
     n = ch["number"]
     name = filename(n)
     nav = []
@@ -213,7 +229,7 @@ def chapter_page(ch, all_chapters, refs, followups):
         passages.append(f"""<section id="{key}" class="passage">
 <div class="passage-head"><h3>{e(label)}</h3>
 <a class="seek" href="#{key}" data-seek="{begin}" aria-label="Jump to {time(begin)}">{time(begin)}</a></div>
-<p>{e(beat['voice'])}</p><pre class="code"><code>{e(beat['code'].strip())}</code></pre>
+{narration_text(beat, timing)}<pre class="code"><code>{e(beat['code'].strip())}</code></pre>
 {observed(beat)}{evidence(beat, refs)}{figure_cards(beat)}{onward}</section>""")
     if n > 1:
         nav.append(link(filename(n - 1) + ".html", "← " + all_chapters[n - 2]["title"]))
@@ -265,6 +281,7 @@ def course_player(edition, audio_only=False, figures=""):
             f'<span class="chapter-time">{stamp}</span><strong data-chapter-name>{e(ch["title"])}</strong></a></li>'
         )
     marks = '<track kind="chapters" label="Course chapters" srclang="en" src="media/chapters.vtt">'
+    transcript_id = "chapter-1" if audio_only else "transcript-chapter-1"
     read_along = ""
     if audio_only:
         media = f"""<audio src="media/recording.m4a" controls preload="metadata" data-player aria-label="Full course audio">
@@ -285,7 +302,7 @@ preload="metadata" data-player aria-label="Full Bash course">
 <nav class="chapter-rail" aria-label="Chapter markers">{"".join(markers)}</nav>
 <div class="source-links">
 <a href="{alternate}#chapter-1" data-alternate-player>{mode}</a>
-<a href="chapter-01.html#chapter-transcript" data-chapter-transcript>Chapter transcript</a>
+<a href="#{transcript_id}" data-chapter-transcript>Chapter transcript</a>
 {download}{link('media/transcript.txt', 'Download transcript')}{link('media/recording.vtt', 'Download captions')}
 </div>
 {read_along}{figures}</div>
@@ -293,18 +310,20 @@ preload="metadata" data-player aria-label="Full Bash course">
 <ol>{"".join(outline)}</ol></nav></div>"""
 
 
-def watch(edition):
+def watch(edition, refs, timing):
+    chapters = course_transcript(edition, refs, timing, "Course transcript", "transcript-chapter-")
     return page("Watch the full Bash course", f"""<section class="chapter-intro">
 <h1>Watch the full Bash course</h1>
 <p>{time(edition['durationMs'])} · {len(edition['chapters'])} chapters · English captions</p>
-</section>{course_player(edition)}""", "Watch")
+</section>{course_player(edition)}{chapters}""", "Watch")
 
 
-def recording(edition, refs):
-    contents, synced = [], []
+def course_transcript(edition, refs, timing, heading, prefix):
+    contents = []
     for ch in edition["chapters"]:
         offset = ch["recordingStartMs"]
         n = ch["number"]
+        marks = timing[filename(n)]["clips"]
         passages = []
         for beat in ch["beats"]:
             stamp = offset + beat["startMs"]
@@ -312,23 +331,29 @@ def recording(edition, refs):
             passages.append(f'<section id="recording-{beat["id"]}" class="passage">'
                             f'<div class="passage-head"><h3>{label}</h3>'
                             f'<a class="seek" href="#recording-{beat["id"]}" data-seek="{stamp}">{time(stamp)}</a></div>'
-                            f'<p>{e(beat["voice"])}</p>'
+                            f'{narration_text(beat, marks, offset)}'
                             f'<pre class="code"><code>{e(beat["code"].strip())}</code></pre>'
                             f'{observed(beat)}{evidence(beat, refs)}</section>')
-            synced.extend(timeline_figure(fig, offset) for fig in beat.get("figures", []))
         contents.append(
-            f'<details class="recording-chapter" id="chapter-{n}"><summary>'
+            f'<details class="recording-chapter" id="{prefix}{n}" data-transcript-chapter="{n}"><summary>'
             f'<span>{time(offset)}</span> {e(ch["title"])}</summary>'
-            f'<a href="#chapter-{n}" data-seek="{offset}">Play from {time(offset)}</a>'
+            f'<a href="#chapter-{n}" data-seek="{offset}" data-play-from>Play from {time(offset)}</a>'
             + "".join(passages) + "</details>"
         )
+    return f'<section class="transcript"><h2>{e(heading)}</h2>{"".join(contents)}</section>'
+
+
+def recording(edition, refs, timing):
+    chapters = course_transcript(edition, refs, timing, "Recording chapters", "chapter-")
+    synced = [timeline_figure(fig, ch["recordingStartMs"])
+              for ch in edition["chapters"] for beat in ch["beats"] for fig in beat.get("figures", [])]
     figures = f"""<figure class="now-figure" hidden><img width="1280" height="720" alt=""><figcaption><strong></strong> <a></a></figcaption></figure>
 <script type="application/json" id="sync-figures">{json_script(synced)}</script>"""
     return page("Complete recording and transcript", f"""<section class="chapter-intro">
 <h1>Complete recording and transcript</h1>
 <p>{time(edition['durationMs'])} · {len(edition['chapters'])} chapters · SpeechKit narration</p>
 </section>{course_player(edition, audio_only=True, figures=figures)}
-<section class="transcript"><h2>Recording chapters</h2>{''.join(contents)}</section>""", "Listen")
+{chapters}""", "Listen")
 
 
 def command_index(edition, guest):
@@ -574,20 +599,21 @@ def plain_transcript(edition, refs):
 def publish(public):
     dest = public / "learn/v2"
     edition = load(dest / "edition.json")
+    timing = word_timings(edition["chapters"])
     source = load(HERE / "sources.json")
     coverage = load(HERE / "coverage.json")
     guest = load(public / "terminal/validation.json")
     additions = coverage_references(coverage, edition, source, guest)
     refs = validate_sources(edition, source, additions)
-    for file in ("style.css", "player.js"):
+    for file in PLAYER_ASSETS:
         shutil.copyfile(HERE / file, dest / file)
     project = dest / "project"
     shutil.copytree(HERE / "project", project, dirs_exist_ok=True)
     shutil.make_archive(str(dest / "project"), "zip", dest, "project")
     write(dest / "media", "transcript.txt", plain_transcript(edition, refs))
     write(dest, "index.html", index(edition))
-    write(dest, "watch.html", watch(edition))
-    write(dest, "recording.html", recording(edition, refs))
+    write(dest, "watch.html", watch(edition, refs, timing))
+    write(dest, "recording.html", recording(edition, refs, timing))
     write(dest, "commands.html", command_index(edition, guest))
     write(dest, "project.html", project_page())
     write(dest, "sources.html", sources_page(edition, source, additions))
@@ -602,7 +628,8 @@ def publish(public):
     for gap in coverage["followUp"]:
         followups[gap["related"]].append(link("coverage.html#" + gap["id"], gap["title"]))
     for ch in edition["chapters"]:
-        write(dest, filename(ch["number"]) + ".html", chapter_page(ch, edition["chapters"], refs, followups))
+        name = filename(ch["number"])
+        write(dest, name + ".html", chapter_page(ch, edition["chapters"], refs, followups, timing[name]["clips"]))
 
     entry = public / "index.html"
     legacy = public / "previous-guide.html"

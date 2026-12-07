@@ -2,6 +2,10 @@
 
 const player = document.querySelector("[data-player]");
 if (player) {
+  const sections = new Map(
+    [...document.querySelectorAll("[data-transcript-chapter]")]
+      .map((section) => [section.dataset.transcriptChapter, section])
+  );
   let pending = null;
   const seek = (milliseconds) => {
     if (player.readyState < 1) {
@@ -38,16 +42,65 @@ if (player) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const target = document.getElementById(control.hash.slice(1));
-      const panel = target?.closest("details");
+      const number = /^#chapter-(\d+)$/.exec(control.hash)?.[1];
+      const panel = sections.get(number) ?? target?.closest("details");
       if (panel) panel.open = true;
       if (control.hash) history.replaceState(null, "", control.hash);
       seek(Number(control.dataset.seek));
-      if (control.closest(".passage")) player.scrollIntoView({block: "nearest"});
+      if (control.hasAttribute("data-play-from")) player.play().catch(() => {});
+      if (control.closest(".passage") && !control.closest("[data-transcript-chapter]")) {
+        player.scrollIntoView({block: "nearest"});
+      }
     });
   }
 
   seekHash();
   window.addEventListener("hashchange", seekHash);
+
+  const words = [...document.querySelectorAll("[data-word-start]")].map((node) => ({
+    node, start: Number(node.dataset.wordStart), end: Number(node.dataset.wordEnd),
+  }));
+  let highlighted = null;
+  let animation = null;
+
+  function syncTranscript() {
+    const now = Math.round(player.currentTime * 1000);
+    if (highlighted && highlighted.start <= now && now < highlighted.end) return;
+
+    let low = 0;
+    let high = words.length;
+    while (low < high) {
+      const middle = Math.floor((low + high) / 2);
+      if (words[middle].start <= now) low = middle + 1;
+      else high = middle;
+    }
+    const word = words[low - 1];
+    highlighted?.node.classList.remove("is-spoken");
+    highlighted = word && now < word.end ? word : null;
+    highlighted?.node.classList.add("is-spoken");
+  }
+
+  function followPlayback() {
+    syncTranscript();
+    animation = requestAnimationFrame(followPlayback);
+  }
+
+  if (words.length) {
+    player.addEventListener("play", () => {
+      if (animation === null) followPlayback();
+    });
+    for (const event of ["pause", "ended"]) {
+      player.addEventListener(event, () => {
+        if (animation !== null) cancelAnimationFrame(animation);
+        animation = null;
+        syncTranscript();
+      });
+    }
+    for (const event of ["loadedmetadata", "seeking", "seeked", "timeupdate"]) {
+      player.addEventListener(event, syncTranscript);
+    }
+    syncTranscript();
+  }
 
   const course = document.querySelector("[data-course-player]");
   if (course) {
@@ -60,17 +113,18 @@ if (player) {
     const alternate = course.querySelector("[data-alternate-player]");
     const alternatePage = alternate.getAttribute("href").split("#")[0];
     const transcript = course.querySelector("[data-chapter-transcript]");
-    let active = 0;
+    let active = -1;
 
     function syncChapters() {
-      const now = Math.max(0, Math.round(player.currentTime * 1000));
+      const now = pending ?? Math.max(0, Math.round(player.currentTime * 1000));
       rail.style.setProperty("--course-progress", `${Math.min(100, 100 * now / duration)}%`);
       const later = starts.findIndex((start) => start > now);
       const next = later === -1 ? starts.length - 1 : later - 1;
       if (next === active) return;
 
-      choices[active].removeAttribute("aria-current");
-      markers[active].removeAttribute("aria-current");
+      const previous = Math.max(0, active);
+      choices[previous].removeAttribute("aria-current");
+      markers[previous].removeAttribute("aria-current");
       active = next;
       const choice = choices[active];
       const number = choice.dataset.chapterChoice;
@@ -78,8 +132,26 @@ if (player) {
       markers[active].setAttribute("aria-current", "true");
       label.textContent = `Chapter ${number} · ${choice.querySelector("[data-chapter-name]").textContent}`;
       alternate.href = alternatePage + choice.hash;
-      transcript.href = `chapter-${number.padStart(2, "0")}.html#chapter-transcript`;
+      const section = sections.get(number);
+      if (section) {
+        section.open = true;
+        transcript.href = "#" + section.id;
+      } else {
+        transcript.href = `chapter-${number.padStart(2, "0")}.html#chapter-transcript`;
+      }
     }
+
+    transcript.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const section = sections.get(choices[active].dataset.chapterChoice);
+      if (!section) return;
+      event.preventDefault();
+      section.open = true;
+      const word = highlighted?.node;
+      const current = word && section.contains(word) ? word : section.querySelector("summary");
+      (current.closest("p") ?? current).focus({preventScroll: true});
+      current.scrollIntoView({block: "center"});
+    });
 
     for (const event of ["loadedmetadata", "timeupdate", "seeking", "seeked"]) {
       player.addEventListener(event, syncChapters);
