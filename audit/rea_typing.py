@@ -57,6 +57,20 @@ def cases(demos, base_url):
     ]
     yield "redirection-and-drill", redirect, (1280, 900), redirection
 
+    hand_placement = [
+        wait("left-index-home", '#fingers [data-finger="3"][data-home="F"]'),
+        wait("right-index-home", '#fingers [data-finger="6"][data-home="J"]'),
+        wait("left-pinky-holds-shift", '#fingers [data-finger="0"].next.modifier'),
+        wait("right-pinky-types-brace", '#fingers [data-finger="9"].next'),
+        input_value("type-brace", "fill", editor, "{"),
+        wait("left-thumb-for-space", '#fingers [data-finger="4"].next'),
+        wait("right-thumb-for-space", '#fingers [data-finger="5"].next'),
+        step("type-space", "press", editor, key="Space"),
+        wait("progress-advanced", '#characters:text-is("2 / 30")'),
+        wait("left-middle-for-e", '#fingers [data-finger="2"].next'),
+    ]
+    yield "hand-placement", redirect + "#coach", (1280, 1200), hand_placement
+
     settings = [
         step("open-settings", "click", "#open-settings"),
         wait("settings-open", "#settings[open]"),
@@ -129,12 +143,17 @@ def run_scenario(audit_root, chrome, name, url, viewport, actions):
         "actions": actions,
         "capture": {"at_end": ["accessibility", "url"]},
     }
+    if name == "hand-placement":
+        scenario["capture"]["at_end"].append("screenshot")
     source = evidence / f"{name}.scenario.json"
     source.write_text(json.dumps(scenario, indent=2) + "\n", encoding="utf-8")
     cli = ["node", str(audit_root / "rea" / "scripts" / "rea.mjs")]
     for command in ("validate-browser-scenario", "capture-browser-scenario"):
+        args = [*cli, command, str(source), "--json"]
+        if name == "hand-placement" and command == "capture-browser-scenario":
+            args.extend(["--detail", "full"])
         process = subprocess.run(
-            [*cli, command, str(source), "--json"],
+            args,
             text=True,
             capture_output=True,
             timeout=210,

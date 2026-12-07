@@ -30,6 +30,7 @@
     [['Space', ' ', '', 4, 'Space', 5]],
   ];
   const names = ['pinky', 'ring', 'middle', 'index', 'thumb', 'thumb', 'index', 'middle', 'ring', 'pinky'];
+  const homeKeys = ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'Space', 'Space', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'];
   const dvorak = {
     Minus: ['[', '{'], Equal: [']', '}'], KeyQ: ["'", '"'], KeyW: [',', '<'],
     KeyE: ['.', '>'], BracketLeft: ['/', '?'], BracketRight: ['=', '+'],
@@ -69,7 +70,7 @@
   function guide(keyboard, fingers, next) {
     const byCode = new Map();
     const byChar = new Map();
-    const fingerDots = [];
+    const fingerShapes = [];
     let prefs;
     let activeKeys = [];
 
@@ -94,6 +95,7 @@
           const el = document.createElement('span');
           el.className = 'keycap';
           el.dataset.code = code;
+          if (homeKeys.includes(code)) el.classList.add('home-key');
           el.style.flexGrow = String(weight);
           const standard = document.createElement('span');
           standard.textContent = special || (prefs.letterCase === 'upper' && /^[a-z]$/.test(base) ? upper : base);
@@ -117,25 +119,32 @@
         const hand = document.createElement('div');
         hand.hidden = prefs.hands !== 'both' && prefs.hands !== label.toLowerCase();
         hand.className = 'hand-guide';
+        hand.dataset.side = label.toLowerCase();
         const caption = document.createElement('span');
-        caption.textContent = label;
-        hand.append(caption);
+        caption.className = 'hand-label';
+        caption.textContent = label + ' hand';
+        const anatomy = document.createElement('div');
+        anatomy.className = 'hand-anatomy';
+        anatomy.setAttribute('aria-hidden', 'true');
         for (let index = start; index < start + 5; index++) {
-          const dot = document.createElement('span');
-          dot.title = fingerName(index);
-          dot.setAttribute('aria-hidden', 'true');
-          dot.className = 'finger';
-          dot.textContent = names[index][0].toUpperCase();
-          fingerDots[index] = dot;
-          hand.append(dot);
+          const shape = document.createElement('span');
+          const home = byCode.get(homeKeys[index]).el.firstChild.textContent;
+          shape.title = fingerName(index) + ' · ' + home;
+          shape.dataset.finger = index;
+          shape.dataset.home = home;
+          shape.className = 'finger finger-' + names[index];
+          shape.textContent = home === 'Space' ? '␣' : home;
+          fingerShapes[index] = shape;
+          anatomy.append(shape);
         }
+        hand.append(anatomy, caption);
         fingers.append(hand);
       }
       activeKeys = [];
     }
 
     function suggest(character, visible) {
-      for (const el of activeKeys) el.classList.remove('next');
+      for (const el of activeKeys) el.classList.remove('next', 'modifier');
       activeKeys = [];
       const expected = visible && byChar.get(character);
       fingers.hidden = !expected || prefs.hands === 'off';
@@ -158,13 +167,21 @@
         ? (handOnly ? 'Shift' : shift === 'ShiftLeft' ? 'Left Shift' : 'Right Shift') +
           ' + ' + key.el.firstChild.textContent
         : keyName(character);
-      const cue = prefs.hands === 'off' ? '' : ' · ' + fingerName(activeFinger) +
-        (shiftKey && !handOnly ? ' + ' + fingerName(shiftKey.finger) : '');
+      const eitherThumb = character === ' ' && prefs.hands === 'both';
+      const typingFinger = eitherThumb ? 'Either thumb' : fingerName(activeFinger);
+      const cue = prefs.hands === 'off' ? '' : ' · ' + typingFinger +
+        (shiftKey && !handOnly ? ' · ' + fingerName(shiftKey.finger) + ' holds Shift' : '');
       next.textContent = 'Next key ' + name + cue;
-      activeKeys.push(key.el, fingerDots[activeFinger]);
+      activeKeys.push(key.el, fingerShapes[activeFinger]);
+      if (eitherThumb) activeKeys.push(fingerShapes[5]);
       if (shiftKey) {
+        shiftKey.el.classList.add('modifier');
         activeKeys.push(shiftKey.el);
-        if (!handOnly) activeKeys.push(fingerDots[shiftKey.finger]);
+        if (!handOnly) {
+          const shape = fingerShapes[shiftKey.finger];
+          shape.classList.add('modifier');
+          activeKeys.push(shape);
+        }
       }
       for (const el of activeKeys) el.classList.add('next');
     }
