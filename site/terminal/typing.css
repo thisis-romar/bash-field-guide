@@ -30,7 +30,7 @@ button:disabled { cursor: default; opacity: .46; }
   gap: 1.15rem;
   flex-wrap: wrap;
 }
-.header-inner { justify-content: space-between; padding-block: .8rem; }
+.header-inner { justify-content: space-between; padding-block: .5rem; }
 .brand { gap: .65rem; font-weight: 730; text-decoration: none; }
 .brand-icon {
   border: 1px solid var(--line);
@@ -55,7 +55,6 @@ main { padding-bottom: 3rem; }
   font: 750 clamp(1.65rem, 3vw, 2.1rem)/1.08 system-ui, sans-serif;
   letter-spacing: -.055em;
 }
-.intro p { margin: .22rem 0 0; color: var(--muted); }
 
 .stats {
   display: grid;
@@ -92,7 +91,7 @@ progress {
   flex-wrap: wrap;
   gap: .4rem .75rem;
 }
-.practice-tools, .coach-top, .coach-actions, .completion-top, .library-level {
+.round-controls, .practice-tools, .coach-top, .coach-actions, .completion-top, .library-level {
   display: flex;
   align-items: center;
   gap: .5rem .7rem;
@@ -104,7 +103,7 @@ progress {
   line-height: 1.4;
   color: var(--green);
 }
-.practice h2 { margin: .7rem 0 .4rem; font-size: 1.65rem; line-height: 1.18; letter-spacing: -.024em; }
+.practice h2 { margin: .45rem 0 .3rem; font-size: 1.65rem; line-height: 1.18; letter-spacing: -.024em; }
 .clue { color: var(--muted); margin: 0 0 .65rem; }
 .segmented {
   display: inline-flex;
@@ -136,6 +135,12 @@ progress {
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-size: .875rem;
+}
+.sample-header:has(#hint[hidden]) {
+  block-size: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
 }
 .quiet-button {
   border: 0;
@@ -226,7 +231,7 @@ textarea[readonly] { border-color: var(--green); }
   gap: .35rem;
   flex-wrap: wrap;
   padding: 0;
-  margin: .55rem 0 .7rem;
+  margin: 0;
 }
 .round-nav button {
   min-width: 2.15rem;
@@ -443,7 +448,15 @@ input[type=search]::placeholder { color: var(--muted); }
   .stat { padding: .7rem .8rem; }
   .stat:nth-child(3) { border-inline-start: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .practice h2 { font-size: 1.43rem; }
+  .practice h2 { font-size: 1.35rem; }
+  .intro { margin: .4rem 0 .45rem; }
+  .clue { margin-bottom: .45rem; }
+  .practice-top, .round-controls { gap: .25rem .45rem; }
+  .round-controls:has(.round-nav:not([hidden])) .round-index {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .hand-guide { width: min(42%, 4.4rem); }
   .keycap { min-height: 1.6rem; font-size: .59rem; }
   .keycap small { display: none; }
   .key-row { gap: .12rem; }

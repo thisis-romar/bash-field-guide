@@ -115,7 +115,7 @@ def verify_typing(browser, base_url, demos):
     assert mobile.evaluate("""() => {
         const hands = document.querySelector('#fingers').getBoundingClientRect();
         const entry = document.querySelector('#command').getBoundingClientRect();
-        return hands.bottom <= entry.top && entry.top <= innerHeight - 24;
+        return hands.bottom <= entry.top && entry.bottom <= innerHeight;
     }""")
     mobile.set_viewport_size({"width": 390, "height": 844})
     mobile.goto(base_url + "index.html?example=patterns")

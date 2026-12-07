@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content="Learn Bash through interactive typing rounds from the Bash field guide." />
     <title>Bash typing game · Bash field guide</title>
-    <link rel="stylesheet" href="typing.css?v=4" />
+    <link rel="stylesheet" href="typing.css?v=5" />
     <script id="typing-data" type="application/json">null</script>
     <script defer src="typing-keyboard.js?v=3"></script>
     <script defer src="typing-progress.js"></script>
@@ -28,7 +28,6 @@
     <main class="shell">
       <div class="intro">
         <h1>Bash typing game</h1>
-        <p>Learn Bash one command at a time. Copy real examples, then try typing them from memory.</p>
       </div>
       <noscript><p>Enable JavaScript to play the typing game.</p></noscript>
       <p id="load-error" role="alert" hidden>The typing lessons could not be loaded. <a href="lab.html">Open the Bash lab</a>.</p>
@@ -59,7 +58,10 @@
           </section>
           <section id="practice" class="panel practice" aria-labelledby="lesson-title" tabindex="-1">
             <div class="practice-top">
-              <p class="round-index" id="round-index"></p>
+              <div class="round-controls">
+                <p class="round-index" id="round-index"></p>
+                <ol id="round-nav" class="round-nav" aria-label="Lesson rounds"></ol>
+              </div>
               <div class="practice-tools">
                 <div class="segmented" role="group" aria-label="Typing mode">
                   <button type="button" id="copy-mode" aria-pressed="true">Copy</button>
@@ -69,7 +71,6 @@
               </div>
             </div>
             <h2 id="lesson-title"></h2>
-            <ol id="round-nav" class="round-nav" aria-label="Lesson rounds"></ol>
             <p id="clue" class="clue"></p>
             <div class="live-score" id="live-score" aria-label="Live typing score">
               <span><strong id="speed">—</strong> WPM</span>
