@@ -378,6 +378,7 @@
     setup.hidden = !lesson.setup || Boolean(round.drill);
     setup.open = false;
     get('setup-code').textContent = lesson.setup;
+    editor.rows = Math.min(round.code.split('\n').length, 4);
     get('typing-instructions').textContent = round.code.includes('\n')
       ? 'Use Enter for line breaks. Match spaces and punctuation exactly.'
       : 'Match spaces and punctuation exactly. Press Enter after a match to continue.';

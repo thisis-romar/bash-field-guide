@@ -23,7 +23,7 @@ class QuietServer(http.server.SimpleHTTPRequestHandler):
 
 
 def verify_typing(browser, base_url, demos):
-    game = browser.new_page()
+    game = browser.new_page(viewport={"width": 1280, "height": 640})
     game.goto(base_url + "index.html?example=redirect")
     demo = next(row for row in demos if row["id"] == "redirect")
     first_code = demo["steps"][0]["code"]
@@ -42,6 +42,11 @@ def verify_typing(browser, base_url, demos):
     expect(game.locator('#fingers [data-finger="6"]')).to_have_text("J")
     expect(game.locator('#fingers [data-finger="9"].next')).to_be_visible()
     expect(game.locator('#fingers [data-finger="0"].next.modifier')).to_be_visible()
+    assert game.evaluate("""() => {
+        const hands = document.querySelector('#fingers').getBoundingClientRect();
+        const entry = document.querySelector('#command').getBoundingClientRect();
+        return hands.left >= entry.right && hands.bottom <= innerHeight && entry.bottom <= innerHeight;
+    }""")
     editor.press("x")
     expect(editor).to_have_attribute("aria-invalid", "true")
     expect(editor).to_have_value("")
@@ -104,6 +109,15 @@ def verify_typing(browser, base_url, demos):
         """localStorage.setItem('bash-field-guide.typing.v1',
         JSON.stringify({cleared: ['resolution:1'], streak: 1, best: 2}));"""
     )
+    mobile.set_viewport_size({"width": 390, "height": 640})
+    mobile.goto(base_url + "index.html?example=redirect")
+    expect(mobile.locator("#fingers")).to_be_visible()
+    assert mobile.evaluate("""() => {
+        const hands = document.querySelector('#fingers').getBoundingClientRect();
+        const entry = document.querySelector('#command').getBoundingClientRect();
+        return hands.bottom <= entry.top && entry.top <= innerHeight - 24;
+    }""")
+    mobile.set_viewport_size({"width": 390, "height": 844})
     mobile.goto(base_url + "index.html?example=patterns")
     expect(mobile.locator("#round-count")).to_contain_text("1 /")
     expect(mobile.locator("#best-streak")).to_have_text("Best 2")

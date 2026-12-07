@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content="Learn Bash through interactive typing rounds from the Bash field guide." />
     <title>Bash typing game · Bash field guide</title>
-    <link rel="stylesheet" href="typing.css?v=3" />
+    <link rel="stylesheet" href="typing.css?v=4" />
     <script id="typing-data" type="application/json">null</script>
     <script defer src="typing-keyboard.js?v=3"></script>
     <script defer src="typing-progress.js"></script>
-    <script defer src="typing.js?v=2"></script>
+    <script defer src="typing.js?v=4"></script>
   </head>
   <body>
     <a class="skip-link" href="#practice">Skip to practice</a>
@@ -33,30 +33,30 @@
       <noscript><p>Enable JavaScript to play the typing game.</p></noscript>
       <p id="load-error" role="alert" hidden>The typing lessons could not be loaded. <a href="lab.html">Open the Bash lab</a>.</p>
       <div id="game" hidden>
-        <section class="stats" aria-label="Game progress">
-          <div class="stat">
-            <span class="stat-label" id="rounds-label">Rounds cleared</span>
-            <strong id="round-count"></strong>
-            <progress id="course-progress" aria-labelledby="rounds-label"></progress>
-          </div>
-          <div class="stat">
-            <span class="stat-label">Bash terms practiced</span>
-            <strong id="term-count"></strong>
-            <span class="stat-detail">Builtins and reserved words</span>
-          </div>
-          <div class="stat">
-            <span class="stat-label">Clean streak</span>
-            <strong id="streak"></strong>
-            <span class="stat-detail" id="best-streak"></span>
-          </div>
-          <div class="stat">
-            <span class="stat-label" id="daily-label">Daily practice</span>
-            <strong id="daily-time"></strong>
-            <progress id="daily-progress" aria-labelledby="daily-label"></progress>
-            <span class="stat-detail" id="daily-goal"></span>
-          </div>
-        </section>
         <div class="layout">
+          <section class="stats" aria-label="Game progress">
+            <div class="stat">
+              <span class="stat-label" id="rounds-label">Rounds cleared</span>
+              <strong id="round-count"></strong>
+              <progress id="course-progress" aria-labelledby="rounds-label"></progress>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Bash terms practiced</span>
+              <strong id="term-count"></strong>
+              <span class="stat-detail">Builtins and reserved words</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Clean streak</span>
+              <strong id="streak"></strong>
+              <span class="stat-detail" id="best-streak"></span>
+            </div>
+            <div class="stat">
+              <span class="stat-label" id="daily-label">Daily practice</span>
+              <strong id="daily-time"></strong>
+              <progress id="daily-progress" aria-labelledby="daily-label"></progress>
+              <span class="stat-detail" id="daily-goal"></span>
+            </div>
+          </section>
           <section id="practice" class="panel practice" aria-labelledby="lesson-title" tabindex="-1">
             <div class="practice-top">
               <p class="round-index" id="round-index"></p>
@@ -87,15 +87,20 @@
                 <p id="recall-clue" hidden>Use the clue to recall the command.</p>
               </div>
             </div>
-            <div class="entry-heading">
-              <label class="command-label" for="command">Your command</label>
-              <p class="next-key" id="next-key"></p>
-            </div>
-            <textarea id="command" rows="2" spellcheck="false" autocomplete="off" autocorrect="off"
-              autocapitalize="off" aria-describedby="typing-instructions"></textarea>
-            <div class="feedback-line">
-              <p id="feedback" role="status" aria-atomic="true"></p>
-              <output id="characters" aria-label="Characters matched" aria-live="off"></output>
+            <div class="entry-area">
+              <div class="entry-heading">
+                <label class="command-label" for="command">Your command</label>
+                <p class="next-key" id="next-key"></p>
+              </div>
+              <div id="fingers" role="group" aria-label="Hand placement"></div>
+              <div class="command-entry">
+                <textarea id="command" rows="2" spellcheck="false" autocomplete="off" autocorrect="off"
+                  autocapitalize="off" aria-describedby="typing-instructions"></textarea>
+                <div class="feedback-line">
+                  <p id="feedback" role="status" aria-atomic="true"></p>
+                  <output id="characters" aria-label="Characters matched" aria-live="off"></output>
+                </div>
+              </div>
             </div>
             <p class="typing-instructions" id="typing-instructions"></p>
             <div class="actions">
@@ -120,7 +125,6 @@
                 </div>
               </div>
               <div id="keyboard" aria-hidden="true"></div>
-              <div id="fingers" role="group" aria-label="Hand placement"></div>
             </section>
             <section id="result" class="result" aria-labelledby="result-title" hidden>
               <h3 id="result-title">Expected output</h3>
