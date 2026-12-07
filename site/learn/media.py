@@ -11,7 +11,7 @@ import wave
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from course import HERE, RATE, SPEECHKIT, chapters, digest, filename, load, packed, script
+from course import HERE, RATE, SPEECHKIT, chapter_ranges, chapters, digest, filename, load, packed, script
 from draw import BG, board
 from drawing import FONTDIR
 from render import FPS, motion_frames, run
@@ -196,6 +196,34 @@ def complete(chapters, dest):
     return ms(cursor)
 
 
+def course_movie(chapters, duration, dest):
+    """Join the chapter films on the continuous recording's clock without encoding them again."""
+    ranges = list(chapter_ranges(chapters, duration))
+    vtt(dest / "chapters.vtt", [
+        (start, end, f"{chapter['number']:02} · {chapter['title']}")
+        for chapter, start, end in ranges
+    ])
+    with TemporaryDirectory(prefix=".bash-course-", dir=dest) as temporary:
+        tmp = Path(temporary)
+        clips = ["ffconcat version 1.0"]
+        for chapter, start, end in ranges:
+            clips.extend((f"file ../{filename(chapter['number'])}.mp4", f"duration {(end - start) / 1000:.3f}"))
+        (tmp / "films.ffconcat").write_text("\n".join(clips) + "\n", encoding="utf-8")
+        # The films hold still frames sparsely. Give the final packet its frame length
+        # so the muxer doesn't extend the course by the preceding frame's hold.
+        run([
+            "-copyts", "-f", "concat", "-safe", 0, "-i", tmp / "films.ffconcat",
+            "-i", dest / "recording.m4a", "-i", dest / "recording.vtt",
+            "-map", "0:v:0", "-map", "1:a:0", "-map", "2:s:0", "-map_chapters", 1,
+            "-c:v", "copy", "-bsf:v", f"setts=pts=PTS:dts=DTS:duration=1/({FPS}*TB)",
+            "-c:a", "copy", "-c:s", "mov_text",
+            "-metadata", "title=Bash Learning Path — Complete course",
+            "-metadata:s:s:0", "language=eng", "-metadata:s:s:0", "handler_name=English",
+            "-movflags", "+faststart", tmp / "course.mp4",
+        ])
+        (tmp / "course.mp4").replace(dest / "course.mp4")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     for key in ("public", "voice"):
@@ -209,6 +237,7 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
         list(pool.map(lambda chapter: render(chapter, dest), ready))
     duration = complete(ready, dest)
+    course_movie(ready, duration, dest)
     for ch in ready:
         del ch["audio"]
     spec = {"durationMs": duration, "chapters": ready}

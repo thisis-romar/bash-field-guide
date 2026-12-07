@@ -84,8 +84,26 @@ summary { cursor: pointer; font-weight: 750; color: var(--accent); }
 .source-figure figcaption { padding: .75rem; font-size: .94rem; }
 .source-figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--dark); }
 .next { justify-content: space-between; margin-top: 1rem; }
-.recording-panel { max-width: 820px; background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; padding: 1.1rem; }
-.recording-panel audio { display: block; width: 100%; margin: .55rem 0 .8rem; }
+.course-stage { min-width: 0; }
+.course-stage audio { display: block; width: 100%; margin: .4rem 0 .8rem; }
+.course-now { margin: .7rem 0 .1rem; font-weight: 700; }
+.chapter-rail {
+  position: relative; display: flex; align-items: stretch; flex-wrap: nowrap; gap: 0;
+  height: 2rem; isolation: isolate; margin-bottom: .45rem;
+}
+.chapter-rail::before {
+  content: ""; position: absolute; inset: .6rem 0; z-index: -1; border-radius: .25rem;
+  background: linear-gradient(to right, var(--accent) var(--course-progress, 0%), var(--line) var(--course-progress, 0%));
+}
+.chapter-rail a { position: relative; min-width: 0; flex: var(--chapter-length) 1 0; }
+.chapter-rail a::before { content: ""; position: absolute; inset: .6rem 0; border-inline-end: 2px solid var(--paper); }
+.chapter-rail a:last-child::before { border-inline-end: 0; }
+.chapter-rail a:is(:hover, [aria-current])::before { inset-block: .42rem; border: 2px solid var(--accent); border-radius: .18rem; background: var(--mint); }
+.chapter-rail a:focus-visible { z-index: 1; }
+.course-outline a { min-height: 2.75rem; text-decoration: none; }
+.course-outline a[aria-current] { border-radius: .3rem; background: #e4eee2; box-shadow: inset 3px 0 var(--accent); }
+.course-outline a[aria-current] strong { text-decoration: underline; text-underline-offset: .18em; }
+.chapter-time { padding-inline-start: .34rem; }
 .now-figure { margin: .9rem 0 0; }
 .now-figure img { width: 100%; border-radius: .4rem; }
 .recording-chapter { padding: .9rem 0; border-top: 1px solid var(--line); }
@@ -111,7 +129,7 @@ footer { border-top: 1px solid var(--line); margin-top: 3rem; padding: 1.15rem 0
   .shell { width: calc(100% - 1.6rem); }
   .chapters { grid-template-columns: 1fr; }
   .term-list { grid-template-columns: 1fr; }
-  .chapter-card, .passage, .recording-panel { border-radius: .45rem; }
+  .chapter-card, .passage { border-radius: .45rem; }
 }
 .audit-scope, .audit-group { max-width: 880px; }
 .audit-scope { padding: 1.15rem 1.25rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); margin-bottom: 2.2rem; }
