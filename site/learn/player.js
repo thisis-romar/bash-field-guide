@@ -60,23 +60,37 @@ if (player) {
   const words = [...document.querySelectorAll("[data-word-start]")].map((node) => ({
     node, start: Number(node.dataset.wordStart), end: Number(node.dataset.wordEnd),
   }));
+  const passages = [...document.querySelectorAll("[data-transcript-chapter] .passage [data-play-from]")]
+    .map((control) => ({node: control.closest(".passage"), start: Number(control.dataset.seek)}));
+  let activePassage = null;
   let highlighted = null;
   let animation = null;
 
-  function syncTranscript() {
-    const now = Math.round(player.currentTime * 1000);
-    if (highlighted && highlighted.start <= now && now < highlighted.end) return;
-
+  function latestAt(items, now) {
     let low = 0;
-    let high = words.length;
+    let high = items.length;
     while (low < high) {
       const middle = Math.floor((low + high) / 2);
-      if (words[middle].start <= now) low = middle + 1;
+      if (items[middle].start <= now) low = middle + 1;
       else high = middle;
     }
-    const word = words[low - 1];
+    return items[low - 1] ?? null;
+  }
+
+  function syncTranscript() {
+    const now = pending ?? Math.round(player.currentTime * 1000);
+    const passage = latestAt(passages, now);
+    if (passage !== activePassage) {
+      activePassage?.node.removeAttribute("aria-current");
+      passage?.node.setAttribute("aria-current", "true");
+      activePassage = passage;
+    }
+
+    const word = latestAt(words, now);
+    const spoken = word && now < word.end ? word : null;
+    if (spoken === highlighted) return;
     highlighted?.node.classList.remove("is-spoken");
-    highlighted = word && now < word.end ? word : null;
+    highlighted = spoken;
     highlighted?.node.classList.add("is-spoken");
   }
 
@@ -115,12 +129,12 @@ if (player) {
     const transcript = course.querySelector("[data-chapter-transcript]");
     let active = -1;
 
-    function syncChapters() {
+    function syncChapters(event) {
       const now = pending ?? Math.max(0, Math.round(player.currentTime * 1000));
       rail.style.setProperty("--course-progress", `${Math.min(100, 100 * now / duration)}%`);
       const later = starts.findIndex((start) => start > now);
       const next = later === -1 ? starts.length - 1 : later - 1;
-      if (next === active) return;
+      if (next === active && event?.type !== "play" && event?.type !== "seeking") return;
 
       const previous = Math.max(0, active);
       choices[previous].removeAttribute("aria-current");
@@ -147,13 +161,13 @@ if (player) {
       if (!section) return;
       event.preventDefault();
       section.open = true;
-      const word = highlighted?.node;
-      const current = word && section.contains(word) ? word : section.querySelector("summary");
+      const target = highlighted?.node ?? activePassage?.node.querySelector("p[tabindex]");
+      const current = target && section.contains(target) ? target : section.querySelector("summary");
       (current.closest("p") ?? current).focus({preventScroll: true});
       current.scrollIntoView({block: "center"});
     });
 
-    for (const event of ["loadedmetadata", "timeupdate", "seeking", "seeked"]) {
+    for (const event of ["loadedmetadata", "play", "timeupdate", "seeking", "seeked"]) {
       player.addEventListener(event, syncChapters);
     }
     syncChapters();

@@ -65,7 +65,7 @@ video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: .64rem
 .outline span, .seek, .recording-chapter summary span { font: .86rem/1.2 ui-monospace, monospace; }
 .transcript, .project { max-width: 820px; margin-top: 2.2rem; }
 .passage { margin: 0 0 1.05rem; padding: 1.2rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); scroll-margin-top: 1.15rem; }
-.passage:target { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.passage:target:not(.recording-chapter *), .passage[aria-current="true"] { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
 .passage-head { display: flex; gap: 1rem; justify-content: space-between; align-items: baseline; }
 .seek { flex-shrink: 0; border-radius: .25rem; background: #e4eee2; padding: .3rem .42rem; }
 .code { overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: .46rem; background: var(--dark); color: #eff7e9; padding: .9rem 1rem; font: .94rem/1.48 ui-monospace, monospace; }
