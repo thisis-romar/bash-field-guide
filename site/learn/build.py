@@ -330,7 +330,8 @@ def course_transcript(edition, refs, timing, heading, prefix):
             label = link(filename(n) + ".html#" + beat["id"], beat["title"])
             passages.append(f'<section id="recording-{beat["id"]}" class="passage">'
                             f'<div class="passage-head"><h3>{label}</h3>'
-                            f'<a class="seek" href="#recording-{beat["id"]}" data-seek="{stamp}">{time(stamp)}</a></div>'
+                            f'<a class="seek" href="#recording-{beat["id"]}" data-seek="{stamp}" data-play-from '
+                            f'aria-label="Play {time(stamp)} · {e(beat["title"])}">Play {time(stamp)}</a></div>'
                             f'{narration_text(beat, marks, offset)}'
                             f'<pre class="code"><code>{e(beat["code"].strip())}</code></pre>'
                             f'{observed(beat)}{evidence(beat, refs)}</section>')
